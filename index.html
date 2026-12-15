@@ -63,7 +63,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <div><b id="stTab">0</b><span>tableaux validés</span></div>
 </div>
 <nav aria-label="Rubriques">
-<a href="#cours">Cours</a><a href="#videos">Vidéos</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#ds">Entraînement DS</a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
+<a href="#cours">Cours</a><a href="#videos">Vidéos</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#ds">Entraînement DS</a><a href="#revision">Révision <span id="revN"></span></a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
 </nav>
 </div>
 </header>
@@ -106,6 +106,12 @@ dialog.pdf-d::backdrop{background:rgba(0,0,0,.55)}
 details.c .b table{margin:10px 0;font-size:15px}
 details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 .key{background:var(--mist);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+.rev-n{border:1.5px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden}
+.rev-n>h3{margin:0;padding:12px 16px;background:var(--mist);display:flex;justify-content:space-between;gap:10px}
+.rev-i{padding:12px 16px;border-top:1px solid var(--line)}
+.rev-i .miss{font-weight:600;margin:0 0 8px}.rev-i .pt{border-left:4px solid var(--g);background:#f3faf6;border-radius:8px;padding:8px 12px;margin:6px 0}
+.rev-i .pt table{border-collapse:collapse;font-size:15px}.rev-i .pt td,.rev-i .pt th{border:1px solid var(--line);padding:5px 8px}
+.rev-i .pt p,.rev-i .pt ul,.rev-i .pt ol{margin:4px 0}.rev-i .row{gap:8px;margin-top:8px}
 .ds-q{padding:18px;margin:16px 0;transition:background .2s,border-color .2s}
 .ds-q.ok{border:3px solid #1a9a5a;background:#e8f7ee}.ds-q.ko{border:3px solid #d93025;background:#fdecea}
 .ds-q .flds label.ok input{border-color:#1a9a5a;background:#d3f0de}.ds-q .flds label.ko input{border-color:#d93025;background:#fad2cf}
@@ -203,6 +209,11 @@ section[data-v="ds"]{padding-bottom:80px}
 <div class="row" style="justify-content:space-between;margin:6px 0"><span id="dsCount"></span><label class="row" style="gap:6px"><input type="checkbox" id="dsOnly" style="min-height:auto;width:20px;height:20px"> Seulement celles à revoir ou non faites</label></div>
 <div id="dsAll"></div>
 <div class="row" style="justify-content:center;margin-top:12px"><button class="ghost" id="dsShuf">Mélanger</button></div>
+</section>
+<section data-v="revision">
+<h2>Révision : ce que tu n’as pas encore compris</h2>
+<p>Ici, uniquement ce que tu as raté : les flashcards « à revoir » et les questions du DS ratées ou notées « à revoir ». Pour chacune, juste le passage du cours qui l’explique. Clique sur <b>Compris</b> pour la retirer de la liste.</p>
+<div id="revList"></div>
 </section>
 <section data-v="tableaux">
 <h2>Tableaux à remplir</h2>
@@ -860,6 +871,7 @@ function stats(){
  $('#stCards').textContent=`${Object.values(known).filter(v=>v===true).length}/${pool().length}`;
  $('#stQcm').textContent=`${Object.entries(qres).filter(([id,r])=>r.c===QCM[id].a).length}/${QCM.length}`;
  $('#stCalc').textContent=calcOk;
+ updRev();
  $('#stTab').textContent=`${Object.keys(tabOk).length}/${TABS.length}`;
 }
 stats();
@@ -914,7 +926,8 @@ function dsCard(q,i){
  const st=dsRes[q.id];
  return `<div class="card ds-q" data-i="${i}"><div class="tag">${i+1}. ${catN} · ${modName(q.m)}${st===true?' · réussie':st===false?' · à revoir':''}</div><div class="q">${q.t==='vf'||q.t==='qcm'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row ds-act" style="gap:8px;margin-top:10px"><button class="pri ds-ok-b">Valider</button><button class="ghost ds-skip">Voir la correction sans répondre</button></div><div class="ds-res"></div></div>`;
 }
-function dsCount(){const done=Object.keys(dsRes).filter(k=>dsRes[k]===true&&!k.startsWith('g_')).length;
+function updRev(){try{const n=revItems().length;$('#revN').textContent=n?'('+n+')':''}catch(e){}}
+function dsCount(){updRev();const done=Object.keys(dsRes).filter(k=>dsRes[k]===true&&!k.startsWith('g_')).length;
  $('#dsCount').textContent=`${dsItems.length} questions affichées · ${done}/${DSQ.length+DSQCM.length} réussies`}
 function dsBuild(){
  dsItems=dsMake();$('#dsAll').innerHTML=dsItems.map(dsCard).join('');dsCount();
@@ -962,9 +975,45 @@ $('#dsOnly').onchange=dsBuild;
 $('#dsChips').innerHTML=DS_CATS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===dsCat}">${l}</button>`).join('');
 $('#dsChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#dsChips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dsCat=b.dataset.k;S.set('dsCat',dsCat);dsBuild()});
 dsBuild();
-const VIEWS=['cours','videos','flashcards','exercices','ds','tableaux','aide'];
+/* ---------------- RÉVISION : seulement ce qui n'est pas compris ---------------- */
+function precis(sec,hl){
+ const d=document.createElement('div');d.innerHTML=COURS[sec][2];
+ let el=null;
+ if(hl){const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(n.textContent.toLowerCase().includes(hl.toLowerCase())){el=n.parentElement;break}}}
+ if(el){const b=el.closest('li,tr,p,.key,div')||el;
+  if(b.tagName==='TR'){const t=b.closest('table'),h=t.rows[0];const o=document.createElement('table');if(h&&h!==b)o.appendChild(h.cloneNode(true));o.appendChild(b.cloneNode(true));return {html:o.outerHTML,hl}}
+  if(b.tagName==='LI'){const o=document.createElement(b.parentElement.tagName.toLowerCase());o.appendChild(b.cloneNode(true));return {html:o.outerHTML,hl}}
+  return {html:b.outerHTML,hl}}
+ const k=d.querySelector('.key')||d.querySelector('p');return {html:k?k.outerHTML:'',hl:''}}
+const strip=h=>h.replace(/<table[\s\S]*?<\/table>/g,' [tableau] ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+function revItems(){
+ const L=[];
+ pool().filter(c=>known[c.id]===false).forEach(c=>L.push({sec:secOf(c),hl:hlOf(c),miss:c.q,rep:c.a,kind:'card',id:c.id}));
+ DSQ.filter(q=>dsRes[q.id]===false).forEach(q=>L.push({sec:q.sec[0],hl:q.hl,miss:strip(q.q).slice(0,260),rep:q.a!==undefined?(q.a?'Vrai. ':'Faux. ')+q.j:'',kind:'ds',id:q.id}));
+ DSQCM.forEach((x,i)=>{if(dsRes['q'+i]===false)L.push({sec:x[1][0],hl:dsAutoHl(x[1][0],x[3][x[4]]+' '+x[2]),miss:x[2],rep:x[3][x[4]]+' — '+x[5],kind:'ds',id:'q'+i})});
+ return L}
+function renderRev(){
+ const L=revItems(),by={};L.forEach(it=>(by[it.sec]=by[it.sec]||[]).push(it));
+ $('#revN').textContent=L.length?'('+L.length+')':'';
+ if(!L.length){$('#revList').innerHTML='<p class="vide">Rien à revoir pour l’instant. Les flashcards classées « À revoir » et les questions du DS ratées apparaîtront ici.</p>';return}
+ $('#revList').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(k=>{const its=by[k],seen=new Set();
+  return `<div class="rev-n"><h3><span>${COURS[k][1]}</span><span class="n">${modName(COURS[k][0])} · ${its.length} à revoir</span></h3>${its.map(it=>{
+   const p=precis(+k,it.hl),key=p.html;const dup=seen.has(key);seen.add(key);
+   return `<div class="rev-i" data-kind="${it.kind}" data-id="${it.id}"><p class="miss">Raté : ${it.miss}</p>${it.rep?`<p class="muted">Réponse : ${it.rep}</p>`:''}${dup?'<p class="muted">Même passage du cours que ci-dessus.</p>':`<div class="pt">${p.html}</div>`}<div class="row"><button class="pri rev-ok" type="button">Compris</button><button class="ghost" type="button" data-go="${k}">Voir toute la notion →</button></div></div>`}).join('')}</div>`}).join('');
+ $('#revList').querySelectorAll('.pt').forEach((el,i)=>{});
+ const marks=[];$('#revList').querySelectorAll('.rev-i').forEach(e=>{const pt=e.querySelector('.pt');if(!pt)return;const id=e.dataset.id,it=L.find(x=>String(x.id)===id&&x.kind===e.dataset.kind);if(it&&it.hl)highlight(pt,it.hl)})}
+$('#revList').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){openCours(+b.dataset.go);return}
+ if(b.classList.contains('rev-ok')){const r=b.closest('.rev-i'),id=r.dataset.id;
+  if(r.dataset.kind==='card'){known[+id]=true;S.set('known',known);stats()}else{dsRes[id]=true;S.set('ds',dsRes);dsCount()}
+  renderRev()}
+});
+const VIEWS=['cours','videos','flashcards','exercices','ds','revision','tableaux','aide'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cours';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ if(v==='revision')renderRev();
  if(v!=='videos')document.querySelectorAll('#vidList video').forEach(x=>x.pause());
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
