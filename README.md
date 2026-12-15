@@ -17,7 +17,7 @@ Supports de révision pour le cours « Gestion de projet et méthodes Agiles » 
 Ouvre `index.html` dans un navigateur (double-clic), sans rien installer. Il contient cinq onglets :
 
 - **Cours** : les notions des 4 modules, à déplier une par une.
-- **Flashcards** : 75 cartes à retourner (clic ou barre d'espace), avec un tri « Je savais » / « À revoir ».
+- **Flashcards** : 75 cartes à retourner (clic ou barre d'espace), avec un tri « Je savais » / « À revoir ». Deux modes : **révision** (les cartes seules) et **cours** (la partie du cours qui explique la réponse s'affiche à côté, passage clé surligné).
 - **Exercices** :
   - 6 calculs dont les chiffres changent à chaque essai : estimation à trois points, valeur acquise, capacité d'un sprint, criticité, WSJF, marges PERT ;
   - 36 QCM corrigés, avec un indice et une explication.
