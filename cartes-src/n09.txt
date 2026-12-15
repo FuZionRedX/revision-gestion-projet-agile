@@ -1,0 +1,57 @@
+Q Quelle est la bonne question pour choisir une méthode ? || « Quel est le degré d’incertitude de ce projet ? », pas « quelle méthode est la meilleure ? ».
+Q La cascade est-elle une erreur historique ? || Non : elle reste la référence là où le périmètre est imposé.
+Q Quelles sont les phases de la cascade ? || Besoins → spécifications → conception → implémentation → tests → mise en service → maintenance.
+Q Qui a formalisé la cascade et quand ? || Winston Royce, en 1970.
+Q Que produit chaque phase de la cascade ? || Un document validé qui sert d’entrée à la phase suivante.
+Q Qu’est-ce qu’une revue de passage ? || Un jalon formel où le commanditaire valide avant d’autoriser la phase suivante.
+Q Que donne la revue de passage à la cascade ? || À la fois la traçabilité et la rigidité.
+Q Si une revue échoue en cascade, que fait-on ? || On corrige la phase en cours ; on ne revient pas en arrière dans le processus.
+Q Pourquoi le « retour en arrière impossible » pose-t-il problème ? || Toute modification tardive du besoin devient coûteuse.
+Q Quels sont les apports de la cascade ? || Visibilité contractuelle, traçabilité documentaire, planification des ressources, coordination à grande échelle.
+Q Qu’est-ce que la visibilité contractuelle ? || Le client sait ce qu’il achète avant de payer (marché public, forfait).
+Q Pourquoi la traçabilité documentaire est-elle utile ? || Chaque exigence est reliée à une conception et à un test, ce qu’exigent les certifications.
+Q Quel avantage pour la planification des ressources ? || On sait des mois à l’avance quand on aura besoin d’un spécialiste.
+Q Pourquoi la cascade aide-t-elle avec quinze équipes interdépendantes ? || Synchroniser par jalons reste le plus simple.
+Q Quelles sont les limites de la cascade ? || Effet tunnel, changement tardif difficile, erreurs de conception découvertes en test, besoin à définir à 100 % dès le départ.
+Q Qu’est-ce que l’effet tunnel ? || Rien de fonctionnel n’est visible avant la fin du projet.
+Q Pourquoi définir 100 % du besoin au départ est-il impossible en innovation ? || On ne sait pas encore ce qu’on cherche ; le besoin se découvre en avançant.
+Q Quelle contrepartie positive de la cascade côté coordination ? || Processus lisible et peu de coordination quotidienne : les échanges se concentrent aux jalons.
+Q Quand la cascade est-elle la bonne réponse ? || Exigences figées, erreur catastrophique en production, domaine maîtrisé, client indisponible qui valide par jalons.
+Q Donne un exemple de projet adapté à la cascade. || Une mise en conformité RGPD : date légale, périmètre fixé par un texte.
+Q Pourquoi un backlog priorisable n’apporte-t-il rien à une mise en conformité RGPD ? || Le périmètre est fixé par la loi, on ne priorise pas ce qu’on peut ignorer.
+Q Dans quels secteurs la cascade est-elle courante ? || Aérospatial, nucléaire, défense : la documentation est obligatoire.
+Q Quel type de client convient à la cascade ? || Un client indisponible en continu, qui valide par jalons.
+Q Que signifie « domaine maîtrisé » ? || On l’a déjà fait dix fois : peu d’incertitude.
+Q Quelle est la différence de rythme entre cascade et agile côté échanges client ? || Cascade : échanges aux jalons ; agile : contact continu, livraisons fréquentes.
+Q À quoi sert un marché public avec la cascade ? || Le périmètre figé permet de contractualiser prix et délai à l’avance.
+Q Combien de phases a la cascade du cours ? || Sept : besoins, spécifications, conception, implémentation, tests, mise en service, maintenance.
+Q Pourquoi la cascade est-elle appelée prédictive ? || Elle planifie tout au départ en supposant le besoin connu.
+Q Que fixe-t-on en prédictif ? || Le périmètre ; délai et coût s’ajustent.
+Q Pourquoi la cascade suppose-t-elle que le besoin est stable ? || Revenir en arrière coûte très cher.
+Q Quel est le risque principal en fin de projet cascade ? || Découvrir en recette que le produit livré ne correspond pas au besoin réel.
+Q Une revue de passage valide-t-elle chaque phase ? || Oui : le commanditaire valide avant de passer à la suivante.
+Q Pourquoi parle-t-on de rigidité ? || Une fois la phase validée, la modifier coûte cher et passe par des procédures.
+Q Dans quel cas la cascade est-elle inadaptée ? || Domaine innovant, besoin flou ou changeant.
+Q Quelle est la bonne attitude face à la cascade ? || La choisir quand le contexte s’y prête, sans la rejeter par principe.
+V La cascade a été formalisée par Winston Royce en 1970. || Vrai.
+V En cascade, on peut facilement revenir à la phase précédente. || Faux : le retour en arrière est impossible dans le processus.
+V Une revue de passage est un jalon formel de validation. || Vrai.
+V La cascade apporte la traçabilité documentaire. || Vrai.
+V La cascade est adaptée à un besoin flou et changeant. || Faux : elle exige un besoin défini à 100 % au départ.
+V Une mise en conformité RGPD est un bon cas pour la cascade. || Vrai : périmètre fixé par la loi, date légale.
+V L’effet tunnel est un avantage de la cascade. || Faux : c’est une limite.
+V La cascade est une erreur historique à abandonner. || Faux : elle reste la référence quand le périmètre est imposé.
+V Le client voit des livraisons fréquentes en cascade. || Faux : rien de fonctionnel avant la fin.
+V La cascade est utilisée dans l’aérospatial et le nucléaire. || Vrai : documentation obligatoire.
+V En cascade, on fixe le périmètre et on ajuste délai et coût. || Vrai : c’est le prédictif.
+V La cascade facilite la coordination de nombreuses équipes. || Vrai : synchronisation par jalons.
+T La cascade a été formalisée par Winston [Royce] en 1970.
+T Une revue de [passage] est un jalon formel de validation.
+T L’effet [tunnel] désigne l’absence de livraison fonctionnelle avant la fin.
+T La cascade exige un besoin défini à [100 %] dès le départ.
+T Le client voit ce qu’il achète avant de payer : visibilité [contractuelle].
+T Chaque exigence est reliée à une conception et à un test : [traçabilité].
+T En cascade, on [fixe] le périmètre, délai et coût s’ajustent.
+T La cascade est adaptée quand le domaine est [maîtrisé].
+T Une mise en conformité [RGPD] est un exemple adapté à la cascade.
+T La cascade se compose de phases [séquentielles].

@@ -1,0 +1,34 @@
+Q En combien d’intentions regroupe-t-on les 12 principes ? || 5 (ou 4 axes selon les supports).
+Q Quelles sont les 5 intentions ? || Livrer de la valeur, accueillir le changement, faire confiance aux personnes, tenir dans la durée, s’améliorer.
+Q Quels principes pour « Livrer de la valeur » ? || 1, 3, 7.
+Q Quels principes pour « Accueillir le changement » ? || 2, 4.
+Q Quels principes pour « Faire confiance aux personnes » ? || 5, 6, 11.
+Q Quels principes pour « Tenir dans la durée » ? || 8, 9, 10.
+Q Quel principe pour « S’améliorer » ? || 12.
+Q Concrètement, que veut dire « livrer de la valeur » ? || Une démo utilisable tous les 15 jours ; le burndown compte des incréments terminés, pas des tâches commencées.
+Q Concrètement, que veut dire « accueillir le changement » ? || Un backlog repriorisable à chaque sprint, un PO joignable au quotidien.
+Q Concrètement, que veut dire « faire confiance aux personnes » ? || On confie le problème, pas la solution ; face-à-face plutôt que quinze messages ; l’architecture émerge de l’équipe.
+Q Concrètement, que veut dire « tenir dans la durée » ? || Rythme soutenable, excellence technique, simplicité.
+Q Concrètement, que veut dire « s’améliorer » ? || Une rétrospective qui produit des actions portées et datées.
+Q Quels sont les 4 axes alternatifs ? || Livraison de valeur, adaptation au changement, collaboration et confiance, équipe auto-organisée.
+Q Quel est le principe 10 ? || La simplicité : l’art de maximiser le travail non fait.
+Q Pourquoi le principe 10 est-il difficile ? || C’est le plus dur à appliquer pour un ingénieur : ne pas écrire ce qui n’est pas nécessaire.
+Q Pourquoi une fonctionnalité non écrite est-elle précieuse ? || Elle ne coûte rien à maintenir, n’a aucun bug et ne crée aucune dette.
+Q Quel est le principe 9 ? || L’excellence technique.
+Q Pourquoi le principe 9 est-il « la condition de survie des autres » ? || Sans tests ni refactoring, l’équipe accélère trois mois puis ralentit jusqu’à l’arrêt.
+Q Comment les principes sont-ils plus utilisables ? || Regroupés par intention et traduits en comportements concrets.
+Q Faut-il réciter les 12 principes à la suite ? || Non : indigeste ; mieux vaut savoir traduire chaque principe en comportement.
+Q Que mesure le burndown dans l’esprit des principes ? || Des incréments terminés, pas des tâches commencées.
+Q À quelle fréquence livrer une démo utilisable ? || Tous les 15 jours environ.
+V Les principes 1, 3, 7 portent sur la livraison de valeur. || Vrai.
+V Le principe 12 concerne la rétrospective. || Vrai.
+V La simplicité consiste à maximiser le travail fait. || Faux : maximiser le travail non fait.
+V Livrer vite sans tests ralentit à terme. || Vrai : accélération trois mois, puis arrêt.
+V Les 12 principes se regroupent toujours en 5 intentions. || Faux : 5 intentions ou 4 axes selon les supports.
+V Une rétrospective doit produire des actions portées et datées. || Vrai.
+T La simplicité est l’art de maximiser le travail non [fait].
+T L’excellence [technique] est la condition de survie des autres principes.
+T Les principes 8, 9, 10 portent sur la tenue dans la [durée].
+T On confie le [problème] à l’équipe, pas la solution.
+T Une [rétrospective] doit produire des actions portées et datées.
+T Un backlog est [repriorisable] à chaque sprint.

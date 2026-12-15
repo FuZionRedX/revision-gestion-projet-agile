@@ -1,0 +1,49 @@
+Q Quels sont les deux axes de la matrice de Stacey ? || L’accord sur quoi faire (exigences) et la certitude sur comment le faire (technologie).
+Q Zone simple de Stacey : exigences et technologie ? || Exigences connues et stables, technologie maîtrisée.
+Q Approche en zone simple ? || Prédictif : cascade, V.
+Q Zone complexe côté besoin : approche ? || Exigences floues, technologie maîtrisée : Scrum.
+Q Zone complexe côté technique : approche ? || Exigences connues, technologie incertaine : agile avec spikes techniques.
+Q Zone chaotique de Stacey : approche ? || Exigences et technologie inconnues : prototypes jetables.
+Q Pourquoi un projet IA est-il complexe sur les deux axes ? || Le métier ne sait pas ce qu’il veut avant d’avoir vu des résultats, et personne ne sait si les données permettent la performance espérée.
+Q Combien de domaines dans Cynefin ? || Cinq : clair, compliqué, complexe, chaotique, confusion.
+Q Domaine clair : que fait-on ? || Constater, classer, appliquer.
+Q Domaine compliqué : que fait-on ? || Constater, analyser, appliquer (un expert trouve la réponse).
+Q Domaine complexe : que fait-on ? || Expérimenter, observer, réagir.
+Q Domaine chaotique : que fait-on ? || Agir d’abord, observer, réagir.
+Q Domaine confusion : que fait-on ? || Découper le problème pour savoir où l’on est.
+Q Différence entre compliqué et complexe ? || Compliqué a une bonne réponse qu’un expert peut trouver ; complexe n’en a pas : on tente, on mesure, on ajuste.
+Q Dans quel domaine la relation cause-effet n’est-elle visible qu’après coup ? || Complexe.
+Q Dans quel domaine n’y a-t-il aucune relation cause-effet ? || Chaotique.
+Q Quelles sont les six questions de la grille de choix de méthode ? || Exigences changeantes ? client disponible ? livraison par morceaux ? coût d’une erreur en production ? certification et traçabilité ? équipe stable ?
+Q La grille de choix porte-t-elle sur la mode du moment ? || Non, aucune question.
+Q Qu’est-ce qu’un hybride ? || Cadrage prédictif et réalisation agile : budget, jalons et architecture fixés, puis sprints.
+Q L’hybride est-il minoritaire ? || Non : il est majoritaire.
+Q Exemple d’hybride dans l’embarqué ? || V au niveau système et agile au niveau composant.
+Q Comment choisit-on la méthode dans un projet hybride ? || Partie par partie.
+Q Core banking, périmètre fixé par la loi : méthode ? || Prédictif.
+Q POC de fraude, résultat incertain : approche ? || Exploration bornée avec critère d’arrêt.
+Q Site vitrine de 3 semaines : approche ? || Itératif léger ; Scrum serait disproportionné.
+Q Freinage autonome ISO 26262 : approche ? || Hybride imposé.
+Q Data warehouse : approche ? || Hybride.
+Q Chatbot RH sur LLM : approche ? || Adaptatif strict.
+Q Faut-il toujours appliquer une méthode ? || Non : savoir ne pas appliquer une méthode fait partie de la compétence.
+Q Quelle est l’erreur de la question « quelle méthode est la meilleure ? » || Elle ignore le degré d’incertitude du projet.
+Q Quelle zone de Stacey exige des prototypes jetables ? || Chaotique.
+Q Quelle zone de Stacey convient à Scrum ? || Complexe côté besoin.
+V La matrice de Stacey croise exigences et technologie. || Vrai.
+V Dans Cynefin, le domaine complexe se traite en « constater, classer, appliquer ». || Faux : expérimenter, observer, réagir.
+V Un projet IA est généralement complexe sur les deux axes de Stacey. || Vrai.
+V Le domaine compliqué n’a pas de bonne réponse. || Faux : il en a une qu’un expert peut trouver.
+V L’hybride est majoritaire. || Vrai.
+V Un site vitrine de 3 semaines justifie Scrum complet. || Faux : disproportionné, itératif léger.
+V La confusion se traite en découpant le problème. || Vrai.
+V Dans le chaotique, on agit d’abord. || Vrai.
+V La grille de choix inclut la mode du moment. || Faux : aucune question n’en parle.
+T Le domaine [complexe] se traite en expérimentant, observant, réagissant.
+T Dans le domaine [chaotique], on agit d’abord.
+T Le domaine [compliqué] a une bonne réponse trouvable par un expert.
+T Dans le domaine [clair], on constate, classe et applique.
+T En zone chaotique de Stacey, on fait des prototypes [jetables].
+T L’approche [hybride] associe cadrage prédictif et réalisation agile.
+T La matrice de [Stacey] croise exigences et technologie.
+T Le domaine de la [confusion] se traite en découpant le problème.

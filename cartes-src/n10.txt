@@ -1,0 +1,59 @@
+Q Qu’est-ce que le cycle en V ? || Une cascade « repliée » : à chaque phase de conception correspond en miroir une phase de test.
+Q Quand le cycle en V est-il apparu ? || Dans les années 1980.
+Q Remplace-t-il la cascade ? || Non : il en corrige un angle mort, le moment où l’on prépare les tests.
+Q Quel est l’apport réel du V ? || Les tests d’un niveau s’écrivent pendant la conception de ce niveau.
+Q À quoi correspond l’analyse des besoins dans le V ? || La recette / validation.
+Q À quoi correspondent les spécifications fonctionnelles ? || Les tests système.
+Q À quoi correspond la conception architecturale ? || Les tests d’intégration.
+Q À quoi correspond la conception détaillée ? || Les tests unitaires.
+Q Que vérifie la recette ? || Le système répond-il au besoin ?
+Q Que vérifient les tests système ? || Le système fait-il ce qui était spécifié ?
+Q Que vérifient les tests d’intégration ? || Les composants s’assemblent-ils ?
+Q Que vérifient les tests unitaires ? || Chaque module fait-il ce qu’il doit ?
+Q Quelle branche du V est la conception ? || La branche descendante.
+Q Quelle branche du V est le test ? || La branche montante.
+Q Pourquoi écrire le plan de recette pendant l’analyse des besoins ? || Cela oblige à rendre chaque exigence vérifiable.
+Q Comment rendre « le système doit être performant » testable ? || « Il répond en moins de 200 ms au 95e percentile sous 500 requêtes par seconde. »
+Q Quel réflexe agile ressemble à celui du V ? || La Definition of Done en Scrum.
+Q Qu’est-ce qu’une exigence non testable ? || Une exigence mal écrite.
+Q Quand prépare-t-on les tests en cascade ? || Après l’implémentation.
+Q Quand prépare-t-on les tests dans le V ? || Dès la conception correspondante.
+Q Détection des anomalies en cascade vs V ? || Cascade : tardive ; V : plus précoce, les critères de test guident la conception.
+Q Coût de correction en cascade vs V ? || Cascade : très élevé si découvert en recette ; V : réduit car les attendus sont formalisés.
+Q Que signifie MOA ? || Maîtrise d’ouvrage : le client, qui exprime le besoin et prononce la recette.
+Q Que signifie MOE ? || Maîtrise d’œuvre : celle qui conçoit et réalise.
+Q Où se situe la MOA dans le V ? || Le haut du V : expression du besoin et recette.
+Q Où se situe la MOE dans le V ? || Le reste du V : architecture puis développement.
+Q Qui prononce la recette ? || La MOA.
+Q Quelle norme encadre l’aéronautique logicielle ? || DO-178C.
+Q Quelle norme encadre l’automobile ? || ISO 26262.
+Q Quelle norme encadre le ferroviaire ? || EN 50128.
+Q Quelle norme encadre le médical ? || IEC 62304.
+Q Où le V est-il imposé ? || Quand une défaillance coûte des vies ou des sommes irrécupérables et qu’une autorité exige la traçabilité.
+Q Citer cinq secteurs où le V est imposé. || Aéronautique, automobile, ferroviaire, médical, spatial et défense.
+Q Pourquoi MOA et MOE sont-elles distinctes dans le V ? || Pour séparer les rôles : qui exprime le besoin et valide, qui conçoit et réalise.
+Q Le V est-il adapté à un besoin flou ? || Non : comme la cascade, il suppose un besoin défini.
+Q Que gagne-t-on avec des tests écrits tôt ? || Des exigences claires et des erreurs découvertes plus tôt, donc moins chères.
+Q Quelle est la différence entre test système et recette ? || Le test système vérifie les spécifications ; la recette vérifie le besoin.
+Q Pourquoi parle-t-on de V ? || La forme du schéma : conception qui descend, test qui remonte, en miroir.
+Q Chaque niveau de conception a-t-il son test ? || Oui : chaque phase de conception a son niveau de test en miroir.
+V Le cycle en V remplace la cascade. || Faux : il corrige un angle mort, le moment où l’on prépare les tests.
+V Dans le V, on écrit les tests de recette pendant l’analyse des besoins. || Vrai.
+V Les tests unitaires correspondent à la conception détaillée. || Vrai.
+V La MOE exprime le besoin et prononce la recette. || Faux : c’est la MOA.
+V Le V est imposé dans l’aéronautique (DO-178C). || Vrai.
+V Les tests d’intégration vérifient l’assemblage des composants. || Vrai.
+V En cascade pure, les tests sont préparés dès la conception. || Faux : après l’implémentation.
+V Le V rend les corrections moins coûteuses que la cascade. || Vrai : attendus formalisés dès le début.
+V ISO 26262 concerne le médical. || Faux : l’automobile ; le médical est IEC 62304.
+V Une exigence non testable est une exigence bien écrite. || Faux : mal écrite.
+T Le V est une cascade [repliée].
+T La MOA est la maîtrise d’[ouvrage].
+T La MOE est la maîtrise d’[œuvre].
+T Les tests [unitaires] correspondent à la conception détaillée.
+T Les tests d’[intégration] correspondent à la conception architecturale.
+T La [recette] correspond à l’analyse des besoins.
+T La norme [DO-178C] encadre l’aéronautique.
+T Les tests d’un niveau s’écrivent pendant la [conception] de ce niveau.
+T Le V est apparu dans les années [1980].
+T Une exigence non [testable] est une exigence mal écrite.

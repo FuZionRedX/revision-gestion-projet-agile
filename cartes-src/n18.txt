@@ -1,0 +1,45 @@
+Q Quelle différence entre valeurs et empirisme ? || Les valeurs disent comment se comporter ; l’empirisme explique pourquoi l’agilité fonctionne.
+Q Hypothèse du processus défini ? || Mêmes entrées, mêmes sorties.
+Q Hypothèse du processus empirique ? || Le résultat ne se déduit pas des entrées.
+Q Pilotage d’un processus défini ? || On planifie une fois, on exécute.
+Q Pilotage d’un processus empirique ? || On observe, on ajuste, on recommence.
+Q Exemple de processus défini ? || Compiler du code.
+Q Exemple de processus empirique ? || Développer un produit nouveau, entraîner un modèle.
+Q Quels sont les trois piliers de l’empirisme ? || Transparence, inspection, adaptation.
+Q Que signifie la transparence ? || Tous voient le même état, défini de la même façon : raison d’être de la DoD.
+Q Que signifie l’inspection ? || Contrôler assez souvent pour détecter une dérive avant qu’elle coûte cher.
+Q Que signifie l’adaptation ? || Ajuster immédiatement, sinon la boucle ne sert à rien.
+Q Quel est le lien entre transparence et DoD ? || La DoD définit « fini » de façon partagée, donc l’état est transparent.
+Q Quel parallèle avec un TP de ML ? || Hypothèse, entraînement, mesure, ajustement.
+Q Qu’est-ce que l’agile-washing ? || Adopter le vocabulaire agile sans changer les pratiques.
+Q Exemples d’agile-washing ? || Réunions renommées « sprint » avec périmètre annuel figé ; chef de projet renommé Scrum Master qui assigne les tâches ; backlog non priorisable ; rétro sans suite.
+Q Qu’est-ce qu’un Scrum-but ? || « On fait Scrum, mais… » : une adaptation qui retire un élément du cadre.
+Q Sans Product Owner, que perd-on ? || La décision de priorité : tout devient prioritaire.
+Q Avec des ajouts en cours de sprint, que perd-on ? || L’engagement.
+Q Sans rétro, que perd-on ? || L’amélioration continue.
+Q Avec une DoD sans tests, que perd-on ? || La transparence.
+Q Un Scrum-but doit-il être subi ? || Non : il se décide en connaissance de cause.
+Q Qu’est-ce que le Ball Point Game ? || Un jeu de Boris Gloger : cinq tours d’estimation, itération et rétro de 2 minutes.
+Q Que montre le score du Ball Point Game ? || Le score final vaut 5 à 10 fois le premier, sans changer de règle ni d’effectif.
+Q Qu’est-ce qui change entre les tours du Ball Point Game ? || Seule l’organisation, décidée par l’équipe.
+Q Que vaut une balle tombée au Ball Point Game ? || 0, comme une fonctionnalité à moitié faite.
+Q Que retient-on du Ball Point Game sur la vélocité ? || Qu’elle se mesure.
+Q Que retient-on du Ball Point Game sur la valeur ? || Qu’elle vient du nombre de boucles.
+Q Que retient-on du Ball Point Game sur le WIP ? || Que limiter le travail en cours augmente le débit.
+Q Qui a conçu le Ball Point Game ? || Boris Gloger.
+V Un processus défini convient à un produit nouveau. || Faux : c’est le processus empirique.
+V L’adaptation immédiate est un pilier de l’empirisme. || Vrai.
+V Renommer une réunion « sprint » suffit à faire du Scrum. || Faux : c’est de l’agile-washing.
+V Au Ball Point Game, le score final vaut 5 à 10 fois le premier. || Vrai.
+V Le Scrum-but se subit. || Faux : il se décide en connaissance de cause.
+V Les trois piliers sont transparence, inspection, adaptation. || Vrai.
+V Une balle tombée au Ball Point Game vaut 1. || Faux : 0.
+V La DoD sert la transparence. || Vrai.
+T Les trois piliers sont transparence, [inspection] et adaptation.
+T Un processus [empirique] s’appuie sur observer, ajuster, recommencer.
+T L’[agile-washing] adopte le vocabulaire sans changer les pratiques.
+T Sans Product Owner, on perd la décision de [priorité].
+T Le [Ball Point Game] est de Boris Gloger.
+T Une balle tombée vaut [0].
+T Limiter le travail en cours augmente le [débit].
+T Compiler du code est un processus [défini].

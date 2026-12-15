@@ -1,0 +1,39 @@
+Q D’où vient une partie de l’agilité ? || Du système de production Toyota, formalisé par Taiichi Ohno à partir des années 1950.
+Q Qui a transposé le Lean au logiciel et quand ? || Mary et Tom Poppendieck, en 2003.
+Q Quelle est l’idée du Lean ? || Chasser tout ce qui ne crée pas de valeur.
+Q Quels sont les 7 gaspillages classiques ? || Surproduction, stocks, attentes, transport, mouvements, sur-traitement, défauts.
+Q Équivalent logiciel de la surproduction ? || Les fonctionnalités non demandées.
+Q Exemple de surproduction ? || Un paramétrage générique « au cas où ».
+Q Équivalent logiciel des stocks ? || Le travail commencé et non livré.
+Q Exemple de stocks ? || Quinze branches ouvertes, rien en production.
+Q Équivalent logiciel des attentes ? || Les délais de validation.
+Q Exemple d’attente ? || Trois jours pour obtenir un accès.
+Q Équivalent logiciel du transport ? || Les passages de main.
+Q Exemple de transport ? || Un ticket qui traverse quatre services.
+Q Équivalent logiciel des mouvements ? || Les changements de contexte.
+Q Exemple de mouvements ? || Un développeur sur trois projets.
+Q Équivalent logiciel du sur-traitement ? || Les processus trop lourds.
+Q Exemple de sur-traitement ? || Un comité pour changer un libellé.
+Q Équivalent logiciel des défauts ? || Bugs, reprises.
+Q Exemple de défaut ? || Une fonctionnalité refaite après recette.
+Q Quel est le huitième gaspillage ajouté par les Poppendieck ? || Le talent inexploité.
+Q Qu’est-ce que le talent inexploité ? || Quand l’organisation empêche les gens de contribuer à ce qu’ils savent faire.
+Q Pourquoi le talent inexploité est-il souvent le plus coûteux ? || Il fait perdre idées et compétences à l’échelle de l’équipe.
+Q Qu’est-ce qu’un flux poussé ? || Chaque étape produit au maximum et les stocks s’accumulent devant l’étape la plus lente.
+Q Qu’est-ce qu’un flux tiré ? || Une étape ne produit que si l’aval est prêt : le travail en cours reste borné.
+Q Si la recette valide 2 fonctionnalités par semaine, pourquoi en développer 8 est-il un gaspillage ? || Cela crée un stock de code non validé qui vieillit.
+Q Quelle est l’origine de la limite de WIP ? || Le flux tiré : borner le travail en cours.
+Q Que signifie WIP ? || Work in progress : travail en cours.
+V Le Lean vient du système de production Toyota. || Vrai.
+V Les stocks logiciels sont des fonctionnalités non demandées. || Faux : c’est la surproduction ; les stocks sont le travail commencé non livré.
+V En flux tiré, une étape produit seulement si l’aval est prêt. || Vrai.
+V Le talent inexploité est un des 7 gaspillages classiques. || Faux : c’est le huitième ajouté par les Poppendieck.
+V Un développeur sur trois projets illustre les mouvements. || Vrai : changements de contexte.
+V En flux poussé, le travail en cours reste borné. || Faux : c’est le flux tiré.
+T Taiichi [Ohno] a formalisé le système Toyota.
+T Les [Poppendieck] ont transposé le Lean au logiciel.
+T En flux [tiré], le travail en cours reste borné.
+T Les passages de main sont le [transport].
+T Les branches ouvertes non livrées sont des [stocks].
+T Le huitième gaspillage est le [talent] inexploité.
+T Les changements de contexte sont des [mouvements].

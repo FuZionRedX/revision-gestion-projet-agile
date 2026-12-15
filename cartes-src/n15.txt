@@ -1,0 +1,35 @@
+Q Les valeurs du Manifeste sont-elles des interdits ? || Non : des préférences ; on valorise davantage ce qui est à gauche sans rejeter ce qui est à droite.
+Q Combien de valeurs a le Manifeste ? || Quatre.
+Q Valeur 1 du Manifeste ? || Les individus et leurs interactions plutôt que les processus et les outils.
+Q Valeur 2 du Manifeste ? || Un logiciel qui fonctionne plutôt qu’une documentation exhaustive.
+Q Valeur 3 du Manifeste ? || La collaboration avec le client plutôt que la négociation contractuelle.
+Q Valeur 4 du Manifeste ? || L’adaptation au changement plutôt que le suivi d’un plan.
+Q Sens de la valeur 1 ? || Une bonne équipe avec un mauvais processus fait mieux que l’inverse.
+Q Contresens de la valeur 1 ? || « Pas besoin de processus » : faux, Scrum est un processus aux règles strictes.
+Q Sens de la valeur 2 ? || La seule mesure fiable de l’avancement est du code qui tourne.
+Q Contresens de la valeur 2 ? || « On ne documente plus » : le mot clé est exhaustive, on écrit ce qui sert à quelqu’un.
+Q Sens de la valeur 3 ? || Un client présent chaque semaine empêche la dérive.
+Q Contresens de la valeur 3 ? || « Plus de contrat » : il existe toujours, rédigé autrement.
+Q Sens de la valeur 4 ? || Un plan est une hypothèse ; si la réalité le contredit, c’est le plan qui a tort.
+Q Contresens de la valeur 4 ? || « On ne planifie plus » : on planifie plus souvent, à chaque sprint et chaque jour.
+Q Quel mot clé évite le contresens sur la documentation ? || « Exhaustive ».
+Q Un projet de machine learning documente-t-il plus ou moins ? || Plus : provenance des données, transformations, hyperparamètres, graine, résultats d’expériences, pistes écartées.
+Q Pourquoi documenter la graine aléatoire en ML ? || Une expérience non reproductible n’a aucune valeur.
+Q Que ne fait-on pas à droite du Manifeste ? || On ne le rejette pas : processus, documentation, contrat et plan restent utiles.
+Q Quelle est la source de chaque contresens ? || L’oubli du mot « plutôt que » : préférence, pas interdit.
+Q Pourquoi un plan est-il une hypothèse ? || Il repose sur ce qu’on sait aujourd’hui, qui peut changer.
+V Le Manifeste interdit les processus et les outils. || Faux : il valorise davantage les individus, sans rejeter les processus.
+V Scrum est un processus aux règles strictes. || Vrai.
+V Le Manifeste dit qu’on ne documente plus. || Faux : le mot clé est exhaustive.
+V Il n’y a plus de contrat en agile. || Faux : il existe toujours, rédigé autrement.
+V En agile, on planifie plus souvent. || Vrai : à chaque sprint et chaque jour.
+V Un projet ML documente moins qu’un projet classique. || Faux : plus (données, hyperparamètres, graine…).
+V Le Manifeste compte quatre valeurs. || Vrai.
+V Si la réalité contredit le plan, c’est la réalité qui a tort. || Faux : c’est le plan.
+T Le Manifeste valorise un logiciel qui [fonctionne] plutôt qu’une documentation exhaustive.
+T Le Manifeste valorise l’[adaptation] au changement plutôt que le suivi d’un plan.
+T Le Manifeste valorise les [individus] et leurs interactions.
+T Le Manifeste valorise la [collaboration] avec le client.
+T Ce sont des [préférences], pas des interdits.
+T Un plan est une [hypothèse].
+T Une expérience non [reproductible] n’a aucune valeur en ML.

@@ -1,0 +1,42 @@
+Q Qu’est-ce que l’effet tunnel ? || La période entre la validation des spécifications et la première démonstration où le client ne voit rien.
+Q Sur un projet de 18 mois, combien de temps sans retour client ? || Environ un an.
+Q Que devient le besoin pendant l’effet tunnel ? || Il bouge : concurrence, réglementation, réorganisation.
+Q Que découvre le client en recette après un effet tunnel ? || Que ce qu’il a signé n’est pas ce qu’il voulait.
+Q Quel principe décrit le coût croissant du changement ? || Plus une erreur est découverte tard, plus elle coûte cher à corriger.
+Q Coût relatif d’une erreur détectée en spécifications ? || 1.
+Q Coût relatif d’une erreur détectée en conception ? || 5.
+Q Coût relatif d’une erreur détectée en codage ? || 10.
+Q Coût relatif d’une erreur détectée en tests ? || 20.
+Q Coût relatif d’une erreur détectée en production ? || 100 et plus.
+Q Les facteurs 1-5-10-20-100 sont-ils exacts ? || Ils se discutent, mais l’ordre de grandeur tient.
+Q L’agilité supprime-t-elle le coût d’une erreur ? || Non : elle fait découvrir les erreurs plus tôt.
+Q Comment l’agilité fait-elle découvrir les erreurs plus tôt ? || En livrant quelque chose d’utilisable toutes les deux semaines plutôt qu’un document.
+Q Comment le prédictif gère-t-il le changement ? || Par le contrat : évaluation d’impact, devis, validation, avenant.
+Q Quel est l’intérêt de la procédure de changement ? || Elle protège les deux parties.
+Q Quels sont les deux effets pervers de la procédure de changement ? || Le client demande tout dès le départ ; chaque changement devient une négociation commerciale.
+Q Pourquoi le client demande-t-il tout dès le départ ? || Car ajouter plus tard est coûteux, y compris ce dont il n’est pas sûr.
+Q Que devient un changement dans un contrat prédictif ? || Une négociation commerciale plutôt qu’une décision produit.
+Q Que dit-on des fonctionnalités développées ? || Une bonne part est rarement ou jamais utilisée.
+Q Quel est le message clé du coût croissant du changement ? || Le coût d’une erreur croît avec la phase où on la découvre ; l’agilité avance la découverte.
+Q Pourquoi un an sans retour est-il risqué ? || Le besoin a pu changer sans que l’équipe le sache.
+Q Quel document protège les deux parties lors d’un changement ? || L’avenant au contrat.
+Q Qu’est-ce qu’un avenant ? || Une modification écrite du contrat suite à une demande de changement validée.
+Q Quelle est la différence de rythme de livraison entre agile et prédictif ? || Agile : un incrément utilisable toutes les deux semaines ; prédictif : des documents jusqu’à la fin.
+Q Pourquoi les erreurs sont-elles moins chères en agile ? || Elles sont découvertes tôt, quand le coût relatif est encore faible.
+Q Un bug découvert en production coûte combien par rapport aux spécifications ? || Environ 100 fois plus, voire plus.
+V L’effet tunnel désigne l’absence de retour client entre spécifications et première démonstration. || Vrai.
+V Une erreur coûte autant en production qu’en spécifications. || Faux : 100 fois plus ou plus.
+V L’agilité supprime le coût d’une erreur. || Faux : elle la fait découvrir plus tôt.
+V Le contrat protège les deux parties lors d’un changement. || Vrai.
+V Chaque changement devient une décision produit en prédictif. || Faux : une négociation commerciale.
+V Une bonne part des fonctionnalités développées est rarement utilisée. || Vrai.
+V Les facteurs de coût 1-5-10-20-100 sont exacts à l’unité près. || Faux : l’ordre de grandeur tient, les facteurs se discutent.
+V Sur 18 mois, le client ne voit rien pendant environ un an. || Vrai.
+T Une erreur en [production] coûte 100 fois plus qu’en spécifications.
+T L’effet [tunnel] laisse le client sans retour pendant des mois.
+T Le changement géré par [avenant] protège les deux parties.
+T L’agilité fait découvrir les erreurs plus [tôt].
+T Une erreur en codage coûte [10] fois plus qu’en spécifications.
+T Une erreur en tests coûte [20] fois plus.
+T Une erreur en conception coûte [5] fois plus.
+T Le client demande tout dès le départ : c’est un effet [pervers].

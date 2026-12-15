@@ -1,0 +1,43 @@
+Q L’agilité est-elle une invention de 2001 ? || Non : c’est l’aboutissement de trente ans de tentatives.
+Q Quelles sont les quatre pressions qui motivent l’agilité ? || Time to market, marché volatile, valeur client, innovation ouverte.
+Q Que signifie time to market ? || Livrer vite.
+Q Que signifie marché volatile ? || Technologies et besoins changent en permanence : il faut s’adapter.
+Q Que signifie valeur client ? || Prioriser selon le besoin réel, pas selon le plan.
+Q Que signifie innovation ouverte ? || Co-construire avec le client.
+Q L’agilité est-elle une méthode ? || Non : c’est une réponse à l’incertitude.
+Q Que s’est-il passé à Garmisch en 1968 ? || La conférence de l’OTAN sur le génie logiciel a posé le diagnostic de la « crise du logiciel ».
+Q En quoi consiste la crise du logiciel ? || Budgets dépassés, retards, résultat qui ne correspond pas au besoin.
+Q La crise du logiciel est-elle résolue ? || Non ; l’agilité est une des façons de la contourner.
+Q Qui a écrit sur la mêlée en 1986 ? || Takeuchi et Nonaka : les équipes performantes avancent comme une mêlée (scrum), pas comme un relais.
+Q Que signifie la métaphore de la mêlée ? || Les équipes avancent ensemble, pas en relais successifs.
+Q Qui a créé le RAD et quand ? || James Martin, en 1991 : prototypage et cycles courts.
+Q Qui a créé le DSDM et quand ? || Dai Clegg (Oracle UK), en 1994.
+Q Que apporte le DSDM ? || Le time-boxing et la priorisation MoSCoW.
+Q Quand et par qui Scrum a-t-il été présenté à OOPSLA ? || En 1995, par Schwaber et Sutherland.
+Q Qui a créé XP et sur quel projet ? || Kent Beck, en 1996, sur le projet de paie C3 de Chrysler.
+Q Qui a créé le FDD et quand ? || Jeff De Luca, en 1997 (Feature Driven Development).
+Q Quand a été écrit le Manifeste agile ? || En février 2001.
+Q Où a été écrit le Manifeste agile ? || À Snowbird (Utah).
+Q Combien de signataires pour le Manifeste ? || 17.
+Q Quelles autres méthodes gravitent autour du Manifeste ? || Crystal, ASD (2000), Kanban, ScrumBan, AUP.
+Q Qu’est-ce que Kanban ? || Un flux visualisé avec limite de travail en cours, issu du Lean.
+Q Quelle est la méthode agile la plus utilisée ? || Scrum.
+Q Que apporte XP que Scrum ne précise pas ? || Les pratiques d’ingénierie.
+Q Dans quel ordre chronologique : Scrum OOPSLA, XP, Manifeste ? || Scrum (1995), XP (1996), Manifeste (2001).
+Q Quel mot vient de l’article de 1986 ? || Scrum.
+V Le Manifeste agile a été rédigé en 2001. || Vrai : février 2001, Snowbird.
+V Scrum a été présenté à OOPSLA en 1995. || Vrai.
+V XP a été créé par Jeff De Luca. || Faux : par Kent Beck ; De Luca a créé FDD.
+V Le DSDM apporte la priorisation MoSCoW. || Vrai.
+V La conférence de Garmisch a eu lieu en 1968. || Vrai.
+V Le Manifeste a 12 signataires. || Faux : 17.
+V L’agilité est une réponse à l’incertitude. || Vrai.
+V Le mot Scrum vient du football américain via la mêlée. || Vrai : rugby, la métaphore de Takeuchi et Nonaka.
+T Le Manifeste agile date de [2001].
+T La crise du logiciel est diagnostiquée à [Garmisch] en 1968.
+T Kent [Beck] a créé XP.
+T Le [DSDM] introduit le time-boxing et MoSCoW.
+T [Takeuchi] et Nonaka ont décrit la mêlée.
+T Le Manifeste a [17] signataires.
+T Le [time to market] est la pression de livrer vite.
+T Kanban est issu du [Lean].

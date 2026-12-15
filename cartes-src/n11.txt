@@ -1,0 +1,54 @@
+Q Qu’est-ce qu’un référentiel ? || Il ne dit pas comment faire, il dit ce qu’il ne faut pas oublier.
+Q Un référentiel est-il une méthode ? || Non.
+Q Qui édite le PMBOK ? || Le PMI (États-Unis).
+Q Qui édite PRINCE2 ? || AXELOS (Royaume-Uni).
+Q Qui édite ISO 21500 / 21502 ? || L’ISO.
+Q Qui édite ICB 4 ? || L’IPMA.
+Q Quelle est la nature du PMBOK 7 ? || Un corpus de connaissances.
+Q Quelle est la nature de PRINCE2 ? || Une méthode structurée.
+Q Quelle est la nature d’ISO 21500 ? || Une norme : vocabulaire et lignes directrices, référence neutre.
+Q Quelle est la nature de l’ICB 4 ? || Un référentiel de compétences, centré sur la personne.
+Q Que retenir du PMBOK 7 ? || 12 principes et 8 domaines de performance ; orienté principes, ouvert à l’agile.
+Q Combien de principes dans le PMBOK 7 ? || 12.
+Q Combien de domaines de performance dans le PMBOK 7 ? || 8.
+Q Que retenir de PRINCE2 ? || 7 principes, 7 thèmes, 7 processus ; gouvernance et justification permanente.
+Q Combien de principes dans PRINCE2 ? || 7.
+Q Combien de thèmes dans PRINCE2 ? || 7.
+Q Combien de processus dans PRINCE2 ? || 7.
+Q Quel moyen mnémotechnique pour PRINCE2 ? || « 7, 7, 7 ».
+Q Quel moyen mnémotechnique pour PMBOK 7 ? || « 12 et 8 ».
+Q Quel référentiel est centré sur les compétences de la personne ? || ICB 4 (IPMA).
+Q Quel référentiel insiste sur la justification permanente du projet ? || PRINCE2.
+Q Quel référentiel est orienté principes et ouvert à l’agile ? || PMBOK 7.
+Q Quel référentiel est une norme neutre de vocabulaire ? || ISO 21500 / 21502.
+Q Quel est le pays d’origine de PRINCE2 ? || Le Royaume-Uni (AXELOS).
+Q Quel est le pays d’origine du PMBOK ? || Les États-Unis (PMI).
+Q Quel référentiel dit « comment organiser la gouvernance » ? || PRINCE2.
+Q Que signifie PMI ? || Project Management Institute.
+Q Que signifie IPMA ? || International Project Management Association.
+Q Pourquoi un référentiel ne suffit-il pas à mener un projet ? || Il liste ce qu’il ne faut pas oublier, mais ne dit pas comment faire.
+Q Quelle différence entre PMBOK et PRINCE2 ? || PMBOK = corpus de connaissances ; PRINCE2 = méthode structurée.
+Q Quelle différence entre norme et méthode ? || La norme donne vocabulaire et lignes directrices ; la méthode dit comment procéder.
+Q Que signifie « référentiel de compétences » ? || Un cadre qui décrit les compétences attendues d’un chef de projet.
+Q Lequel de ces référentiels est une norme internationale ? || ISO 21500 / 21502.
+Q PMBOK 7 est-il réservé au prédictif ? || Non : orienté principes, il est ouvert à l’agile.
+V PRINCE2 est un corpus de connaissances. || Faux : c’est une méthode structurée ; le PMBOK est le corpus.
+V Le PMBOK 7 contient 12 principes et 8 domaines de performance. || Vrai.
+V PRINCE2 contient 7 principes, 7 thèmes, 7 processus. || Vrai.
+V ICB 4 est un référentiel de compétences. || Vrai.
+V PRINCE2 est édité par le PMI. || Faux : par AXELOS ; le PMI édite le PMBOK.
+V ISO 21500 est une norme de vocabulaire et lignes directrices. || Vrai.
+V Un référentiel explique pas à pas comment faire. || Faux : il dit ce qu’il ne faut pas oublier.
+V Le PMBOK 7 est ouvert à l’agile. || Vrai.
+V L’IPMA édite l’ICB 4. || Vrai.
+V PRINCE2 insiste sur la justification permanente. || Vrai.
+T PRINCE2 se retient « [7, 7, 7] ».
+T Le PMBOK 7 se retient « [12] et 8 ».
+T L’ICB 4 est un référentiel de [compétences].
+T Le PMBOK est édité par le [PMI].
+T PRINCE2 est édité par [AXELOS].
+T L’[IPMA] édite l’ICB 4.
+T ISO [21500] est une norme de vocabulaire.
+T Un référentiel dit ce qu’il ne faut pas [oublier].
+T PMBOK 7 a 12 principes et 8 domaines de [performance].
+T PRINCE2 met l’accent sur la [gouvernance].
