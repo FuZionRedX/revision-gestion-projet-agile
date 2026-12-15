@@ -1,0 +1,69 @@
+Q Qu’est-ce qu’un diagramme de Gantt ? || La représentation du planning : tâches à gauche, temps en haut, une barre par tâche.
+Q Le Gantt est-il une méthode de calcul ? || Non : c’est la représentation du planning ; le calcul se fait en PERT.
+Q Où place-t-on la barre d’une tâche dans un Gantt ? || À sa DTO.
+Q Que représentent les flèches d’un Gantt ? || Les dépendances entre tâches.
+Q Que représentent les losanges d’un Gantt ? || Les jalons.
+Q Comment représente-t-on le chemin critique dans un Gantt ? || En rouge.
+Q Comment représente-t-on les marges dans un Gantt ? || Par des hachures.
+Q Que montre la ligne du jour ? || L’avancement par rapport au planning à la date courante.
+Q Quelles sont les limites du Gantt ? || Illisible au-delà d’une cinquantaine de lignes ; suppose les durées connues à l’avance.
+Q Pourquoi indiquer la ressource sur chaque barre ? || Pour faire apparaître les surcharges.
+Q Deux barres en parallèle pour la même personne : que signifie-t-il ? || Un conflit de ressource à résoudre.
+Q Quel est le piège de l’avancement déclaratif ? || « Où en es-tu ? » donne toujours « à 90 % » : les derniers 10 % prennent aussi 90 % du temps.
+Q Que dit-on des premiers et des derniers 90 % ? || Les premiers 90 % prennent 90 % du temps, les 10 % restants aussi.
+Q Que dit la règle 0/100 ? || Une tâche vaut 0 % tant qu’elle n’est pas finie, 100 % ensuite.
+Q Pourquoi la règle 0/100 est-elle utile ? || Brutale mais incontestable : plus de « presque fini ».
+Q Que faire d’une tâche trop longue pour la règle 0/100 ? || La découper jusqu’à tenir dans une unité de suivi : jalonnement fin.
+Q Que signifie VP ? || Valeur planifiée : ce qu’on aurait dû produire à cette date.
+Q Que signifie VA ? || Valeur acquise : ce qu’on a réellement produit, valorisé au budget prévu.
+Q Que signifie CR ? || Coût réel : ce que ça a coûté.
+Q Quelle est la formule de l’IPD ? || IPD = VA / VP (indice de performance des délais).
+Q Quelle est la formule de l’IPC ? || IPC = VA / CR (indice de performance des coûts).
+Q Que signifie IPD < 1 ? || Le projet est en retard.
+Q Que signifie IPD > 1 ? || Le projet est en avance.
+Q Que signifie IPC < 1 ? || Le projet est plus cher que prévu.
+Q Que signifie IPC > 1 ? || Le projet coûte moins cher que prévu.
+Q Que signifie IPD = 1 ? || Le projet est exactement dans le planning.
+Q Exemple du cours : VP 100 k€, VA 80 k€, CR 110 k€. IPD ? || 0,80 : 80 % du prévu produit, donc en retard.
+Q Exemple du cours : VP 100 k€, VA 80 k€, CR 110 k€. IPC ? || 0,73 (80 / 110) : plus cher que prévu.
+Q Exemple du cours : que conclure ? || On a produit 80 % du prévu en dépensant 110 % du budget de ce travail : dérive sur les deux axes.
+Q Où se place la VA dans les deux formules ? || Toujours au numérateur.
+Q Avec quoi compare-t-on la VA pour le délai ? || Avec la VP (valeur planifiée).
+Q Avec quoi compare-t-on la VA pour le coût ? || Avec le CR (coût réel).
+Q Comment retenir quel indice parle de délai ? || IPD = VA / VP : on compare le produit au prévu, donc le délai (D).
+Q Comment retenir quel indice parle de coût ? || IPC = VA / CR : on compare le produit au dépensé, donc le coût (C).
+Q Pourquoi la VA est-elle valorisée au budget prévu ? || Pour comparer ce qui a été fait au prix prévu, indépendamment de ce qu’on a dépensé.
+Q IPD < 1 et IPC > 1 : situation ? || En retard mais moins cher que prévu.
+Q IPD > 1 et IPC < 1 : situation ? || En avance mais plus cher que prévu.
+Q IPD < 1 et IPC < 1 : situation ? || En retard et plus cher : le pire des cas.
+Q IPD > 1 et IPC > 1 : situation ? || En avance et moins cher que prévu.
+Q Pourquoi calcule-t-on en PERT et communique-t-on en Gantt ? || Le PERT sert à calculer dates et marges ; le Gantt est lisible pour le suivi et la communication.
+Q Que montre un Gantt qu’un PERT montre mal ? || La durée et le chevauchement des tâches dans le temps, et l’avancement.
+Q Que montre un PERT qu’un Gantt montre mal ? || Les dépendances et le chemin critique sur des réseaux complexes.
+Q Pourquoi le suivi à « 90 % » est-il trompeur ? || C’est déclaratif et subjectif ; il masque le travail restant.
+Q Pourquoi découper les tâches en petites unités ? || Pour appliquer 0/100 et obtenir un avancement mesurable.
+Q Qu’est-ce qu’un jalon ? || Un point de contrôle sans durée, représenté par un losange.
+V Le Gantt est une méthode de calcul du planning. || Faux : c’est une représentation ; on calcule en PERT.
+V La VA est toujours au numérateur. || Vrai : IPD = VA/VP, IPC = VA/CR.
+V IPC < 1 signifie que le projet coûte plus que prévu. || Vrai.
+V IPD < 1 signifie que le projet est en avance. || Faux : en retard.
+V Selon la règle 0/100, une tâche à moitié finie vaut 50 %. || Faux : elle vaut 0 % tant qu’elle n’est pas finie.
+V Le Gantt devient illisible au-delà d’une cinquantaine de lignes. || Vrai.
+V Le chemin critique est en rouge dans le Gantt. || Vrai.
+V Le CR est ce qu’on aurait dû dépenser. || Faux : c’est ce qui a réellement été dépensé ; ce qui était prévu est la VP.
+V La valeur acquise est valorisée au coût réel. || Faux : au budget prévu.
+V L’avancement déclaratif est toujours fiable. || Faux : « à 90 % » revient toujours.
+V Deux barres parallèles pour la même personne indiquent un conflit. || Vrai : surcharge de ressource.
+V Les losanges représentent les jalons. || Vrai.
+T L’IPD vaut VA divisée par [VP].
+T L’IPC vaut VA divisée par [CR].
+T La règle [0/100] interdit les avancements partiels.
+T Un [jalon] est représenté par un losange.
+T La VP est la valeur [planifiée].
+T La VA est la valeur [acquise].
+T Le CR est le coût [réel].
+T Un IPD inférieur à 1 signifie un [retard].
+T Un IPC inférieur à 1 signifie un [surcoût].
+T On calcule en PERT et on communique en [Gantt].
+T Le Gantt est illisible au-delà d’une [cinquantaine] de lignes.
+T Les deux barres en parallèle pour une même personne révèlent une [surcharge].

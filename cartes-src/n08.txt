@@ -1,0 +1,71 @@
+Q Qu’est-ce qu’un risque ? || Un événement qui n’est pas encore survenu et qui pourrait nuire au projet.
+Q Quand un risque survenu devient-il un problème ? || Dès qu’il est survenu : on passe en gestion d’incident.
+Q Différence entre danger et risque ? || Le danger existe en permanence ; le risque est la probabilité qu’il cause réellement un préjudice.
+Q Quelles sont les 4 étapes de la gestion des risques du cours ? || Formuler, coter, choisir une stratégie, tenir le registre.
+Q Comment formule-t-on un risque ? || Cause → événement → conséquence : « Parce que…, il se peut que…, ce qui aurait pour effet… ».
+Q Pourquoi « problème de données » est-il une mauvaise formulation ? || Inutilisable : il ne montre ni cause, ni événement, ni conséquence chiffrée.
+Q À quoi sert une formulation complète ? || Elle montre tout de suite les leviers d’action.
+Q Comment cote-t-on un risque ? || Probabilité P et impact I de 1 à 5 ; criticité = P × I.
+Q Quelle est la formule de la criticité ? || Criticité = probabilité × impact.
+Q Quelle plage de criticité correspond au rouge ? || 15 à 25 : inacceptable, plan d’action immédiat.
+Q Quelle plage correspond à l’orange ? || 6 à 12 : à surveiller, plan de contingence et revue à chaque jalon.
+Q Quelle plage correspond au vert ? || 1 à 5 : acceptable, consigné et surveillé.
+Q Que fait-on d’un risque rouge ? || Un plan d’action immédiat.
+Q Que fait-on d’un risque orange ? || On surveille, avec un plan de contingence et une revue à chaque jalon.
+Q Que fait-on d’un risque vert ? || On le consigne et on le surveille.
+Q Qu’ajoute l’AMDEC à la cotation ? || La non-détection : un risque rare qui ne se voit qu’en production est plus dangereux qu’un risque fréquent détecté tout de suite.
+Q Quelles sont les quatre stratégies de réponse ? || Éviter, réduire, transférer, accepter.
+Q Que signifie éviter un risque ? || Supprimer la cause, quitte à changer le périmètre.
+Q Que signifie réduire un risque ? || Baisser sa probabilité ou son impact.
+Q Que signifie transférer un risque ? || Le confier à un tiers : sous-traitance, assurance.
+Q Que signifie accepter un risque ? || L’assumer, éventuellement avec une provision.
+Q Exemple d’évitement ? || Renoncer au sous-corpus sensible ; choisir une technologie maîtrisée.
+Q Exemple de réduction ? || Lancer l’annotation dès la semaine 1 ; former l’équipe ; ajouter des tests ou 10 % de marge.
+Q Exemple de transfert ? || Sous-traiter l’annotation avec engagement de qualité ; souscrire une assurance.
+Q Exemple d’acceptation ? || Assumer un risque faible avec une provision.
+Q Même « accepter » est-il une décision ? || Oui : tout risque identifié doit avoir une réponse.
+Q Qu’est-ce qu’un plan de contingence ? || Un plan décidé à froid, à déclencher quand un signal observable apparaît.
+Q Exemple de déclencheur de contingence du cours ? || « Si au 15 novembre l’accord inter-annotateurs reste sous 0,70, on passe de 8 à 4 catégories. »
+Q Pourquoi décider du plan de contingence à froid ? || Pour ne pas improviser sous pression le jour où le risque survient.
+Q Quelles colonnes contient un registre des risques ? || Référence, risque, P, I, criticité, stratégie, action, porteur, déclencheur.
+Q Que vérifier dans un registre des risques ? || Formulation complète, criticité = P × I, stratégie cohérente avec la zone, porteurs présents dans la RACI.
+Q Pourquoi chaque porteur doit-il figurer dans la RACI ? || Pour que chaque risque ait un responsable réel du projet.
+Q Quand relit-on le registre ? || À chaque jalon, ou à chaque revue de sprint.
+Q Qu’est-ce qu’un registre qu’on ne relit pas ? || Un document mort.
+Q Quelle est la variante qualitative de la cotation ? || Une matrice 3 × 3 : probabilité (rare, possible, probable) × impact (faible, moyen, fort).
+Q Quelle case de la matrice 3 × 3 est critique ? || « Probable × fort ».
+Q Quelle case de la matrice 3 × 3 est négligeable ? || « Rare × faible ».
+Q Un risque de probabilité 5 et d’impact 5 : criticité ? || 25, zone rouge.
+Q Un risque rare et fort, que fait-on typiquement ? || Plan de contingence et surveillance : criticité moyenne mais impact lourd.
+Q Pourquoi coter les risques ? || Pour prioriser l’effort sur ceux qui comptent.
+Q Exemple de formulation correcte du cours ? || « Parce que seuls 30 % des tickets sont étiquetés, le volume d’entraînement peut être insuffisant, ce qui retarderait la recette de 4 semaines. »
+Q Un risque peut-il être positif ? || Oui, en gestion de projet on parle d’opportunité ; ici on traite surtout les menaces.
+Q Quelle différence entre risque et problème pour le plan d’action ? || Un risque se prévient (plan de réponse) ; un problème se traite (incident).
+Q Qui porte un risque dans le registre ? || Une personne nommée, présente dans la RACI.
+Q Pourquoi un risque non détecté est-il plus dangereux ? || On ne peut pas réagir à ce qu’on ne voit pas : c’est l’idée de l’AMDEC.
+V Un risque est un événement déjà survenu. || Faux : une fois survenu, c’est un problème.
+V La criticité est égale à probabilité × impact. || Vrai.
+V Une criticité de 16 est dans la zone rouge. || Vrai : 15-25.
+V Une criticité de 6 est dans la zone verte. || Faux : 6-12 est orange.
+V Une criticité de 4 est dans la zone verte. || Vrai : 1-5.
+V « Accepter » n’est pas une décision. || Faux : c’est une décision, éventuellement avec provision.
+V Sous-traiter l’annotation est un transfert. || Vrai.
+V Éviter un risque peut impliquer de changer le périmètre. || Vrai.
+V Le registre des risques se rédige une fois et ne bouge plus. || Faux : on le revoit à chaque jalon ou revue de sprint.
+V Le plan de contingence se décide à chaud, le jour du problème. || Faux : décidé à froid, avec un déclencheur observable.
+V L’AMDEC ajoute la non-détection. || Vrai.
+V Un risque s’écrit « problème de données » dans un bon registre. || Faux : il faut cause, événement, conséquence.
+V Un risque orange se surveille avec un plan de contingence. || Vrai.
+V Tout risque identifié doit avoir une réponse. || Vrai : même « accepter ».
+T Un risque qui survient devient un [problème].
+T La criticité vaut probabilité × [impact].
+T Un risque rouge appelle un plan d’[action] immédiat.
+T Les quatre stratégies sont éviter, réduire, [transférer] et accepter.
+T Une formulation de risque suit le schéma cause → [événement] → conséquence.
+T Le [registre] des risques contient une ligne par risque.
+T L’[AMDEC] ajoute la non-détection à la cotation.
+T Un plan de [contingence] est déclenché par un signal observable.
+T La sous-traitance est une stratégie de [transfert].
+T Chaque risque a un [porteur] présent dans la RACI.
+T La matrice 3 × 3 croise probabilité et [impact].
+T Le danger existe en permanence ; le [risque] est la probabilité qu’il cause un préjudice.

@@ -1,0 +1,74 @@
+Q Que mesure la charge d’une tâche ? || La quantité de travail, en jours-homme.
+Q Que mesure la durée d’une tâche ? || Le temps nécessaire pour effectuer le travail, en jours ouvrés.
+Q Que désigne le délai ? || Le temps calendaire disponible : une date ou un nombre de jours calendaires.
+Q Dans quelle unité exprime-t-on la charge ? || En jours-homme (ou heures-homme).
+Q Dans quelle unité exprime-t-on le plus souvent la durée ? || En jours ouvrés.
+Q Un délai se donne-t-il en jours ouvrés ou calendaires ? || En jours calendaires : c’est une date ou un temps disponible, week-ends compris.
+Q Quelle formule relie charge, durée et nombre de personnes ? || Durée ≈ charge / nombre de personnes (à temps plein, travail partageable).
+Q Une charge de 10 jours-homme, 2 personnes à temps plein : quelle durée ? || Environ 5 jours, si le travail se partage bien.
+Q Une charge de 20 jours-homme, 4 personnes à temps plein : quelle durée ? || Environ 5 jours, si le travail se partage bien.
+Q Une charge de 30 jours-homme avec 1 personne : quelle durée ? || 30 jours ouvrés.
+Q Pourquoi la durée n’est-elle pas toujours charge divisée par le nombre de personnes ? || Parce que tout le travail ne se partage pas, et qu’il faut coordonner, former, attendre.
+Q Donne un exemple de tâche qui ne se partage pas. || Faire cuire un gâteau : neuf cuisiniers ne le font pas cuire en 1/9 du temps ; ou une recette de code qui dépend d’une seule décision.
+Q Que dit la loi de Brooks ? || Ajouter des personnes à un projet en retard le retarde davantage.
+Q Pourquoi ajouter des personnes à un projet en retard le retarde-t-il ? || Les nouveaux doivent être formés, et le coût de coordination croît plus vite que la capacité ajoutée.
+Q Qui a formulé la loi de Brooks ? || Fred Brooks, dans « The Mythical Man-Month » (le mythe du mois-homme).
+Q Pourquoi le « mois-homme » est-il un mythe ? || Parce qu’hommes et mois ne sont pas interchangeables : plus de personnes ne veut pas dire proportionnellement moins de temps.
+Q Comment le nombre de canaux de communication évolue-t-il avec l’équipe ? || Il croît plus vite que l’équipe : n personnes ont n(n−1)/2 liens possibles.
+Q Combien de liens de communication pour 4 personnes ? || 6 (4 × 3 / 2).
+Q Combien de liens de communication pour 5 personnes ? || 10 (5 × 4 / 2).
+Q Combien de liens de communication pour 10 personnes ? || 45 (10 × 9 / 2).
+Q Combien de liens de communication pour 3 personnes ? || 3 (3 × 2 / 2).
+Q Un projet est en retard : première réponse tentante, et pourquoi est-elle risquée ? || Ajouter du monde ; risquée car formation et coordination ralentissent d’abord l’équipe existante.
+Q Que faire plutôt qu’ajouter des personnes sur un projet en retard ? || Négocier le périmètre, revoir le planning, supprimer ce qui est secondaire, protéger l’équipe des interruptions.
+Q Combien d’heures productives par jour faut-il compter par personne ? || 5 à 6 heures, pas 7.
+Q Pourquoi une personne n’est-elle pas productive 7 h par jour sur son projet ? || Réunions, mails, interruptions, tâches annexes.
+Q Qu’est-ce que le taux d’affectation ? || La part du temps d’une personne consacrée au projet (100 %, 50 %…).
+Q Un projet planifié à 100 % d’affectation est… || … déjà en retard : aucune marge pour les aléas.
+Q Pourquoi planifier à 100 % est-il une erreur ? || L’imprévu existe toujours ; sans marge, tout aléa décale le projet.
+Q Une personne affectée à 50 % pendant 10 jours ouvrés fournit quelle charge ? || 5 jours-homme.
+Q Quelle différence entre charge et durée avec un exemple ? || 10 jours-homme de charge peuvent durer 10 jours (1 personne) ou 5 jours (2 personnes) : même charge, durées différentes.
+Q Quel est le piège classique avec le mot « délai » ? || Le confondre avec la durée : le délai est subi (date), la durée est calculée.
+Q Le client dit « livraison le 30 juin » : est-ce un délai ou une durée ? || Un délai (date imposée) ; la durée est ce que le travail demande réellement.
+Q Que faire si la durée calculée dépasse le délai ? || Réduire le périmètre, ajouter des ressources avec prudence, ou renégocier le délai.
+Q Comment convertir des jours-homme en durée avec 5,5 h productives par jour ? || Heures de travail / 5,5 = jours nécessaires pour une personne.
+Q Une tâche demande 33 heures de travail, à 5,5 h productives par jour : combien de jours ? || 6 jours (33 / 5,5).
+Q Pourquoi parler en jours-homme plutôt qu’en jours tout court ? || Pour séparer la quantité de travail de la façon de l’organiser (qui, combien de personnes).
+Q Deux personnes à 50 % sur une tâche de 10 jours-homme : durée ? || 10 jours (2 × 50 % = 1 personne équivalente).
+Q Une charge de 12 jours-homme avec 3 personnes à 100 % : durée ? || 4 jours si le travail se partage bien.
+Q Que signifie « équivalent temps plein » ? || Une personne à 100 % ; deux personnes à 50 % font 1 équivalent temps plein.
+Q La charge dépend-elle du nombre de personnes ? || Non en principe : c’est la quantité de travail ; la durée, elle, en dépend.
+Q La durée dépend-elle du nombre de personnes ? || Oui : plus de personnes peut réduire la durée, dans la limite de ce qui se partage.
+Q Le délai dépend-il du nombre de personnes ? || Non : c’est une contrainte externe (date), indépendante de l’équipe.
+V La charge s’exprime en jours calendaires. || Faux : en jours-homme. Le calendaire concerne le délai.
+V Le délai est une contrainte de temps calendaire. || Vrai : date de fin ou nombre de jours calendaires disponibles.
+V Ajouter des développeurs sur un projet en retard le rattrape toujours. || Faux : loi de Brooks, il est souvent retardé davantage.
+V Une personne est productive 7 h par jour sur son projet. || Faux : compter 5 à 6 h productives.
+V Une charge de 10 jours-homme dure toujours 5 jours avec 2 personnes. || Faux : seulement si le travail se partage bien.
+V Un projet planifié à 100 % est déjà en retard. || Vrai : il n’y a aucune marge pour les aléas.
+V Charge et durée sont deux mots pour la même chose. || Faux : la charge est du travail, la durée du temps écoulé.
+V La loi de Brooks vient de Fred Brooks. || Vrai : « The Mythical Man-Month ».
+V Les liens de communication croissent plus vite que l’équipe. || Vrai : n(n−1)/2 liens pour n personnes.
+V Le délai se calcule à partir de la charge. || Faux : le délai est imposé ; c’est la durée qui se calcule.
+V Deux personnes à 50 % équivalent à une personne à temps plein. || Vrai : équivalent temps plein.
+V Former les nouveaux arrivants n’a aucun coût. || Faux : c’est un coût de formation qui ralentit les anciens.
+V Un jour-homme et une journée calendaire, c’est pareil. || Faux : un jour-homme est une quantité de travail ; une journée calendaire est un temps écoulé.
+V Plus on est nombreux, plus la coordination coûte. || Vrai : liens de communication, réunions, synchronisation.
+V Tout travail se partage parfaitement entre les personnes. || Faux : certaines tâches sont indivisibles ou séquentielles.
+T La [charge] se mesure en jours-homme.
+T La [durée] se mesure en jours ouvrés.
+T Le [délai] est le temps calendaire disponible.
+T La loi de [Brooks] dit qu’ajouter du monde à un projet en retard le retarde.
+T On compte [5 à 6] heures productives par jour et par personne.
+T Un projet planifié à [100 %] est déjà en retard.
+T Une charge de 10 jours-homme à 2 personnes donne environ [5] jours.
+T Le coût de [coordination] croît plus vite que la capacité ajoutée.
+T La [charge] est de la quantité de travail ; la durée est du temps.
+T Une personne à 50 % pendant 10 jours fournit [5] jours-homme.
+T Le travail ne se partage pas toujours : la durée n’est pas toujours charge divisée par le nombre de [personnes].
+T Les nouveaux arrivants doivent être [formés], ce qui ralentit l’équipe.
+T Les interruptions, réunions et mails réduisent le temps [productif].
+T Le [délai] est une contrainte externe, souvent imposée par le client.
+T Ajouter des personnes ne réduit la durée que si le travail se [partage].
+Q Que faire de la marge dans un planning réaliste ? || Prévoir des aléas : ne pas affecter les personnes à 100 %, garder du temps pour l’imprévu.
+Q Quelle est l’idée-clé du paragraphe « charge, durée, délai » ? || Ne pas confondre travail, temps de réalisation et temps disponible ; la durée n’est pas la charge divisée par n si le travail ne se partage pas.

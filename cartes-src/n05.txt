@@ -1,0 +1,79 @@
+Q Quel est le but d’une estimation ? || Pas d’avoir juste, mais de connaître sa marge d’erreur et de la communiquer.
+Q Une estimation peut-elle être exacte ? || Non, toute estimation est fausse ; on cherche à en connaître l’incertitude.
+Q Qu’est-ce que le jugement d’expert ? || Demander à quelqu’un qui a déjà fait ce type de travail ; à utiliser toujours, en complément.
+Q Qu’est-ce que l’estimation par analogie ? || Comparer à un projet passé similaire ; utile en amont avec peu d’infos, précision ±50 %.
+Q Qu’est-ce que l’estimation paramétrique ? || Appliquer un ratio connu (ex. 1 min par ticket × 500 tickets) ; précision ±25 %.
+Q Qu’est-ce que l’estimation bottom-up ? || Estimer chaque lot de la WBS puis additionner ; précision ±10-15 %.
+Q Quelle méthode est la plus précise ? || Le bottom-up (±10-15 %), mais il faut avoir la WBS.
+Q Quelle méthode est la moins précise ? || L’analogie (±50 %).
+Q Quand utiliser l’analogie ? || En amont du projet, quand on a peu d’informations.
+Q Quand utiliser le paramétrique ? || Quand le domaine est maîtrisé et qu’on dispose d’un historique.
+Q Quand utiliser le bottom-up ? || Après la WBS, quand les lots sont définis.
+Q Quelle précision pour l’analogie ? || Environ ±50 %.
+Q Quelle précision pour le paramétrique ? || Environ ±25 %.
+Q Quelle précision pour le bottom-up ? || Environ ±10 à 15 %.
+Q Que sont les trois points d’une estimation ? || O optimiste, M le plus probable, P pessimiste.
+Q Que représente O ? || La durée optimiste : tout se passe bien.
+Q Que représente M ? || La durée la plus probable.
+Q Que représente P ? || La durée pessimiste : les difficultés prévisibles arrivent, pas la catastrophe.
+Q Quelle est la formule de l’estimation PERT ? || E = (O + 4M + P) / 6.
+Q Pourquoi M pèse-t-il 4 fois dans la formule ? || Parce que c’est le scénario le plus probable.
+Q Pourquoi divise-t-on par 6 ? || Car 1 + 4 + 1 = 6 : la somme des poids.
+Q Quelle est la formule de l’écart-type ? || σ = (P − O) / 6.
+Q Que mesure σ ? || L’incertitude de l’estimation.
+Q Comment annonce-t-on une estimation trois points ? || E ± 2σ, soit environ 95 % des cas.
+Q Que couvre l’intervalle E ± 2σ ? || Environ 95 % des cas.
+Q O = 3, M = 6, P = 15 : calcule E et σ. || E = (3 + 24 + 15) / 6 = 7 ; σ = (15 − 3) / 6 = 2.
+Q Avec E = 7 et σ = 2, que annonce-t-on ? || « 7 jours, entre 3 et 11 », pas « une semaine ».
+Q Pourquoi E (7) est-il plus grand que M (6) dans l’exemple ? || La marge vers le haut (9 j) est trois fois celle vers le bas (3 j).
+Q Si O, M et P sont symétriques autour de M, que vaut E ? || E = M.
+Q Que vaut l’écart-type si O = P ? || 0 : aucune incertitude.
+Q Pourquoi ne pas annoncer simplement « une semaine » ? || On cache l’incertitude : mieux vaut annoncer une valeur et sa fourchette.
+Q Qu’est-ce que l’excès de confiance ? || Sous-estimer l’incertitude et donner des fourchettes trop étroites.
+Q Quelle contre-mesure à l’excès de confiance ? || Trois points et imposer le scénario pessimiste.
+Q Qu’est-ce que l’ancrage en estimation ? || Le premier chiffre entendu influence toutes les estimations suivantes.
+Q Quelle contre-mesure à l’ancrage ? || Estimation silencieuse et simultanée : le planning poker.
+Q Qu’est-ce que le sophisme de planification ? || Estimer de façon trop optimiste en ignorant les durées réelles des projets passés.
+Q Quelle contre-mesure au sophisme de planification ? || Partir des durées réelles des projets passés.
+Q Quelle est la bonne réponse à la pression hiérarchique sur une estimation ? || Négocier le périmètre, jamais l’estimation.
+Q Qu’est-ce que le syndrome de l’étudiant ? || Attendre la dernière minute pour s’y mettre.
+Q Contre-mesure au syndrome de l’étudiant ? || Des jalons intermédiaires courts.
+Q Que dit la loi de Parkinson ? || Le travail occupe tout le temps disponible.
+Q Contre-mesure à la loi de Parkinson ? || Le time-boxing : on borne le temps alloué.
+Q Pourquoi « atteindre 90 % de précision » n’a-t-il pas de durée en IA ? || Personne ne sait si c’est atteignable avec les données disponibles.
+Q Que faire plutôt que deviner une durée pour un résultat de modèle ? || Changer la nature de l’engagement : trois jours d’exploration, puis on décide.
+Q Comment s’appelle cet engagement borné en agile ? || Un spike (module 4).
+Q En IA, sur quoi s’engage-t-on ? || Sur un effort borné, jamais sur un résultat de modèle.
+Q Quelle méthode d’estimation choisir en amont avec peu d’informations ? || L’analogie, en complément du jugement d’expert.
+Q Quelle méthode d’estimation choisir quand on a un historique et un ratio ? || Le paramétrique.
+Q Pourquoi estimer silencieusement et en même temps ? || Pour éviter l’ancrage : personne n’est influencé par le premier chiffre.
+Q Qu’est-ce que le planning poker ? || Chacun estime en secret avec une carte, puis on révèle tout en même temps et on discute les écarts.
+Q Quel est le risque d’une estimation donnée sous pression ? || Elle devient un engagement contraint plutôt qu’une prévision honnête.
+V Une estimation peut être exacte si l’expert est bon. || Faux : toute estimation est fausse ; on communique sa marge d’erreur.
+V Le bottom-up s’appuie sur la WBS. || Vrai : on estime chaque lot puis on additionne.
+V L’analogie est plus précise que le bottom-up. || Faux : ±50 % contre ±10-15 %.
+V Dans E = (O + 4M + P) / 6, M a le plus grand poids. || Vrai : M pèse 4 fois.
+V σ = (P − O) / 6. || Vrai : mesure de l’incertitude.
+V On annonce l’estimation trois points sous la forme E ± 2σ. || Vrai : environ 95 % des cas.
+V Le planning poker combat l’ancrage. || Vrai : estimation silencieuse et simultanée.
+V Face à la pression hiérarchique, on négocie l’estimation. || Faux : on négocie le périmètre, jamais l’estimation.
+V Le jugement d’expert s’utilise seulement en dernier recours. || Faux : toujours, en complément.
+V La loi de Parkinson se combat par le time-boxing. || Vrai.
+V Un projet d’IA peut s’engager sur « 90 % de précision en 2 mois ». || Faux : on s’engage sur un effort borné (spike), pas sur un résultat.
+V Le pessimiste P représente la catastrophe totale. || Faux : les difficultés prévisibles, pas la catastrophe.
+V Le sophisme de planification se combat avec les durées réelles du passé. || Vrai.
+V L’estimation paramétrique demande un historique. || Vrai : un ratio connu sur un domaine maîtrisé.
+T Toute estimation est [fausse] : on communique sa marge d’erreur.
+T L’estimation [bottom-up] additionne les lots de la WBS.
+T L’estimation par [analogie] compare à un projet passé.
+T L’estimation [paramétrique] utilise un ratio connu.
+T La formule trois points est E = (O + 4M + P) / [6].
+T L’écart-type vaut (P − O) / [6].
+T On annonce E ± [2σ], soit environ 95 % des cas.
+T Le [planning poker] combat l’ancrage.
+T Contre la loi de Parkinson, on utilise le [time-boxing].
+T Face à la pression, on négocie le [périmètre], jamais l’estimation.
+T Un [spike] est une exploration bornée dans le temps.
+T Le syndrome de l’[étudiant] pousse à tout faire à la dernière minute.
+T Le sophisme de [planification] ignore les durées réelles passées.
+T L’excès de [confiance] se combat en imposant le scénario pessimiste.

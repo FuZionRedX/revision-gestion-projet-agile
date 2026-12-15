@@ -1,0 +1,77 @@
+Q Que décrit la WBS, et que décrit l’ordonnancement ? || La WBS dit quoi ; l’ordonnancement dit dans quel ordre et à quelle date.
+Q Que signifie DTO ? || Date de début au plus tôt.
+Q Que signifie FTO ? || Date de fin au plus tôt.
+Q Que signifie DTA ? || Date de début au plus tard (sans retarder le projet).
+Q Que signifie FTA ? || Date de fin au plus tard (sans retarder le projet).
+Q Comment dessine-t-on le réseau PERT ? || Une boîte par tâche, une flèche de chaque antécédent vers la tâche.
+Q Que fait la passe avant ? || Elle va de gauche à droite et calcule DTO et FTO.
+Q Que fait la passe arrière ? || Elle va de droite à gauche et calcule FTA et DTA.
+Q À quelle date commence la première tâche ? || À 0.
+Q Quelle formule donne la FTO ? || FTO = DTO + durée.
+Q Quelle formule donne la DTA ? || DTA = FTA − durée.
+Q Plusieurs prédécesseurs : comment fixer la DTO ? || La plus tardive de leurs FTO : on attend le dernier.
+Q Plusieurs successeurs : comment fixer la FTA ? || La plus précoce de leurs DTA.
+Q Que donne la FTO de la dernière tâche ? || La durée du projet.
+Q Quelle FTA donne-t-on à la dernière tâche dans la passe arrière ? || La durée du projet (sa FTO).
+Q Comment calcule-t-on la marge totale ? || DTA − DTO (ou FTA − FTO).
+Q Que signifie la marge totale ? || Le retard possible sans retarder le projet.
+Q Comment définit-on la marge libre ? || DTO du successeur le plus précoce − FTO de la tâche.
+Q Que signifie la marge libre ? || Le retard possible sans décaler la tâche suivante.
+Q Quelle relation entre marge libre et marge totale ? || La marge libre est toujours ≤ marge totale.
+Q Quand une tâche est-elle critique ? || Quand sa marge totale est nulle.
+Q Comment vérifie-t-on le chemin critique ? || La somme des durées du chemin critique égale la durée du projet.
+Q Que dit le chemin critique sur l’accélération ? || C’est le seul endroit où accélérer produit un effet sur la durée du projet.
+Q Si on accélère une tâche hors du chemin critique, que se passe-t-il ? || La durée du projet ne change pas.
+Q Si une tâche critique prend du retard, que se passe-t-il ? || Le projet entier prend du retard.
+Q Le chemin critique est-il le chemin le plus court ou le plus long ? || Le plus long du début à la fin.
+Q Un projet peut-il avoir plusieurs chemins critiques ? || Oui, si plusieurs chemins ont la même durée maximale.
+Q Quelle est l’autre méthode pour un petit réseau ? || Lister tous les chemins et additionner leurs durées ; le plus long est le chemin critique.
+Q Pourquoi cette méthode devient-elle impraticable ? || Sur un grand réseau, il y a trop de chemins : on fait les deux passes.
+Q Début → A (2 j) → C (5 j) → D (2 j) : durée du chemin ? || 9 jours : c’est le chemin critique de l’exemple.
+Q Début → A (2) → B (3) → D (2) : durée et marge sur B ? || 7 jours ; 2 jours de marge sur B face au chemin critique de 9 jours.
+Q Exercice du cours : D attend B (fin 8) et C (fin 7), quand commence D ? || À 8 : la plus tardive des deux FTO.
+Q Exercice du cours : G attend E (11) et F (24), quand commence G ? || À 24.
+Q Exercice du cours : I attend G (28) et H (29), quand commence I ? || À 29 ; le projet dure 32 jours.
+Q Exercice du cours : quelle est la durée du projet ? || 32 jours.
+Q Exercice du cours : chemin critique ? || A → B → D → F → H → I = 3 + 5 + 10 + 6 + 5 + 3 = 32 jours.
+Q Exercice du cours : de combien E peut-il glisser sans retarder le projet ? || 14 jours (marge totale).
+Q Exercice du cours : de combien E peut-il glisser sans retarder G ? || 13 jours (marge libre).
+Q Exercice du cours : FTA de F ? || 24 : F a pour successeurs G (DTA 25) et H (DTA 24), on prend la plus précoce.
+Q Pourquoi la marge libre de E (13) est-elle inférieure à sa marge totale (14) ? || Retarder E de plus de 13 jours décalerait G, même si le projet tient encore.
+Q Une tâche a une marge totale de 0 : que conclure ? || Elle est critique.
+Q Une tâche a une marge libre de 0 mais une marge totale de 3 : que conclure ? || Elle n’est pas critique, mais tout retard décale sa suivante.
+Q Pourquoi calcule-t-on la passe arrière ? || Pour trouver les dates au plus tard, donc les marges et le chemin critique.
+Q Que représente un chemin critique long ? || Un projet long : sa durée minimale ne peut être réduite qu’en raccourcissant ce chemin.
+Q Que faire pour raccourcir le projet ? || Raccourcir des tâches du chemin critique (ou paralléliser), pas ailleurs.
+Q Peut-on raccourcir indéfiniment le chemin critique ? || Non : un autre chemin devient critique dès que les durées s’égalisent.
+Q Les tâches hors chemin critique sont-elles sans importance ? || Non : elles ont des marges, mais un retard excédant leur marge devient critique.
+Q PERT et Gantt : lequel calcule, lequel communique ? || On calcule en PERT, on communique en Gantt.
+Q Quels sont les éléments d’une boîte PERT ? || Tâche, durée, DTO, FTO, DTA, FTA et marge.
+V La FTO se calcule en ajoutant la durée à la DTO. || Vrai : FTO = DTO + durée.
+V Avec plusieurs prédécesseurs, la DTO est la plus précoce de leurs FTO. || Faux : la plus tardive, on attend le dernier.
+V Avec plusieurs successeurs, la FTA est la plus précoce de leurs DTA. || Vrai.
+V La marge totale est égale à DTA − DTO. || Vrai.
+V Une tâche critique a une marge totale nulle. || Vrai.
+V La marge libre peut dépasser la marge totale. || Faux : elle est toujours ≤ marge totale.
+V Accélérer une tâche non critique raccourcit le projet. || Faux : seul le chemin critique compte.
+V Le chemin critique est le chemin le plus long. || Vrai.
+V La passe arrière part de la fin du projet. || Vrai : FTA de la dernière tâche = durée du projet.
+V Le PERT dit quoi faire, la WBS dit dans quel ordre. || Faux : c’est l’inverse.
+V La somme des durées du chemin critique égale la durée du projet. || Vrai : c’est la vérification.
+V Il n’y a qu’un seul chemin critique par projet. || Faux : il peut y en avoir plusieurs de même durée.
+V La marge libre mesure le retard possible sans décaler le successeur. || Vrai.
+V La première tâche commence à 1. || Faux : à 0 dans la convention du cours.
+T DTO signifie début au plus [tôt].
+T DTA signifie début au plus [tard].
+T La marge [totale] vaut DTA − DTO.
+T Une tâche à marge totale nulle est [critique].
+T Dans la passe [avant], on calcule les dates au plus tôt.
+T Dans la passe [arrière], on calcule les dates au plus tard.
+T La DTO est la plus [tardive] des FTO des prédécesseurs.
+T La FTA est la plus [précoce] des DTA des successeurs.
+T La FTO de la dernière tâche donne la [durée] du projet.
+T Le chemin [critique] est le plus long chemin du réseau.
+T La marge [libre] ne décale pas la tâche suivante.
+T FTO = DTO + [durée].
+T DTA = FTA − [durée].
+T Seul le chemin critique permet d’[accélérer] le projet.
