@@ -43,4 +43,4 @@ Olivier Bonneyrat et Tatiana Blisac.
 ## Ajouts récents
 - **Module 5** (Kanban, XP, mise à l’échelle) : 6 notions de cours, support `pdf/module-5.pdf`, cartes dédiées.
 - **Flashcards par paquets** : `cartes.js` contient une réserve (~1 770 cartes, 31 notions) ; quand toutes les cartes affichées sont sues, un nouveau paquet de 20 arrive. Sources dans `cartes-src/` (`build.py` régénère `cartes.js`).
-- **Entraînement DS** : `ds.js` (questions vrai/faux justifié, analyse, Scrum en situation) et générateurs de calculs (trois points, valeur acquise, capacité, loi de Little, PERT). Après validation : correction + cours surligné.
+- **Entraînement DS** : `qcm.js` (97 QCM, tous modules), `ds.js` (questions vrai/faux justifié, analyse, Scrum en situation) et générateurs de calculs (trois points, valeur acquise, capacité, loi de Little, PERT). Après validation : correction + cours surligné.

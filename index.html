@@ -230,6 +230,7 @@ details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 <script src="compte.js"></script>
 <script src="cartes.js"></script>
 <script src="ds.js"></script>
+<script src="qcm.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -861,7 +862,7 @@ function stats(){
 }
 stats();
 /* ---------------- ENTRAÎNEMENT DS ---------------- */
-const DS_CATS=[['all','Tout'],['vf','Vrai / faux justifié'],['ana','Analyse'],['scrum','Scrum en situation'],['calc','Calculs']];
+const DS_CATS=[['all','Tout'],['vf','Vrai / faux justifié'],['ana','Analyse'],['scrum','Scrum en situation'],['qcm','QCM (banque)'],['calc','Calculs']];
 const DSG={ /* générateurs de calculs : un nouveau tirage à chaque fois */
  trois(){const o=rnd(2,8),m=o+rnd(1,6),p=m+rnd(3,12),E=(o+4*m+p)/6,sg=(p-o)/6;
   return {sec:[5],hl:'E = (O + 4M + P) / 6',m:'0',q:`Estimation à trois points d’une tâche : optimiste ${o} j, plus probable ${m} j, pessimiste ${p} j. Calcule l’estimation PERT E, l’écart-type σ et l’intervalle annoncé E ± 2σ (95 %).`,
@@ -892,6 +893,7 @@ const DSG={ /* générateurs de calculs : un nouveau tirage à chaque fois */
 let dsCat=S.get('dsCat','all'),dsRes=S.get('ds',{}),dsList=[],dsI=0,dsCur=null,dsDone=false;
 function dsBuild(keep){
  const pool=DSQ.filter(q=>dsCat==='all'||q.cat===dsCat).map(q=>({...q}));
+ if(dsCat==='all'||dsCat==='qcm')DSQCM.forEach((x,i)=>pool.push({id:'q'+i,cat:'qcm',t:'qcm',m:x[0],sec:x[1],q:x[2],o:x[3],c:x[4],e:x[5]}));
  if(dsCat==='all'||dsCat==='calc')Object.keys(DSG).forEach(k=>pool.push({id:'g_'+k,gen:k,cat:'calc'}));
  dsList=pool.filter(q=>!$('#dsOnly').checked||q.gen||dsRes[q.id]!==true);
  if(!dsList.length)dsList=pool;
@@ -900,18 +902,22 @@ function dsBuild(keep){
 }
 function dsDraw(){
  if(dsI>=dsList.length)dsI=0;if(dsI<0)dsI=dsList.length-1;
- let q=dsList[dsI];if(q.gen){q={...q,...DSG[q.gen](),t:'num'}}else q={...q,t:q.cat==='vf'?'vf':'libre'};
+ let q=dsList[dsI];if(q.gen){q={...q,...DSG[q.gen](),t:'num'}}else if(q.t!=='qcm')q={...q,t:q.cat==='vf'?'vf':'libre'};
  dsCur=q;dsDone=false;
- const done=DSQ.filter(x=>dsRes[x.id]===true).length;
- $('#dsCount').textContent=`Question ${dsI+1} sur ${dsList.length} · ${done}/${DSQ.length} questions de cours réussies`;
- const catN={vf:'Vrai ou faux justifié',ana:'Analyse et argumentation',scrum:'Scrum en situation',calc:'Calcul'}[q.cat];
+ const done=Object.keys(dsRes).filter(k=>dsRes[k]===true&&!k.startsWith('g_')).length;
+ $('#dsCount').textContent=`Question ${dsI+1} sur ${dsList.length} · ${done}/${DSQ.length+DSQCM.length} réussies`;
+ const catN={vf:'Vrai ou faux justifié',ana:'Analyse et argumentation',scrum:'Scrum en situation',calc:'Calcul',qcm:'QCM'}[q.cat];
  let body='';
  if(q.t==='vf')body=`<div class="vfb"><label><input type="radio" name="vf" value="1">Vrai</label><label><input type="radio" name="vf" value="0">Faux</label></div><label for="dsT">Justification (une ou deux phrases) :</label><textarea id="dsT"></textarea>`;
+ else if(q.t==='qcm'){const ord=q.o.map((t,i)=>[t,i===q.c]).sort(()=>Math.random()-.5);q.ord=ord;body=`<div class="vfb" style="flex-direction:column">${ord.map((x,i)=>`<label><input type="radio" name="qc" value="${i}">${x[0]}</label>`).join('')}</div>`}
  else if(q.t==='num')body=`<div class="flds">${q.f.map((f,i)=>`<label>${f[0]} <input inputmode="decimal" data-i="${i}" autocomplete="off"></label>`).join('')}</div>`;
  else body=`<textarea id="dsT" placeholder="Rédige ta réponse comme sur ta copie…"></textarea>`;
- $('#dsQ').innerHTML=`<div class="tag">${catN} · ${modName(q.m)}</div><div class="q">${q.t==='vf'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row" style="gap:8px;margin-top:10px"><button class="pri" id="dsOk">Valider</button><button class="ghost" id="dsSkip">Voir la correction sans répondre</button></div>`;
+ $('#dsQ').innerHTML=`<div class="tag">${catN} · ${modName(q.m)}</div><div class="q">${q.t==='vf'||q.t==='qcm'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row" style="gap:8px;margin-top:10px"><button class="pri" id="dsOk">Valider</button><button class="ghost" id="dsSkip">Voir la correction sans répondre</button></div>`;
  $('#dsRes').innerHTML='';
 }
+function dsAutoHl(sec,txt){const t=(COURS[sec][2].replace(/<[^>]+>/g,' ')).toLowerCase(),w=txt.split(/[\s,;:.()«»?]+/).filter(Boolean);
+ let best='';for(let n=4;n>=1;n--)for(let i=0;i+n<=w.length;i++){const g=w.slice(i,i+n).join(' ');if(g.length>=6&&g.length>best.length&&t.includes(g.toLowerCase()))best=g}
+ return best}
 function dsReveal(ans){
  if(dsDone)return;dsDone=true;const q=dsCur;let ok=null,html='';
  $('#dsQ').querySelectorAll('input,textarea,#dsOk,#dsSkip').forEach(e=>e.disabled=true);
@@ -919,15 +925,19 @@ function dsReveal(ans){
   if(c){ok=(c.value==='1')===q.a;html+=`<p class="${ok?'ds-ok':'ds-ko'}">${ok?'✓ Bonne case.':'✗ Mauvaise case.'} La bonne réponse est <b>${q.a?'Vrai':'Faux'}</b>.</p>`}
   else html+=`<p class="ds-ko">La bonne réponse est <b>${q.a?'Vrai':'Faux'}</b>.</p>`;
   html+=`<div class="ds-corr"><b>Justification attendue :</b> ${q.j}</div>`}
+ else if(q.t==='qcm'){const c=document.querySelector('input[name=qc]:checked'),good=q.ord.findIndex(x=>x[1]);
+  if(c){ok=q.ord[+c.value][1];html+=`<p class="${ok?'ds-ok':'ds-ko'}">${ok?'✓ Bonne réponse.':'✗ Mauvaise réponse.'}</p>`}
+  html+=`<div class="ds-corr"><b>Bonne réponse :</b> ${q.ord[good][0]}<br>${q.e}</div>`;
+  q.hl=dsAutoHl(q.sec[0],q.ord[good][0]+' '+q.q)}
  else if(q.t==='num'){let all=true;
   const rows=[...$('#dsQ').querySelectorAll('.flds input')].map((inp,i)=>{const f=q.f[i],v=num(inp.value),g=near(v,f[1],f[2]);all=all&&g;
    return `<li class="${g?'ds-ok':'ds-ko'}">${f[0]} : ${g?'✓':'✗'} ${g?'':`(attendu ${fr(f[1],2)})`}</li>`}).join('');
   ok=ans?all:false;html+=`<ul>${rows}</ul><div class="ds-corr"><b>Correction :</b> ${q.r}</div>`}
  else html+=`<div class="ds-corr"><b>Corrigé type :</b> ${q.r}</div>`;
  if(q.t!=='num'||ans===false){}
- if(!q.gen&&ok!==null&&q.t==='num')dsRes[q.id]=ok;
+ if(!q.gen&&ok!==null&&(q.t==='num'||q.t==='qcm'))dsRes[q.id]=ok;
  let self='';
- if(q.t!=='num')self=`<p>Compare avec ta réponse : <button id="dsGood" class="pri">J’avais l’essentiel</button> <button id="dsBad">À revoir</button></p>`;
+ if(q.t!=='num'&&q.t!=='qcm')self=`<p>Compare avec ta réponse : <button id="dsGood" class="pri">J’avais l’essentiel</button> <button id="dsBad">À revoir</button></p>`;
  else if(q.gen)self='<p><button id="dsNew" class="pri">Nouveau tirage</button></p>';
  const secs=(q.sec||[]).map(k=>{const c=COURS[k];return `<div class="ds-cours" data-k="${k}"><div class="tag" style="font:600 13px 'Space Grotesk';color:var(--gd)">Le cours · ${modName(c[0])}</div><h3>${c[1]}</h3><div class="b">${c[2]}</div><p><button class="ghost" type="button" data-go="${k}">Ouvrir dans le cours →</button></p></div>`}).join('');
  $('#dsRes').innerHTML=html+self+secs;
@@ -938,7 +948,8 @@ $('#dsQ').addEventListener('click',e=>{
  if(e.target.id==='dsOk'){const q=dsCur;
   if(q.t==='vf'&&!document.querySelector('input[name=vf]:checked')){alert('Choisis Vrai ou Faux.');return}
   if(q.t==='num'&&![...$('#dsQ').querySelectorAll('.flds input')].every(i=>i.value.trim())){alert('Remplis tous les champs.');return}
-  if(q.t!=='num'&&($('#dsT').value.trim().length<8)){alert('Écris ta réponse avant de valider.');return}
+  if(q.t==='qcm'&&!document.querySelector('input[name=qc]:checked')){alert('Choisis une réponse.');return}
+  if(q.t!=='num'&&q.t!=='qcm'&&($('#dsT').value.trim().length<8)){alert('Écris ta réponse avant de valider.');return}
   dsReveal(true)}
  if(e.target.id==='dsSkip')dsReveal(false);
 });
