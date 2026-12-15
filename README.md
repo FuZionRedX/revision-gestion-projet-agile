@@ -8,6 +8,8 @@ Supports de révision pour le cours « Gestion de projet et méthodes Agiles » 
 | --- | --- |
 | [`index.html`](index.html) | Site de révision interactif, en un seul fichier |
 | [`fiche/fiche-revision.md`](fiche/fiche-revision.md) | Fiche de cours détaillée : chaque notion, la méthode pour chaque tableau, des exemples |
+| [`compte.js`](compte.js) | Comptes : connexion et sauvegarde de la progression sur le serveur |
+| [`api/`](api/) | Petite API des comptes (Python + SQLite) qui tourne sur le Raspberry Pi |
 | [`tp/TriagePro_Backlog_Sprint1.pdf`](tp/TriagePro_Backlog_Sprint1.pdf) | Rendu du TP du module 4 : Product Backlog et sprint 1 |
 
 ## Le site de révision
@@ -22,7 +24,7 @@ Ouvre `index.html` dans un navigateur (double-clic), sans rien installer. Il con
 - **Tableaux à remplir** : réseau PERT, RACI (contrôle des 4 erreurs), registre des risques, estimation à trois points, WSJF, choix d'une approche, Cynefin, valeurs du Manifeste. Chaque case est corrigée en vert ou en rouge.
 - **Aide-mémoire** : formules, sigles, confusions à éviter, méthode pour chaque tableau, phrases à retenir.
 
-Chaque exercice a un bouton **Aide** qui rappelle la méthode sans donner la réponse. La progression est enregistrée dans le navigateur (localStorage) ; une solution affichée ne compte pas dans le score.
+Chaque exercice a un bouton **Aide** qui rappelle la méthode sans donner la réponse. La progression est enregistrée dans le navigateur (localStorage) ; une solution affichée ne compte pas dans le score. Avec un compte (pseudo et mot de passe, bouton **Se connecter** en haut à droite), elle est aussi sauvegardée sur le serveur et se retrouve sur n'importe quel appareil.
 
 ## Programme couvert
 

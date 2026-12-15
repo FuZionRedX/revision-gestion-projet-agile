@@ -1,0 +1,19 @@
+[Unit]
+Description=API des comptes de revision.obonneyrat.fr
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/revision-api/server.py
+Environment=REVISION_PORT=8095
+# Utilisateur temporaire sans droits ; la base SQLite est dans /var/lib/revision-api
+DynamicUser=yes
+StateDirectory=revision-api
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
