@@ -106,7 +106,10 @@ dialog.pdf-d::backdrop{background:rgba(0,0,0,.55)}
 details.c .b table{margin:10px 0;font-size:15px}
 details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 .key{background:var(--mist);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
-.ds-q{padding:18px;margin:12px 0}
+.ds-q{padding:18px;margin:16px 0;transition:background .2s,border-color .2s}
+.ds-q.ok{border:3px solid #1a9a5a;background:#e8f7ee}.ds-q.ko{border:3px solid #d93025;background:#fdecea}
+.ds-q .flds label.ok input{border-color:#1a9a5a;background:#d3f0de}.ds-q .flds label.ko input{border-color:#d93025;background:#fad2cf}
+section[data-v="ds"]{padding-bottom:80px}
 .ds-q .tag{font:600 13px "Space Grotesk",sans-serif;color:var(--gd);margin-bottom:8px}
 .ds-q table,.ds-res table{border-collapse:collapse;margin:10px 0;font-size:15px}.ds-q td,.ds-q th{border:1px solid var(--line);padding:6px 9px}
 .ds-q textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:8px;box-sizing:border-box}
@@ -198,9 +201,8 @@ details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 <p>Des questions dans le style d’un devoir surveillé : vrai ou faux justifié, analyse, Scrum en situation, calculs. Réponds comme sur ta copie, puis clique sur <b>Valider</b> : la correction s’affiche, avec la partie du cours qui l’explique.</p>
 <div class="row chips" id="dsChips" style="gap:8px;margin:10px 0"></div>
 <div class="row" style="justify-content:space-between;margin:6px 0"><span id="dsCount"></span><label class="row" style="gap:6px"><input type="checkbox" id="dsOnly" style="min-height:auto;width:20px;height:20px"> Seulement celles à revoir ou non faites</label></div>
-<div class="card ds-q" id="dsQ"></div>
-<div class="row" style="justify-content:center;gap:8px"><button id="dsPrev">← Précédente</button><button id="dsNext">Suivante →</button><button class="ghost" id="dsShuf">Mélanger</button></div>
-<div class="ds-res" id="dsRes"></div>
+<div id="dsAll"></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="ghost" id="dsShuf">Mélanger</button></div>
 </section>
 <section data-v="tableaux">
 <h2>Tableaux à remplir</h2>
@@ -864,6 +866,7 @@ stats();
 /* ---------------- ENTRAÎNEMENT DS ---------------- */
 const DS_CATS=[['all','Tout'],['vf','Vrai / faux justifié'],['ana','Analyse'],['scrum','Scrum en situation'],['qcm','QCM (banque)'],['calc','Calculs']];
 const DSG={ /* générateurs de calculs : un nouveau tirage à chaque fois */
+ /* générateurs de calculs : un nouveau tirage à chaque fois */
  trois(){const o=rnd(2,8),m=o+rnd(1,6),p=m+rnd(3,12),E=(o+4*m+p)/6,sg=(p-o)/6;
   return {sec:[5],hl:'E = (O + 4M + P) / 6',m:'0',q:`Estimation à trois points d’une tâche : optimiste ${o} j, plus probable ${m} j, pessimiste ${p} j. Calcule l’estimation PERT E, l’écart-type σ et l’intervalle annoncé E ± 2σ (95 %).`,
    f:[['E (jours)',E,.06],['σ (jours)',sg,.06],['Borne basse E − 2σ',E-2*sg,.1],['Borne haute E + 2σ',E+2*sg,.1]],
@@ -890,79 +893,72 @@ const DSG={ /* générateurs de calculs : un nouveau tirage à chaque fois */
    f:[['Durée du projet (j)',L,.01],[`Marge totale de ${x}`,mt(x),.01],[`Marge libre de ${x}`,ml(x),.01]],
    r:`Passe avant : durée = ${L} jours. Pour ${x} : début au plus tôt ${ES[x]}, au plus tard ${LS[x]} → marge totale ${mt(x)} ; marge libre = début au plus tôt du successeur le plus précoce − fin au plus tôt de ${x} (${EF[x]}) = ${ml(x)}.`}}
 };
-let dsCat=S.get('dsCat','all'),dsRes=S.get('ds',{}),dsList=[],dsI=0,dsCur=null,dsDone=false;
-function dsBuild(keep){
- const pool=DSQ.filter(q=>dsCat==='all'||q.cat===dsCat).map(q=>({...q}));
- if(dsCat==='all'||dsCat==='qcm')DSQCM.forEach((x,i)=>pool.push({id:'q'+i,cat:'qcm',t:'qcm',m:x[0],sec:x[1],q:x[2],o:x[3],c:x[4],e:x[5]}));
- if(dsCat==='all'||dsCat==='calc')Object.keys(DSG).forEach(k=>pool.push({id:'g_'+k,gen:k,cat:'calc'}));
- dsList=pool.filter(q=>!$('#dsOnly').checked||q.gen||dsRes[q.id]!==true);
- if(!dsList.length)dsList=pool;
- if(!keep)dsI=0;
- dsDraw();
-}
-function dsDraw(){
- if(dsI>=dsList.length)dsI=0;if(dsI<0)dsI=dsList.length-1;
- let q=dsList[dsI];if(q.gen){q={...q,...DSG[q.gen](),t:'num'}}else if(q.t!=='qcm')q={...q,t:q.cat==='vf'?'vf':'libre'};
- dsCur=q;dsDone=false;
- const done=Object.keys(dsRes).filter(k=>dsRes[k]===true&&!k.startsWith('g_')).length;
- $('#dsCount').textContent=`Question ${dsI+1} sur ${dsList.length} · ${done}/${DSQ.length+DSQCM.length} réussies`;
- const catN={vf:'Vrai ou faux justifié',ana:'Analyse et argumentation',scrum:'Scrum en situation',calc:'Calcul',qcm:'QCM'}[q.cat];
- let body='';
- if(q.t==='vf')body=`<div class="vfb"><label><input type="radio" name="vf" value="1">Vrai</label><label><input type="radio" name="vf" value="0">Faux</label></div><label for="dsT">Justification (une ou deux phrases) :</label><textarea id="dsT"></textarea>`;
- else if(q.t==='qcm'){const ord=q.o.map((t,i)=>[t,i===q.c]).sort(()=>Math.random()-.5);q.ord=ord;body=`<div class="vfb" style="flex-direction:column">${ord.map((x,i)=>`<label><input type="radio" name="qc" value="${i}">${x[0]}</label>`).join('')}</div>`}
- else if(q.t==='num')body=`<div class="flds">${q.f.map((f,i)=>`<label>${f[0]} <input inputmode="decimal" data-i="${i}" autocomplete="off"></label>`).join('')}</div>`;
- else body=`<textarea id="dsT" placeholder="Rédige ta réponse comme sur ta copie…"></textarea>`;
- $('#dsQ').innerHTML=`<div class="tag">${catN} · ${modName(q.m)}</div><div class="q">${q.t==='vf'||q.t==='qcm'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row" style="gap:8px;margin-top:10px"><button class="pri" id="dsOk">Valider</button><button class="ghost" id="dsSkip">Voir la correction sans répondre</button></div>`;
- $('#dsRes').innerHTML='';
-}
+let dsCat=S.get('dsCat','all'),dsRes=S.get('ds',{}),dsItems=[];
 function dsAutoHl(sec,txt){const t=(COURS[sec][2].replace(/<[^>]+>/g,' ')).toLowerCase(),w=txt.split(/[\s,;:.()«»?]+/).filter(Boolean);
  let best='';for(let n=4;n>=1;n--)for(let i=0;i+n<=w.length;i++){const g=w.slice(i,i+n).join(' ');if(g.length>=6&&g.length>best.length&&t.includes(g.toLowerCase()))best=g}
  return best}
-function dsReveal(ans){
- if(dsDone)return;dsDone=true;const q=dsCur;let ok=null,html='';
- $('#dsQ').querySelectorAll('input,textarea,#dsOk,#dsSkip').forEach(e=>e.disabled=true);
- if(q.t==='vf'){const c=document.querySelector('input[name=vf]:checked');
-  if(c){ok=(c.value==='1')===q.a;html+=`<p class="${ok?'ds-ok':'ds-ko'}">${ok?'✓ Bonne case.':'✗ Mauvaise case.'} La bonne réponse est <b>${q.a?'Vrai':'Faux'}</b>.</p>`}
-  else html+=`<p class="ds-ko">La bonne réponse est <b>${q.a?'Vrai':'Faux'}</b>.</p>`;
-  html+=`<div class="ds-corr"><b>Justification attendue :</b> ${q.j}</div>`}
- else if(q.t==='qcm'){const c=document.querySelector('input[name=qc]:checked'),good=q.ord.findIndex(x=>x[1]);
-  if(c){ok=q.ord[+c.value][1];html+=`<p class="${ok?'ds-ok':'ds-ko'}">${ok?'✓ Bonne réponse.':'✗ Mauvaise réponse.'}</p>`}
-  html+=`<div class="ds-corr"><b>Bonne réponse :</b> ${q.ord[good][0]}<br>${q.e}</div>`;
-  q.hl=dsAutoHl(q.sec[0],q.ord[good][0]+' '+q.q)}
- else if(q.t==='num'){let all=true;
-  const rows=[...$('#dsQ').querySelectorAll('.flds input')].map((inp,i)=>{const f=q.f[i],v=num(inp.value),g=near(v,f[1],f[2]);all=all&&g;
-   return `<li class="${g?'ds-ok':'ds-ko'}">${f[0]} : ${g?'✓':'✗'} ${g?'':`(attendu ${fr(f[1],2)})`}</li>`}).join('');
-  ok=ans?all:false;html+=`<ul>${rows}</ul><div class="ds-corr"><b>Correction :</b> ${q.r}</div>`}
- else html+=`<div class="ds-corr"><b>Corrigé type :</b> ${q.r}</div>`;
- if(q.t!=='num'||ans===false){}
- if(!q.gen&&ok!==null&&(q.t==='num'||q.t==='qcm'))dsRes[q.id]=ok;
- let self='';
- if(q.t!=='num'&&q.t!=='qcm')self=`<p>Compare avec ta réponse : <button id="dsGood" class="pri">J’avais l’essentiel</button> <button id="dsBad">À revoir</button></p>`;
- else if(q.gen)self='<p><button id="dsNew" class="pri">Nouveau tirage</button></p>';
- const secs=(q.sec||[]).map(k=>{const c=COURS[k];return `<div class="ds-cours" data-k="${k}"><div class="tag" style="font:600 13px 'Space Grotesk';color:var(--gd)">Le cours · ${modName(c[0])}</div><h3>${c[1]}</h3><div class="b">${c[2]}</div><p><button class="ghost" type="button" data-go="${k}">Ouvrir dans le cours →</button></p></div>`}).join('');
- $('#dsRes').innerHTML=html+self+secs;
- q.sec&&q.sec.forEach((k,i)=>{const el=$('#dsRes').querySelectorAll('.ds-cours')[i],mk=highlight(el.querySelector('.b'),i===0?q.hl:'');if(mk&&i===0){setTimeout(()=>{el.scrollTop=Math.max(0,mk.offsetTop-80)},30)}});
- S.set('ds',dsRes);
+function dsMake(){
+ let pool=DSQ.filter(q=>dsCat==='all'||q.cat===dsCat).map(q=>({...q,t:q.cat==='vf'?'vf':'libre'}));
+ if(dsCat==='all'||dsCat==='qcm')DSQCM.forEach((x,i)=>pool.push({id:'q'+i,cat:'qcm',t:'qcm',m:x[0],sec:x[1],q:x[2],o:x[3],c:x[4],e:x[5]}));
+ if(dsCat==='all'||dsCat==='calc')Object.keys(DSG).forEach(k=>pool.push({id:'g_'+k,gen:k,cat:'calc',t:'num',...DSG[k]()}));
+ if($('#dsOnly').checked)pool=pool.filter(q=>q.gen||dsRes[q.id]!==true);
+ return pool;
 }
-$('#dsQ').addEventListener('click',e=>{
- if(e.target.id==='dsOk'){const q=dsCur;
-  if(q.t==='vf'&&!document.querySelector('input[name=vf]:checked')){alert('Choisis Vrai ou Faux.');return}
-  if(q.t==='num'&&![...$('#dsQ').querySelectorAll('.flds input')].every(i=>i.value.trim())){alert('Remplis tous les champs.');return}
-  if(q.t==='qcm'&&!document.querySelector('input[name=qc]:checked')){alert('Choisis une réponse.');return}
-  if(q.t!=='num'&&q.t!=='qcm'&&($('#dsT').value.trim().length<8)){alert('Écris ta réponse avant de valider.');return}
-  dsReveal(true)}
- if(e.target.id==='dsSkip')dsReveal(false);
+function dsCard(q,i){
+ const catN={vf:'Vrai ou faux justifié',ana:'Analyse et argumentation',scrum:'Scrum en situation',calc:'Calcul',qcm:'QCM'}[q.cat];
+ let body='';
+ if(q.t==='vf')body=`<div class="vfb"><label><input type="radio" name="vf${i}" value="1">Vrai</label><label><input type="radio" name="vf${i}" value="0">Faux</label></div><label>Justification (une ou deux phrases) :</label><textarea class="dsT"></textarea>`;
+ else if(q.t==='qcm'){q.ord=q.o.map((t,k)=>[t,k===q.c]).sort(()=>Math.random()-.5);body=`<div class="vfb" style="flex-direction:column">${q.ord.map((x,k)=>`<label><input type="radio" name="qc${i}" value="${k}">${x[0]}</label>`).join('')}</div>`}
+ else if(q.t==='num')body=`<div class="flds">${q.f.map((f,k)=>`<label>${f[0]} <input inputmode="decimal" autocomplete="off"></label>`).join('')}</div>`;
+ else body=`<textarea class="dsT" placeholder="Rédige ta réponse comme sur ta copie…"></textarea>`;
+ const st=dsRes[q.id];
+ return `<div class="card ds-q" data-i="${i}"><div class="tag">${i+1}. ${catN} · ${modName(q.m)}${st===true?' · réussie':st===false?' · à revoir':''}</div><div class="q">${q.t==='vf'||q.t==='qcm'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row ds-act" style="gap:8px;margin-top:10px"><button class="pri ds-ok-b">Valider</button><button class="ghost ds-skip">Voir la correction sans répondre</button></div><div class="ds-res"></div></div>`;
+}
+function dsCount(){const done=Object.keys(dsRes).filter(k=>dsRes[k]===true&&!k.startsWith('g_')).length;
+ $('#dsCount').textContent=`${dsItems.length} questions affichées · ${done}/${DSQ.length+DSQCM.length} réussies`}
+function dsBuild(){
+ dsItems=dsMake();$('#dsAll').innerHTML=dsItems.map(dsCard).join('');dsCount();
+}
+function dsReveal(el,ans){
+ const i=+el.dataset.i,q=dsItems[i];if(el.dataset.done)return;
+ const chk=n=>el.querySelector(`input[name=${n}${i}]:checked`);
+ if(ans){
+  if(q.t==='vf'&&!chk('vf')){alert('Choisis Vrai ou Faux.');return}
+  if(q.t==='qcm'&&!chk('qc')){alert('Choisis une réponse.');return}
+  if(q.t==='num'&&![...el.querySelectorAll('.flds input')].every(x=>x.value.trim())){alert('Remplis tous les champs.');return}
+  if((q.t==='libre'||q.t==='vf')&&el.querySelector('.dsT').value.trim().length<8){alert('Écris ta réponse avant de valider.');return}
+ }
+ el.dataset.done=1;let ok=null,html='';
+ el.querySelectorAll('input,textarea,.ds-ok-b,.ds-skip').forEach(x=>x.disabled=true);
+ if(q.t==='vf'){const c=chk('vf');ok=c?(c.value==='1')===q.a:false;
+  html=`<div class="ds-corr"><b>Bonne réponse : ${q.a?'Vrai':'Faux'}.</b> Justification attendue : ${q.j}</div>`}
+ else if(q.t==='qcm'){const c=chk('qc'),good=q.ord.findIndex(x=>x[1]);ok=c?q.ord[+c.value][1]:false;
+  html=`<div class="ds-corr"><b>Bonne réponse :</b> ${q.ord[good][0]}<br>${q.e}</div>`;q.hl=dsAutoHl(q.sec[0],q.ord[good][0]+' '+q.q)}
+ else if(q.t==='num'){let all=true;
+  const rows=[...el.querySelectorAll('.flds input')].map((inp,k)=>{const f=q.f[k],v=num(inp.value),g=ans&&near(v,f[1],f[2]);all=all&&g;
+   inp.parentNode.classList.add(g?'ok':'ko');return g?'':`<li>${f[0]} : attendu ${fr(f[1],2)}</li>`}).join('');
+  ok=ans?all:false;html=`${rows?'<ul>'+rows+'</ul>':''}<div class="ds-corr"><b>Correction :</b> ${q.r}</div>`}
+ else html=`<div class="ds-corr"><b>Corrigé type :</b> ${q.r}</div>`;
+ let self='';
+ if(q.t==='libre'||q.t==='vf'&&false)self=`<p class="ds-self">Compare avec ta réponse : <button class="pri ds-good">J’avais l’essentiel</button> <button class="ds-bad">À revoir</button></p>`;
+ if(q.t==='vf')self=`<p class="ds-self">Ta justification était-elle juste ? <button class="pri ds-good">Oui</button> <button class="ds-bad">À revoir</button></p>`;
+ if(q.gen)self='<p><button class="pri ds-new">Nouveau tirage</button></p>';
+ const secs=(q.sec||[]).map(k=>{const c=COURS[k];return `<div class="ds-cours"><div class="tag" style="font:600 13px 'Space Grotesk';color:var(--gd)">Le cours · ${modName(c[0])}</div><h3>${c[1]}</h3><div class="b">${c[2]}</div><p><button class="ghost" type="button" data-go="${k}">Ouvrir dans le cours →</button></p></div>`}).join('');
+ const r=el.querySelector('.ds-res');r.innerHTML=html+self+secs;
+ (q.sec||[]).forEach((k,n)=>{const c=r.querySelectorAll('.ds-cours')[n],mk=highlight(c.querySelector('.b'),n===0?q.hl:'');if(mk&&n===0)setTimeout(()=>{c.scrollTop=Math.max(0,mk.offsetTop-80)},30)});
+ if(ok!==null&&q.t!=='libre'){el.classList.add(ok?'ok':'ko');if(!q.gen&&q.t==='num'||q.t==='qcm'){dsRes[q.id]=ok;S.set('ds',dsRes);dsCount()}}
+}
+$('#dsAll').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const el=b.closest('.ds-q');
+ if(b.classList.contains('ds-ok-b'))dsReveal(el,true);
+ else if(b.classList.contains('ds-skip'))dsReveal(el,false);
+ else if(b.classList.contains('ds-good')||b.classList.contains('ds-bad')){const q=dsItems[+el.dataset.i],g=b.classList.contains('ds-good');
+  el.classList.remove('ok','ko');el.classList.add(g?'ok':'ko');dsRes[q.id]=g;S.set('ds',dsRes);dsCount();b.parentNode.textContent=g?'Notée : réussie.':'Notée : à revoir.'}
+ else if(b.classList.contains('ds-new')){const i=+el.dataset.i,q=dsItems[i];dsItems[i]={id:q.id,gen:q.gen,cat:'calc',t:'num',...DSG[q.gen]()};el.outerHTML=dsCard(dsItems[i],i)}
+ else if(b.dataset.go)openCours(+b.dataset.go);
 });
-$('#dsRes').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.id==='dsGood'||b.id==='dsBad'){if(!dsCur.gen){dsRes[dsCur.id]=b.id==='dsGood';S.set('ds',dsRes);stats()}b.parentNode.innerHTML=b.id==='dsGood'?'<span class="ds-ok">Noté : réussie.</span>':'<span class="ds-ko">Notée : à revoir.</span>';dsMove(1,true)}
- if(b.id==='dsNew')dsDraw();
- if(b.dataset.go)openCours(+b.dataset.go);
-});
-function dsMove(d,soft){if(soft){return}dsI+=d;dsDraw()}
-$('#dsPrev').onclick=()=>{dsI--;dsDraw()};$('#dsNext').onclick=()=>{dsI++;dsDraw()};
-$('#dsShuf').onclick=()=>{dsList.sort(()=>Math.random()-.5);dsI=0;dsDraw()};
-$('#dsOnly').onchange=()=>dsBuild();
+$('#dsShuf').onclick=()=>{dsItems=dsMake().sort(()=>Math.random()-.5);$('#dsAll').innerHTML=dsItems.map(dsCard).join('');dsCount()};
+$('#dsOnly').onchange=dsBuild;
 $('#dsChips').innerHTML=DS_CATS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===dsCat}">${l}</button>`).join('');
 $('#dsChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#dsChips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dsCat=b.dataset.k;S.set('dsCat',dsCat);dsBuild()});
 dsBuild();
