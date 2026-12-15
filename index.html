@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions gestion de projet</title>
+<meta name="claude:search" content="Site de révision interactif sur la gestion de projet et les méthodes agiles : cours par module, flashcards à retourner, QCM corrigés, exercices de calcul générés au hasard et tableaux à remplir avec correction. Couvre RACI, WBS, estimation à trois points, PERT, valeur acquise, risques, cascade, cycle en V, Stacey, Cynefin, Manifeste agile, Lean et Scrum. Interface verte et blanche avec onglets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eaf3ee);--soft:light-dark(#4a5550,#a9bdb2);--g:#00a862;--gd:light-dark(#00804b,#3fd497);--mist:light-dark(#eafaf2,#0f2419);--line:light-dark(#d5e6dc,#21402f);--bad:light-dark(#c0261c,#ff7a6e);--badbg:light-dark(#fdeceb,#3a1512);--okbg:light-dark(#e3f7ec,#0f3322)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 16px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+button.ghost{border-color:transparent;color:var(--gd);font-weight:600}
+input,select{font-size:16px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 8px;min-height:40px}
+.scroll{overflow-x:auto}
+.ok{background:var(--okbg)!important;border-color:var(--g)!important}
+.ko{background:var(--badbg)!important;border-color:var(--bad)!important}
+.msg{margin-top:10px;font-weight:500}.msg.good{color:var(--gd)}.msg.bad{color:var(--bad)}
+.hint{display:none;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--mist);border-left:4px solid var(--g)}
+.hint.on{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips button{min-height:38px;padding:6px 14px;border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff}
+header .wrap{padding-top:28px;padding-bottom:0}
+header h1{font-size:clamp(30px,5vw,50px);margin-bottom:8px}
+header p{margin:0 0 18px;max-width:62ch;opacity:.95}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-bottom:22px}
+.stats b{display:block;font:600 30px/1 "Space Grotesk",sans-serif}
+.stats span{font-size:14px;opacity:.9}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px 12px 0 0}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding:28px 0 60px}
+section[data-v]{display:none}section[data-v].on{display:block}
+</style>
+<header>
+<div class="wrap">
+<h1>Réviser la gestion de projet et l’agilité</h1>
+<p>Modules 0-1 à 4 : cours, flashcards, QCM, calculs et tableaux à remplir, avec une aide sur chaque exercice. Le cas fil rouge est TriagePro.</p>
+<div class="stats">
+<div><b id="stCards">0</b><span>flashcards sues</span></div>
+<div><b id="stQcm">0</b><span>QCM réussis</span></div>
+<div><b id="stCalc">0</b><span>calculs justes</span></div>
+<div><b id="stTab">0</b><span>tableaux validés</span></div>
+</div>
+<nav aria-label="Rubriques">
+<a href="#cours">Cours</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<style>
+.cours-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
+details.c{border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+details.c[open]{border-color:var(--g)}
+details.c summary{cursor:pointer;padding:16px 18px;font:600 18px/1.3 "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.c summary::after{content:"+";font-size:22px;color:var(--gd)}details.c[open] summary::after{content:"−"}
+details.c .b{padding:0 18px 18px}
+details.c .b table{margin:10px 0;font-size:15px}
+details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
+.key{background:var(--mist);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+</style>
+<section data-v="cours">
+<h2>Le cours, module par module</h2>
+<p>Ouvre une notion pour lire l’essentiel. Chaque encadré vert est une phrase à savoir par cœur.</p>
+<div class="row chips" id="coursChips"></div>
+<div class="cours-grid" id="coursList"></div>
+</section>
+
+<style>
+.fc-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:760px;margin:18px auto 0}
+.fc{min-height:280px;border-radius:20px;background:var(--mist);border:2px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:center}
+.fc.back{background:var(--g);color:#fff;border-color:var(--g)}
+.fc .tag{font-size:13px;font-weight:600;color:var(--gd);margin-bottom:12px}.fc.back .tag{color:#fff;opacity:.9}
+.fc .t{font:500 clamp(20px,3vw,26px)/1.3 "Space Grotesk",sans-serif}
+.fc.back .t{font:500 18px/1.5 Inter,sans-serif;text-align:left}
+.fc small{margin-top:16px;opacity:.75;font-size:13px}
+.fc-bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.fc-bar i{display:block;height:100%;background:var(--g)}
+</style>
+<section data-v="flashcards">
+<h2>Flashcards</h2>
+<p>Lis la question, réponds dans ta tête, puis retourne la carte (clic ou barre d’espace). Classe-la ensuite en « Je savais » ou « À revoir ».</p>
+<div class="row chips" id="fcChips"></div>
+<div class="fc-wrap">
+<div class="row" style="justify-content:space-between"><span id="fcCount"></span><label class="row" style="gap:6px"><input type="checkbox" id="fcOnly" style="min-height:auto;width:20px;height:20px"> Seulement les cartes à revoir</label></div>
+<div class="fc-bar"><i id="fcBar" style="width:0"></i></div>
+<div class="fc" id="fc" tabindex="0" role="button" aria-live="polite"></div>
+<div class="row" style="justify-content:center">
+<button id="fcPrev">← Précédente</button><button id="fcBad">À revoir</button><button class="pri" id="fcGood">Je savais</button><button id="fcNext">Suivante →</button><button class="ghost" id="fcShuf">Mélanger</button>
+</div>
+</div>
+</section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;margin-top:16px}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.card .m{font-size:13px;font-weight:600;color:var(--gd)}
+.card .q{font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}.opts button{text-align:left;min-height:44px}
+.exp{margin-top:10px;font-size:15px}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;margin-top:14px}
+.calc .data{background:var(--mist);border-radius:10px;padding:10px 14px;margin:8px 0 12px}
+.calc label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.calc input{width:120px}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;align-items:baseline;justify-content:space-between}
+</style>
+<section data-v="exercices">
+<h2>Exercices</h2>
+<div class="sub"><h3>Calculs (nouveaux chiffres à chaque fois)</h3><span>Les décimales se tapent avec une virgule ou un point.</span></div>
+<div class="calc" id="calcList"></div>
+<div class="sub"><h3>QCM</h3><div class="row"><span id="qScore"></span><button class="ghost" id="qReset">Recommencer</button></div></div>
+<div class="row chips" id="qChips" style="margin-top:10px"></div>
+<div class="qgrid" id="qList"></div>
+</section>
+
+<style>
+.tb{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.tb table input{width:64px;min-height:36px;text-align:center}
+.tb table select{min-height:36px}
+.tb td,.tb th{padding:6px 8px;text-align:center}.tb td:first-child,.tb th:first-child{text-align:left}
+.tb .left{text-align:left}
+.tb .wide input{width:84px}
+</style>
+<section data-v="tableaux">
+<h2>Tableaux à remplir</h2>
+<p>Remplis les cases, puis clique sur « Vérifier » : les cases justes passent en vert, les fausses en rouge. L’aide rappelle la méthode, la solution remplit tout.</p>
+<div id="tabList"></div>
+</section>
+
+<style>
+.aide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:14px;margin-top:14px}
+.aide .card table{font-size:15px}
+</style>
+<section data-v="aide">
+<h2>Aide-mémoire</h2>
+<p>Tout ce qui se retient par cœur, sur une page.</p>
+<div class="aide" id="aideList"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const S={get(k,d){try{const v=localStorage.getItem('gpa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gpa-'+k,JSON.stringify(v))}catch(e){}}};
+const num=v=>parseFloat(String(v).trim().replace(',','.'));
+const near=(a,b,t)=>!isNaN(a)&&Math.abs(a-b)<=t;
+const fr=(x,d)=>x.toFixed(d).replace('.',',');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const MODS=[['all','Tous'],['0','Module 0-1'],['2','Module 2'],['3','Module 3'],['4','Module 4']];
+
+/* ---------------- COURS ---------------- */
+const COURS=[
+['0','Projet, opérations et contraintes',`<p>Un projet est <b>une entreprise temporaire qui crée un résultat unique</b>. Les opérations, elles, sont continues et répétitives (exploiter le SI, réentraîner un modèle).</p>
+<p>Environ <b>un projet informatique sur trois</b> atteint son objectif ; la moitié dérivent, le reste est abandonné. La cause est presque jamais technique : besoin mal compris, commanditaire absent, charge sous-estimée (+50 à 200 %), communication défaillante, périmètre qui enfle, risques non anticipés, qualité sacrifiée.</p>
+<p><b>Cycle de vie :</b> initialisation, planification, exécution, clôture. Une seule fois en cascade, toutes les deux semaines en Scrum.</p>
+<p><b>Triangle des contraintes :</b> périmètre, délai, coût, à qualité constante. On en fixe deux, le troisième s’ajuste. Augmenter le périmètre sans contrepartie = <i>scope creep</i>. Les référentiels récents comptent six contraintes (+ qualité, ressources, risque).</p>
+<div class="key">Prédictif : on fixe le périmètre, délai et coût s’ajustent. Agile : on fixe délai et coût, le périmètre s’ajuste. Un sprint ne s’allonge jamais, c’est son contenu qui se réduit.</div>
+<p><b>Trois niveaux de succès :</b> 1. gestion de projet (délai, budget, périmètre) ; 2. produit (utilisé, apprécié) ; 3. business (valeur créée). En IA, le cas le plus fréquent est : réussi au niveau 1, raté au niveau 3.</p>`],
+['0','Parties prenantes',`<p>On balaie <b>quatre cercles</b> : décision (commanditaire, direction, COPIL), réalisation (équipe, sous-traitants), usage (utilisateurs, support), contrainte (juridique, RSSI, <b>DPO</b>, régulateur). En IA, le cercle contrainte est le plus oublié et le plus coûteux.</p>
+<table><tr><th></th><th>Intérêt faible</th><th>Intérêt fort</th></tr><tr><th>Pouvoir fort</th><td>Satisfaire : informer sans surcharger, jamais de surprise</td><td>Gérer de près : impliquer dans les décisions</td></tr><tr><th>Pouvoir faible</th><td>Surveiller : veille, effort minimal</td><td>Tenir informé : consulter, ce sont de bons relais</td></tr></table>
+<p>La matrice se révise à chaque jalon. Dans un rendu : une stratégie et un canal par partie prenante.</p>
+<div class="key">Une partie prenante oubliée se manifeste toujours, et toujours trop tard.</div>`],
+['0','Matrice RACI',`<p>Elle répond à une seule question : <b>qui fait quoi sur chaque activité ?</b> Lignes = activités, colonnes = acteurs.</p>
+<ul><li><b>R</b> Responsible : exécute (peut être plusieurs).</li><li><b>A</b> Accountable : tranche et valide, <b>un seul par ligne</b>.</li><li><b>C</b> Consulted : avis avant la décision, double sens.</li><li><b>I</b> Informed : informé après coup, sens unique.</li></ul>
+<p><b>Méthode :</b> pour chaque ligne, chercher d’abord qui tranche (A), puis qui fait (R), puis qui donne son avis avant (C), puis qui est prévenu après (I).</p>
+<p><b>Les 4 erreurs :</b> deux A sur une ligne (conflit programmé) ; aucun A (l’activité n’avance pas) ; colonne pleine de R (surcharge) ; colonne de I uniquement (a-t-elle sa place ?).</p>`],
+['0','WBS et dictionnaire',`<p>La WBS répond à <b>« que faut-il produire ? »</b> (pas qui, pas quand, pas comment).</p>
+<ol><li><b>Règle des 100 % :</b> le niveau N+1 = exactement 100 % du niveau N.</li><li><b>Des livrables :</b> un nom, jamais un verbe (« jeu de données annoté »).</li><li><b>Exclusivité :</b> les lots ne se recouvrent pas.</li><li><b>Règle 8/80 :</b> un lot pèse entre 8 et 80 heures.</li></ol>
+<p><b>Dictionnaire :</b> description, critère d’acceptation mesurable, charge, responsable, prédécesseurs, hors périmètre.</p>
+<div class="key">La ligne « hors périmètre » est celle qui sauve les projets.</div>
+<p><b>Livrable</b> = produit avec une durée. <b>Jalon</b> = événement de durée nulle, binaire (faisabilité validée, recette prononcée).</p>`],
+['0','Charge, durée, délai',`<p><b>Charge</b> = quantité de travail (jours-homme). <b>Durée</b> = temps pour l’effectuer (jours ouvrés). <b>Délai</b> = temps calendaire disponible.</p>
+<p><b>Loi de Brooks :</b> ajouter des personnes à un projet en retard le retarde davantage. <b>Taux d’affectation :</b> compter 5 à 6 h productives par jour ; un projet planifié à 100 % est déjà en retard.</p>`],
+['0','Estimation',`<table><tr><th>Méthode</th><th>Quand</th><th>Précision</th></tr><tr><td>Jugement d’expert</td><td>Toujours, en complément</td><td>Variable</td></tr><tr><td>Analogie</td><td>Amont, peu d’info</td><td>±50 %</td></tr><tr><td>Paramétrique</td><td>Domaine maîtrisé</td><td>±25 %</td></tr><tr><td>Bottom-up</td><td>Après la WBS</td><td>±10-15 %</td></tr></table>
+<p><b>Trois points :</b> E = (O + 4M + P) / 6 et σ = (P − O) / 6. On annonce E ± 2σ (≈ 95 %). Exemple : O = 3, M = 6, P = 15 donne E = 7 et σ = 2, donc « 7 jours, entre 3 et 11 ».</p>
+<p><b>Biais :</b> excès de confiance, ancrage (→ planning poker), sophisme de planification, pression hiérarchique (→ négocier le périmètre, jamais l’estimation), syndrome de l’étudiant, loi de Parkinson (→ time-boxing).</p>
+<div class="key">En IA, on s’engage sur un effort borné, jamais sur un résultat de modèle.</div>`],
+['0','PERT et chemin critique',`<ol><li><b>Passe avant :</b> FTO = DTO + durée. Plusieurs prédécesseurs → la DTO est la <b>plus tardive</b> de leurs FTO.</li><li><b>Passe arrière :</b> DTA = FTA − durée. Plusieurs successeurs → la FTA est la <b>plus précoce</b> de leurs DTA.</li><li><b>Marge totale</b> = DTA − DTO. <b>Marge libre</b> = DTO du successeur − FTO (≤ marge totale).</li><li>Marge totale nulle = tâche <b>critique</b>.</li></ol>
+<div class="key">Le chemin critique est le seul endroit où accélérer produit un effet.</div>`],
+['0','Gantt, avancement, valeur acquise',`<p><b>On calcule en PERT, on communique en Gantt.</b> Un bon Gantt montre les barres, les liens, les jalons en losange, le chemin critique en rouge, les marges hachurées et la ligne du jour. Limites : illisible au-delà de ~50 lignes, suppose les durées connues.</p>
+<p><b>Règle 0/100 :</b> une tâche vaut 0 % tant qu’elle n’est pas finie. Contre le « je suis à 90 % ».</p>
+<p><b>Valeur acquise :</b> IPD = VA / VP (délais), IPC = VA / CR (coûts). Inférieur à 1 = retard / surcoût. Exemple : VP 100, VA 80, CR 110 → IPD 0,80, IPC 0,73.</p>`],
+['0','Risques',`<p>Un risque n’est pas encore survenu (sinon c’est un problème). Formulation : <b>cause → événement → conséquence</b>.</p>
+<p><b>Criticité = P × I</b> (1 à 5 chacun) : 15-25 rouge (action immédiate), 6-12 orange (plan de contingence), 1-5 vert (accepté, surveillé). AMDEC : × non-détection.</p>
+<p><b>Stratégies :</b> éviter, réduire, transférer, accepter. Plus un plan de contingence avec un <b>déclencheur observable</b>.</p>
+<div class="key">Un registre qu’on ne relit pas est un document mort.</div>`],
+['2','Cascade',`<p>Besoins → spécifications → conception → implémentation → tests → mise en service → maintenance, avec une <b>revue de passage</b> à chaque phase.</p>
+<p>Apports : visibilité contractuelle, traçabilité, planification des ressources, coordination à grande échelle. Bonne réponse si exigences figées, erreur catastrophique, domaine maîtrisé, client indisponible.</p>`],
+['2','Cycle en V',`<table><tr><th>Conception</th><th>Test en miroir</th></tr><tr><td>Analyse des besoins</td><td>Recette</td></tr><tr><td>Spécifications fonctionnelles</td><td>Tests système</td></tr><tr><td>Conception architecturale</td><td>Tests d’intégration</td></tr><tr><td>Conception détaillée</td><td>Tests unitaires</td></tr></table>
+<div class="key">Une exigence non testable est une exigence mal écrite.</div>
+<p>Imposé en aéronautique (DO-178C), automobile (ISO 26262), ferroviaire (EN 50128), médical (IEC 62304).</p>`],
+['2','Référentiels',`<p>Un référentiel dit <b>ce qu’il ne faut pas oublier</b>, pas comment faire.</p><ul><li><b>PMBOK 7</b> (PMI, USA) : 12 principes, 8 domaines de performance.</li><li><b>PRINCE2</b> (AXELOS, UK) : 7 principes, 7 thèmes, 7 processus.</li><li><b>ISO 21500/21502</b> : norme, vocabulaire neutre.</li><li><b>ICB 4</b> (IPMA) : compétences de la personne.</li></ul>`],
+['2','Limites du prédictif',`<ul><li><b>Effet tunnel :</b> le client ne voit rien entre les specs et la recette.</li><li><b>Coût du changement :</b> specs 1, conception 5, codage 10, tests 20, production 100+. L’agilité avance la découverte, elle ne supprime pas le coût.</li><li><b>Changement par avenant :</b> le client demande tout dès le départ, et chaque changement devient une négociation.</li></ul>`],
+['2','Stacey, Cynefin, choix de méthode',`<p><b>Stacey</b> : accord sur le quoi × certitude sur le comment. Simple → prédictif ; complexe côté besoin → Scrum ; complexe côté technique → agile + spikes ; chaotique → prototypes jetables. Un projet IA est complexe sur les deux axes.</p>
+<p><b>Cynefin</b> : clair (appliquer), compliqué (analyser, un expert trouve), complexe (expérimenter), chaotique (agir d’abord), confusion (découper).</p>
+<div class="key">Compliqué a une bonne réponse. Complexe n’en a pas.</div>
+<p><b>Grille :</b> exigences stables ? client disponible ? livrable par morceaux ? coût d’une erreur ? certification ? équipe stable ? <b>L’hybride est majoritaire</b>, on choisit partie par partie.</p>`],
+['3','Origines',`<p>Garmisch 1968 : la « crise du logiciel ». Puis Takeuchi et Nonaka 1986 (mêlée = scrum), RAD 1991, DSDM et MoSCoW 1994, Scrum à OOPSLA 1995, XP 1996 (Chrysler C3), FDD 1997, Manifeste 2001.</p>`],
+['3','Les 4 valeurs du Manifeste',`<ul><li><b>Individus et interactions</b> plutôt que processus et outils (Scrum reste un processus).</li><li><b>Logiciel qui fonctionne</b> plutôt que documentation <i>exhaustive</i>.</li><li><b>Collaboration avec le client</b> plutôt que négociation contractuelle (le contrat existe toujours).</li><li><b>Adaptation au changement</b> plutôt que suivi d’un plan (on planifie plus souvent).</li></ul>
+<div class="key">Des préférences, pas des interdits : rien de ce qui est à droite n’est rejeté.</div>`],
+['3','Les 12 principes en 5 intentions',`<ul><li>Livrer de la valeur : 1, 3, 7.</li><li>Accueillir le changement : 2, 4.</li><li>Faire confiance aux personnes : 5, 6, 11.</li><li>Tenir dans la durée : 8, 9, 10.</li><li>S’améliorer : 12.</li></ul><p>Les plus « violents » : le 10 (maximiser le travail non fait) et le 9 (excellence technique, condition de survie).</p>`],
+['3','Lean',`<p>Toyota (Taiichi Ohno), transposé par Mary et Tom Poppendieck en 2003. 7 gaspillages : surproduction, stocks, attentes, transport, mouvements, sur-traitement, défauts. 8e : <b>le talent inexploité</b>.</p><p><b>Flux tiré</b> : on ne produit que si l’aval est prêt → limite de travail en cours (WIP).</p>`],
+['3','Empirisme et anti-patterns',`<p>Processus défini (mêmes entrées, mêmes sorties) contre processus empirique (on observe et on ajuste). Trois piliers : <b>transparence, inspection, adaptation</b>.</p>
+<p><b>Agile-washing :</b> réunions renommées, rôle renommé, faux backlog, rétro sans suite. <b>Scrum-but :</b> sans PO, ajouts en cours de sprint, pas de rétro, DoD sans tests. Un Scrum-but se décide, il ne se subit pas.</p>
+<p><b>Ball Point Game :</b> score final 5 à 10 fois le premier, sans changer les règles. La valeur vient du nombre de boucles ; limiter le WIP augmente le débit.</p>`],
+['4','Le cadre Scrum',`<p>Un cadre, pas une méthode : <b>3 responsabilités, 3 artefacts, 5 événements</b>, sprint d’un mois au plus. Aucune pratique imposée (c’est XP).</p><p><b>5 valeurs :</b> engagement, focus, ouverture, respect, courage (la valeur critique en IA).</p>
+<div class="key">Un sprint engage sur un objectif, pas sur une liste de tâches.</div>`],
+['4','Responsabilités',`<ul><li><b>Product Owner :</b> maximise la valeur, ordonne le backlog. Une personne, jamais un comité.</li><li><b>Scrum Master :</b> efficacité de l’équipe, lève les obstacles, protège le sprint. Aucune autorité hiérarchique, n’assigne rien.</li><li><b>Developers :</b> auto-organisés, pluridisciplinaires, collectivement responsables.</li></ul><p>Équipe de 10 personnes au plus.</p>`],
+['4','Artefacts et Definition of Done',`<table><tr><th>Artefact</th><th>Engagement</th></tr><tr><td>Product Backlog</td><td>Product Goal</td></tr><tr><td>Sprint Backlog</td><td>Sprint Goal</td></tr><tr><td>Increment</td><td>Definition of Done</td></tr></table>
+<p><b>DoD ML :</b> reproductible (code, données versionnées, graine), test figé, journal d’expériences, comparaison à la baseline, pas de fuite train/test, analyse par sous-groupe.</p>`],
+['4','Événements',`<table><tr><th>Événement</th><th>Max (sprint 2 sem.)</th></tr><tr><td>Sprint Planning</td><td>4 h</td></tr><tr><td>Daily Scrum</td><td>15 min</td></tr><tr><td>Sprint Review</td><td>2 h</td></tr><tr><td>Rétrospective</td><td>1 h 30</td></tr></table>
+<p>Planning : <b>pourquoi</b> (Sprint Goal) puis <b>quoi</b> puis <b>comment</b>. Daily : 4 dérives (rapport, résolution, 45 min, sans blocage). Review : réunion de travail, seul le Done est montré. Rétro : 1 à 3 actions portées et datées.</p>`],
+['4','User stories, INVEST, spikes',`<p>« En tant que <i>rôle</i>, je veux <i>action</i>, afin de <i>bénéfice</i>. » + critères d’acceptation écrits avant. 3C : card, conversation, confirmation.</p>
+<p><b>INVEST :</b> Independent, Negotiable, Valuable, Estimable, Small, Testable. Le E détecte le spike.</p>
+<p><b>Découpage vertical</b> (chaque story traverse données, API, interface), jamais horizontal. <b>Spike :</b> question, effort borné, livrable = décision, hors périmètre.</p>`],
+['4','Points, vélocité, priorisation',`<p>Points = taille relative (1, 2, 3, 5, 8, 13, 21). Planning poker : vote caché et simultané ; l’écart est l’information.</p>
+<p><b>Vélocité :</b> seulement le Done, moyenne des 3 derniers sprints, jamais comparée ni fixée en objectif. <b>Capacité</b> = vélocité × jours dispo / jours théoriques, arrondie vers le bas. Sprint 1 : 60 % des heures.</p>
+<p><b>MoSCoW</b> (Must ≤ 60 %) puis <b>WSJF</b> = (valeur + criticité + risque) / taille.</p>
+<p><b>Burndown :</b> la forme compte (plateau puis chute, remontée, descente trop rapide, régulière).</p>`]
+];
+function renderCours(m){
+ $('#coursList').innerHTML=COURS.filter(c=>m==='all'||c[0]===m).map(c=>`<details class="c"><summary>${c[1]}</summary><div class="b">${c[2]}</div></details>`).join('');
+}
+function chips(el,cb,init){
+ el.innerHTML=MODS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===init}">${l}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.k)});
+}
+chips($('#coursChips'),renderCours,'all');renderCours('all');
+
+/* ---------------- FLASHCARDS ---------------- */
+const CARDS=[
+['0','Définition d’un projet ?','Une entreprise temporaire visant à créer un résultat unique.'],
+['0','Quelle part des projets informatiques atteint son objectif initial ?','Environ un sur trois. La moitié dérivent, le reste est abandonné.'],
+['0','Quelles sont les 3 contraintes du triangle ?','Périmètre, délai, coût (à qualité constante). On en fixe deux, le troisième s’ajuste.'],
+['0','Qu’est-ce que le scope creep ?','Augmenter le périmètre sans contrepartie sur le délai ou le coût.'],
+['0','Que fixe le prédictif, que fixe l’agile ?','Prédictif : le périmètre (délai et coût s’ajustent). Agile : délai et coût (le périmètre s’ajuste).'],
+['0','Les 3 niveaux de succès ?','Gestion de projet, produit, business. En IA : souvent réussi au niveau 1, raté au niveau 3.'],
+['0','Les 4 cercles des parties prenantes ?','Décision, réalisation, usage, contrainte.'],
+['0','Pouvoir fort, intérêt faible : quelle stratégie ?','Satisfaire : informer sans surcharger, ne jamais les surprendre.'],
+['0','Pouvoir faible, intérêt fort : quelle stratégie ?','Tenir informé : consulter régulièrement, ce sont de bons relais.'],
+['0','Que signifie le A de RACI et quelle règle s’y applique ?','Accountable : tranche et valide. Un seul A par ligne.'],
+['0','Différence entre C et I ?','C (Consulted) donne son avis avant, en double sens. I (Informed) est prévenu après, sens unique.'],
+['0','Les 4 erreurs d’une RACI ?','Deux A sur une ligne, aucun A, une colonne pleine de R, une colonne de I uniquement.'],
+['0','À quelle question répond la WBS ?','Que faut-il produire ? (pas qui, pas quand, pas comment)'],
+['0','Les 4 règles de la WBS ?','Règle des 100 %, des livrables (noms), exclusivité, règle des 8/80 heures.'],
+['0','Quelle est la ligne la plus utile du dictionnaire de WBS ?','Hors périmètre : écrire ce qu’on ne fera pas.'],
+['0','Livrable ou jalon : la différence ?','Le livrable est un produit avec une durée. Le jalon est un événement de durée nulle, binaire.'],
+['0','Charge, durée, délai ?','Charge = travail (jours-homme). Durée = temps pour le faire (jours ouvrés). Délai = temps calendaire disponible.'],
+['0','Loi de Brooks ?','Ajouter des personnes à un projet en retard le retarde davantage.'],
+['0','Combien d’heures productives compter par jour ?','5 à 6 h. Un projet planifié à 100 % est déjà en retard.'],
+['0','Précision de l’analogie, du paramétrique, du bottom-up ?','±50 %, ±25 %, ±10 à 15 %.'],
+['0','Formules de l’estimation à trois points ?','E = (O + 4M + P) / 6 et σ = (P − O) / 6. On annonce E ± 2σ (≈ 95 %).'],
+['0','Contre-mesure à l’ancrage ?','Estimation silencieuse et simultanée : le planning poker.'],
+['0','Contre-mesure à la pression hiérarchique ?','Ne jamais négocier l’estimation, négocier le périmètre.'],
+['0','Loi de Parkinson et sa parade ?','Le travail occupe tout le temps disponible. Parade : le time-boxing.'],
+['0','Passe avant, plusieurs prédécesseurs : quelle DTO ?','La plus tardive de leurs FTO.'],
+['0','Passe arrière, plusieurs successeurs : quelle FTA ?','La plus précoce de leurs DTA.'],
+['0','Marge totale et marge libre ?','Totale = DTA − DTO. Libre = DTO du successeur − FTO. Libre ≤ totale.'],
+['0','Qu’est-ce qu’une tâche critique ?','Une tâche de marge totale nulle : tout retard retarde le projet.'],
+['0','PERT ou Gantt ?','On calcule en PERT, on communique en Gantt.'],
+['0','Règle 0/100 ?','Une tâche vaut 0 % tant qu’elle n’est pas terminée, 100 % ensuite.'],
+['0','IPD et IPC ?','IPD = VA / VP (délais). IPC = VA / CR (coûts). Inférieur à 1 = dérive.'],
+['0','Formulation d’un risque ?','Cause → événement → conséquence.'],
+['0','Zones de criticité ?','15-25 rouge, 6-12 orange, 1-5 vert (criticité = P × I).'],
+['0','Les 4 stratégies face à un risque ?','Éviter, réduire, transférer, accepter.'],
+['0','Qu’ajoute l’AMDEC ?','La non-détection : probabilité × gravité × non-détection.'],
+['2','Les phases de la cascade ?','Besoins, spécifications, conception, implémentation, tests, mise en service, maintenance.'],
+['2','Test en miroir des spécifications fonctionnelles dans le V ?','Les tests système.'],
+['2','Test en miroir de la conception détaillée ?','Les tests unitaires.'],
+['2','Apport réel du cycle en V ?','Écrire les tests avec la conception, ce qui force des exigences vérifiables.'],
+['2','Norme du V en automobile ? en aéronautique ?','ISO 26262. DO-178C.'],
+['2','PRINCE2 en chiffres ?','7 principes, 7 thèmes, 7 processus (AXELOS, Royaume-Uni).'],
+['2','PMBOK 7 en chiffres ?','12 principes, 8 domaines de performance (PMI, États-Unis).'],
+['2','Coût relatif de correction en production ?','100 et plus (contre 1 en spécifications).'],
+['2','Les 2 axes de Stacey ?','L’accord sur quoi faire et la certitude sur comment le faire.'],
+['2','Compliqué ou complexe ?','Compliqué : une bonne réponse existe, un expert la trouve. Complexe : pas de bonne réponse, on expérimente.'],
+['2','Mode d’action en domaine chaotique ?','Agir, observer, réagir.'],
+['2','Approche pour un POC de détection de fraude ?','Exploration bornée : time-box, jalons de décision, critère d’arrêt.'],
+['3','D’où vient le mot scrum ?','De l’article de Takeuchi et Nonaka (1986) : les équipes avancent en mêlée, pas en relais.'],
+['3','Où et quand est né XP ?','En 1996, sur le projet de paie C3 de Chrysler (Kent Beck).'],
+['3','Qui a créé MoSCoW ?','Dai Clegg (Oracle UK) en 1994, dans DSDM.'],
+['3','Contresens de « logiciel qui fonctionne plutôt que documentation exhaustive » ?','« On ne documente plus. » Le mot clé est exhaustive.'],
+['3','Les 5 intentions des 12 principes ?','Livrer de la valeur, accueillir le changement, faire confiance, tenir dans la durée, s’améliorer.'],
+['3','Principe 10 ?','La simplicité, l’art de maximiser le travail non fait.'],
+['3','8e gaspillage des Poppendieck ?','Le talent inexploité.'],
+['3','Flux tiré ?','Une étape ne produit que si l’aval est prêt. Le travail en cours reste borné.'],
+['3','Les 3 piliers de l’empirisme ?','Transparence, inspection, adaptation.'],
+['3','Qu’est-ce que l’agile-washing ?','Adopter le vocabulaire sans changer les pratiques.'],
+['3','Scrum-but « sans Product Owner » : que perd-on ?','La décision de priorité : tout devient prioritaire.'],
+['4','Scrum en chiffres ?','3 responsabilités, 3 artefacts, 5 événements, 5 valeurs.'],
+['4','Les 5 valeurs de Scrum ?','Engagement, focus, ouverture, respect, courage.'],
+['4','Taille max d’une Scrum Team ?','10 personnes.'],
+['4','Que fait le Scrum Master ?','Lève les obstacles, protège le sprint, fait respecter le cadre, coache. Il n’assigne rien.'],
+['4','Engagement de chaque artefact ?','Product Backlog → Product Goal. Sprint Backlog → Sprint Goal. Increment → Definition of Done.'],
+['4','Durées max pour un sprint de 2 semaines ?','Planning 4 h, Daily 15 min, Review 2 h, Rétro 1 h 30.'],
+['4','Ordre des questions du Sprint Planning ?','Pourquoi (Sprint Goal), quoi, comment.'],
+['4','Quand une story de ML est-elle terminée ?','Quand un autre peut reproduire son score depuis le dépôt.'],
+['4','Format d’une user story ?','En tant que rôle, je veux action, afin de bénéfice.'],
+['4','INVEST ?','Independent, Negotiable, Valuable, Estimable, Small, Testable.'],
+['4','Les 4 rubriques d’un spike ?','Question, effort borné, livrable (une décision), hors périmètre.'],
+['4','Échelle des points ?','1, 2, 3, 5, 8, 13, 21. Au-delà, on découpe.'],
+['4','Formule de la capacité d’un sprint ?','Vélocité moyenne × jours disponibles / jours théoriques, arrondi vers le bas.'],
+['4','Combien remplir au sprint 1 sans historique ?','60 % des heures réellement disponibles.'],
+['4','Limite des Must ?','60 % de l’effort au plus.'],
+['4','Formule du WSJF ?','(Valeur + criticité dans le temps + réduction du risque) / taille.'],
+['4','Burndown qui remonte ?','Du travail a été ajouté en cours de sprint : le Sprint Goal n’est pas protégé.']
+].map((c,i)=>({id:i,m:c[0],q:c[1],a:c[2]}));
+let known=S.get('known',{}),fcMod='all',deck=[],fi=0,flipped=false;
+const modName=m=>({0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4'})[m];
+function buildDeck(){deck=CARDS.filter(c=>(fcMod==='all'||c.m===fcMod)&&(!$('#fcOnly').checked||known[c.id]!==true));fi=0;flipped=false;drawCard()}
+function drawCard(){
+ const el=$('#fc'),done=deck.filter(c=>known[c.id]===true).length;
+ $('#fcCount').textContent=deck.length?`Carte ${fi+1} sur ${deck.length} · ${done} sues`:'Aucune carte : tout est su ici !';
+ $('#fcBar').style.width=deck.length?(done/deck.length*100)+'%':'100%';
+ if(!deck.length){el.className='fc';el.innerHTML='<div class="t">Bravo, plus rien à revoir dans cette sélection.</div>';return}
+ const c=deck[fi];el.className='fc'+(flipped?' back':'');
+ el.innerHTML=`<div class="tag">${modName(c.m)}${known[c.id]===true?' · sue':known[c.id]===false?' · à revoir':''}</div><div class="t">${flipped?c.a:c.q}</div><small>${flipped?'Clique pour revoir la question':'Clique ou appuie sur Espace pour voir la réponse'}</small>`;
+}
+function move(d){if(!deck.length)return;fi=(fi+d+deck.length)%deck.length;flipped=false;drawCard()}
+function mark(v){if(!deck.length)return;known[deck[fi].id]=v;S.set('known',known);stats();if($('#fcOnly').checked&&v){deck.splice(fi,1);if(fi>=deck.length)fi=0;flipped=false;drawCard()}else move(1)}
+$('#fc').addEventListener('click',()=>{flipped=!flipped;drawCard()});
+$('#fcPrev').onclick=()=>move(-1);$('#fcNext').onclick=()=>move(1);
+$('#fcGood').onclick=()=>mark(true);$('#fcBad').onclick=()=>mark(false);
+$('#fcShuf').onclick=()=>{deck.sort(()=>Math.random()-.5);fi=0;flipped=false;drawCard()};
+$('#fcOnly').onchange=buildDeck;
+document.addEventListener('keydown',e=>{if(location.hash!=='#flashcards'||e.target.matches('input,select,textarea'))return;if(e.key===' '){e.preventDefault();flipped=!flipped;drawCard()}if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+chips($('#fcChips'),k=>{fcMod=k;buildDeck()},'all');buildDeck();
+
+/* ---------------- QCM ---------------- */
+const QCM=[
+['0','Lequel est un projet et non une opération ?',['Exploiter le SI au quotidien','Réentraîner chaque mois un modèle en production','Migrer le SI vers le cloud','Traiter les tickets du support'],2,'Un projet a un début, une fin et un résultat unique. Les trois autres sont continus et répétitifs.','Demande-toi : est-ce que ça s’arrête une fois fini ?'],
+['0','En approche agile, qu’est-ce qui s’ajuste ?',['Le délai','Le coût','Le périmètre','La qualité'],2,'L’agile fixe délai et coût, et fait varier le périmètre. Un sprint ne s’allonge jamais.','Pense à ce qui se passe quand un sprint est trop chargé.'],
+['0','Un outil livré à l’heure mais jamais utilisé rate quel niveau de succès ?',['Gestion de projet','Produit et business','Aucun','Seulement gestion de projet'],1,'Le niveau 1 (délais, budget) est réussi ; les niveaux 2 (usage) et 3 (valeur) sont ratés.','Il y a trois niveaux : gestion de projet, produit, business.'],
+['0','Le DPO de TriagePro appartient à quel cercle ?',['Décision','Réalisation','Usage','Contrainte'],3,'Le DPO, le juridique, le RSSI et le régulateur forment le cercle contrainte, souvent oublié en IA.','Il ne décide pas, ne réalise pas, n’utilise pas l’outil.'],
+['0','Une ligne de RACI porte deux A. Que révèle-t-elle ?',['Une surcharge','Un conflit programmé','Une activité bloquée','Rien de grave'],1,'Personne ne tranchera : deux personnes pensent avoir le dernier mot.','Le A est celui qui tranche.'],
+['0','Lequel est un bon intitulé de lot de WBS ?',['Annoter les données','Jeu de données annoté','Le data scientist annote','Annotation en mars'],1,'Un lot est un livrable, donc un nom. Ni verbe, ni personne, ni date.','La WBS répond à « que faut-il produire ? ».'],
+['0','Un lot de WBS de 150 heures enfreint quelle règle ?',['Règle des 100 %','Exclusivité','Règle des 8/80','Aucune'],2,'Un lot doit peser entre 8 et 80 heures. À 150 h, il faut le découper.','Il y a une règle sur la taille des lots.'],
+['0','Lequel est un jalon valable ?',['Développement bien avancé','Rapport d’évaluation','Recette prononcée','Annotation en cours'],2,'Un jalon est un événement de durée nulle et binaire. Le rapport est un livrable.','Un jalon est atteint ou non, sans nuance.'],
+['0','O = 2, M = 5, P = 14. Que vaut E ?',['5','6','7','8'],1,'E = (2 + 20 + 14) / 6 = 36 / 6 = 6.','M compte 4 fois, puis on divise par 6.'],
+['0','Quelle méthode d’estimation est la plus précise ?',['Analogie','Paramétrique','Bottom-up','Jugement d’expert'],2,'Le bottom-up somme chaque lot de la WBS : ±10 à 15 %.','Elle s’utilise après un découpage détaillé.'],
+['0','Ton manager demande « tu peux le faire en deux semaines ? ». La bonne réaction ?',['Accepter et faire des heures sup','Baisser l’estimation','Négocier le périmètre','Refuser sans alternative'],2,'On ne négocie jamais l’estimation, on négocie le périmètre.','C’est le biais de pression hiérarchique.'],
+['0','Une tâche a deux prédécesseurs qui finissent à 7 et 9. Sa DTO ?',['7','8','9','16'],2,'En passe avant, on prend la plus tardive des FTO : il faut attendre la dernière.','Peut-on commencer avant que tout soit fini ?'],
+['0','Où accélérer pour finir le projet plus tôt ?',['Sur la tâche la plus longue','Sur le chemin critique','Sur les tâches à grande marge','Partout'],1,'Seules les tâches critiques déterminent la durée du projet.','Quelles tâches ont une marge nulle ?'],
+['0','VP = 200, VA = 150, CR = 120. Le projet est…',['En retard et en surcoût','En retard et sous le budget','En avance et en surcoût','En avance et sous le budget'],1,'IPD = 150/200 = 0,75 (retard). IPC = 150/120 = 1,25 (moins cher que prévu).','IPD = VA/VP, IPC = VA/CR.'],
+['0','P = 3, I = 4. Zone du risque ?',['Vert','Orange','Rouge','Aucune'],1,'Criticité 12 : zone orange (6 à 12), plan de contingence préparé.','Multiplie P par I.'],
+['0','Sous-traiter l’annotation avec un engagement de qualité, c’est…',['Éviter','Réduire','Transférer','Accepter'],2,'On confie le risque à un tiers : transférer.','Qui porte le risque ensuite ?'],
+['2','Dans le cycle en V, les tests d’intégration vérifient…',['Le besoin','Les spécifications','La conception architecturale','Chaque module'],2,'Ils répondent à la conception architecturale : les composants s’assemblent-ils ?','Ils sont au même niveau que l’architecture, en miroir.'],
+['2','Quel référentiel a 7 principes, 7 thèmes, 7 processus ?',['PMBOK 7','PRINCE2','ISO 21500','ICB 4'],1,'PRINCE2, d’AXELOS (Royaume-Uni).','Pense aux trois 7.'],
+['2','Une erreur trouvée en production coûte environ…',['2 fois plus','10 fois plus','20 fois plus','100 fois plus'],3,'Specs 1, conception 5, codage 10, tests 20, production 100 et plus.','C’est la dernière marche, la plus haute.'],
+['2','Exigences connues, technologie nouvelle (Stacey) ?',['Prédictif','Scrum','Agile avec spikes techniques','Prototypes jetables'],2,'Complexe côté technique : on lève l’incertitude technique par des spikes.','L’incertitude porte sur le comment.'],
+['2','Dimensionner une architecture distribuée, c’est un domaine…',['Clair','Compliqué','Complexe','Chaotique'],1,'Un expert peut l’analyser : il existe une bonne réponse.','Un expert saurait-il calculer la réponse ?'],
+['2','Un site vitrine de 3 semaines à 2 personnes. La bonne approche ?',['Scrum complet','Cycle en V','Itératif léger','Cascade'],2,'Le coût des cérémonies Scrum dépasserait le projet : 2 ou 3 itérations de maquette suffisent.','C’est le piège du TD.'],
+['3','« Logiciel qui fonctionne plutôt que documentation exhaustive » veut dire…',['On ne documente plus','On documente ce qui sert à quelqu’un','La doc est interdite','On documente après le projet'],1,'Le mot clé est exhaustive. En IA, on documente même davantage pour la reproductibilité.','Ce sont des préférences, pas des interdits.'],
+['3','Quel principe est « maximiser le travail non fait » ?',['Le 3','Le 9','Le 10','Le 12'],2,'Le principe 10, la simplicité.','Il fait partie de « tenir dans la durée ».'],
+['3','Quinze branches ouvertes et rien en production : quel gaspillage ?',['Surproduction','Stocks','Transport','Défauts'],1,'Du travail commencé et non livré : des stocks.','Le travail est en attente, pas livré.'],
+['3','Le chef de projet renommé Scrum Master continue d’assigner les tâches. C’est…',['Un Scrum-but','De l’agile-washing','Du Lean','Normal'],1,'Adopter le vocabulaire sans changer les pratiques.','Le nom change, pas la pratique.'],
+['3','Au Ball Point Game, lancer plus de balles…',['Augmente le score','Fait tomber plus de balles','Ne change rien','Est interdit'],1,'Limiter le travail en cours augmente le débit.','Pense au flux tiré.'],
+['4','Qui ordonne le Product Backlog ?',['Le Scrum Master','L’équipe','Le Product Owner','Le commanditaire'],2,'Le PO décide de l’ordre, et cet ordre s’impose à tous.','Il maximise la valeur du produit.'],
+['4','L’engagement de l’Increment est…',['Le Product Goal','Le Sprint Goal','La Definition of Done','La vélocité'],2,'Increment → Definition of Done : quand est-ce vraiment fini ?','Chaque artefact a son Goal ou son Done.'],
+['4','Par quelle question commence le Sprint Planning ?',['Que peut-on livrer ?','Comment le faire ?','Pourquoi ce sprint a-t-il de la valeur ?','Qui fait quoi ?'],2,'D’abord le pourquoi (Sprint Goal), puis le quoi, puis le comment.','Commencer par le quoi est une erreur classique.'],
+['4','« En tant que PO, je veux un modèle performant » échoue surtout sur…',['I et N','V et T','N et E','Aucun critère'],1,'V : le PO n’est pas l’utilisateur. T : « performant » ne se vérifie pas. (Aussi S et E.)','Qui en profite vraiment ? Comment prouver « performant » ?'],
+['4','Quel découpage est vertical ?',['Schéma de base, puis API, puis interface','Classer 3 catégories de bout en bout, puis 8','Back-end ce sprint, front-end le suivant','Une story par couche'],1,'Chaque story traverse toutes les couches sur un périmètre réduit.','La première story doit déjà être démontrable.'],
+['4','Le livrable d’un spike est…',['Du code réutilisable','Un modèle déployable','Une décision','Une user story'],2,'Une note et une décision prise en revue.','Le spike achète de l’information.'],
+['4','Vélocités : 20, 30, 26, 28. Quelle vélocité retenir ?',['26','28','29','30'],1,'Moyenne des 3 derniers : (30 + 26 + 28) / 3 = 28.','Le premier sprint n’est pas représentatif.'],
+['4','Un burndown en plateau puis chute révèle…',['Du travail ajouté','Des stories non découpées','Un sous-engagement','Un sprint idéal'],1,'Tout finit en même temps, donc tout risque de ne pas finir.','Pourquoi rien ne serait terminé avant la fin ?'],
+['4','Pourquoi un spike passe-t-il devant une story à forte valeur ?',['Il est obligatoire','Il a un WSJF élevé : petit et réduit beaucoup de risque','Le PO l’a décidé sans raison','Il est plus visible'],1,'WSJF = coût du retard / taille : une petite taille et un gros risque levé donnent un WSJF élevé.','Regarde le dénominateur.']
+].map((q,i)=>({id:i,m:q[0],q:q[1],o:q[2],a:q[3],e:q[4],h:q[5]}));
+let qres=S.get('qcm',{}),qMod='all';
+function renderQcm(){
+ $('#qList').innerHTML=QCM.filter(q=>qMod==='all'||q.m===qMod).map(q=>{const r=qres[q.id];return `<div class="card" data-id="${q.id}"><div class="m">${modName(q.m)}</div><div class="q">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}" ${r!==undefined?'disabled':''} class="${r!==undefined&&j===q.a?'ok':r!==undefined&&j===r.c&&j!==q.a?'ko':''}">${o}</button>`).join('')}</div>${r!==undefined?`<div class="exp msg ${r.c===q.a?'good':'bad'}">${r.c===q.a?'Juste.':'Faux.'} ${q.e}</div>`:`<button class="ghost hb">Indice</button><div class="hint">${q.h}</div>`}</div>`}).join('');
+ const ok=Object.entries(qres).filter(([id,r])=>r.c===QCM[id].a).length;
+ $('#qScore').textContent=`${ok} juste(s) sur ${Object.keys(qres).length} répondue(s)`;
+}
+$('#qList').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;
+ if(e.target.matches('.hb')){c.querySelector('.hint').classList.toggle('on');return}
+ const b=e.target.closest('button[data-j]');if(!b)return;qres[c.dataset.id]={c:+b.dataset.j};S.set('qcm',qres);renderQcm();stats()});
+$('#qReset').onclick=()=>{qres={};S.set('qcm',qres);renderQcm();stats()};
+chips($('#qChips'),k=>{qMod=k;renderQcm()},'all');renderQcm();
+
+/* ---------------- CALCULS ---------------- */
+let calcOk=S.get('calc',0);
+const CALC=[
+{t:'Estimation à trois points',gen(){const O=rnd(1,6),M=O+rnd(1,5),P=M+rnd(2,12);return{d:`O = ${O} j, M = ${M} j, P = ${P} j`,f:[['E (jours)',(O+4*M+P)/6,.05],['σ (jours)',(P-O)/6,.05],['Borne basse E − 2σ',(O+4*M+P)/6-2*(P-O)/6,.1],['Borne haute E + 2σ',(O+4*M+P)/6+2*(P-O)/6,.1]],s:`E = (${O} + 4×${M} + ${P}) / 6 = ${fr((O+4*M+P)/6,2)} ; σ = (${P} − ${O}) / 6 = ${fr((P-O)/6,2)}`}},h:'E = (O + 4M + P) / 6 et σ = (P − O) / 6. L’intervalle annoncé est E ± 2σ.'},
+{t:'Valeur acquise',gen(){const VP=rnd(8,20)*10,VA=Math.round(VP*rnd(60,115)/100),CR=Math.round(VA*rnd(80,130)/100);return{d:`VP = ${VP} k€, VA = ${VA} k€, CR = ${CR} k€`,f:[['IPD',VA/VP,.011],['IPC',VA/CR,.011]],sel:[['Délais',['En retard','À l’heure ou en avance'],VA/VP<1?0:1],['Coûts',['Plus cher que prévu','Dans le budget ou moins cher'],VA/CR<1?0:1]],s:`IPD = ${VA}/${VP} = ${fr(VA/VP,2)} ; IPC = ${VA}/${CR} = ${fr(VA/CR,2)}`}},h:'IPD = VA / VP et IPC = VA / CR. Un indice sous 1 signale une dérive. Donne 2 décimales.'},
+{t:'Capacité d’un sprint',gen(){const v=[rnd(15,25),rnd(22,34),rnd(22,34),rnd(22,34)],n=rnd(3,6),abs=rnd(1,5),moy=(v[1]+v[2]+v[3])/3,th=10*n,dis=th-abs,cap=Math.floor(moy*dis/th);return{d:`Vélocités S1 à S4 : ${v.join(', ')}. Sprint de 10 jours, ${n} personnes, ${abs} jour(s) d’absence au total.`,f:[['Vélocité moyenne retenue',moy,.05],['Jours disponibles',dis,0],['Points à engager',cap,0]],s:`Moyenne S2-S4 = ${fr(moy,2)} ; jours = ${th} − ${abs} = ${dis} ; ${fr(moy,2)} × ${dis} / ${th} = ${fr(moy*dis/th,2)}, arrondi vers le bas : ${cap}`}},h:'On écarte le sprint 1. Capacité = vélocité × jours disponibles / jours théoriques, arrondie vers le bas.'},
+{t:'Criticité d’un risque',gen(){const P=rnd(1,5),I=rnd(1,5),c=P*I;return{d:`Probabilité P = ${P}, impact I = ${I}`,f:[['Criticité',c,0]],sel:[['Zone',['Vert','Orange','Rouge'],c>=15?2:c>=6?1:0]],s:`${P} × ${I} = ${c} → ${c>=15?'rouge':c>=6?'orange':'vert'}`}},h:'Criticité = P × I. Vert 1-5, orange 6-12, rouge 15-25.'},
+{t:'WSJF',gen(){const F=[1,2,3,5,8,13],V=pick(F),C=pick(F),R=pick(F),T=pick([1,2,3,5,8,13]);return{d:`Valeur ${V}, criticité ${C}, réduction du risque ${R}, taille ${T} points`,f:[['Coût du retard',V+C+R,0],['WSJF (1 décimale)',(V+C+R)/T,.05]],s:`Coût du retard = ${V} + ${C} + ${R} = ${V+C+R} ; WSJF = ${V+C+R} / ${T} = ${fr((V+C+R)/T,1)}`}},h:'Coût du retard = valeur + criticité + risque. WSJF = coût du retard / taille.'},
+{t:'Marges PERT',gen(){const dto=rnd(0,10),d=rnd(2,8),dta=dto+rnd(0,6),succ=dto+d+rnd(0,dta-dto);return{d:`Une tâche : DTO = ${dto}, durée = ${d}, DTA = ${dta}. Son successeur commence au plus tôt à ${succ}.`,f:[['FTO',dto+d,0],['FTA',dta+d,0],['Marge totale',dta-dto,0],['Marge libre',succ-dto-d,0]],sel:[['Critique ?',['Oui','Non'],dta===dto?0:1]],s:`FTO = ${dto}+${d} = ${dto+d} ; FTA = ${dta}+${d} = ${dta+d} ; MT = ${dta}−${dto} = ${dta-dto} ; ML = ${succ}−${dto+d} = ${succ-dto-d}`}},h:'FTO = DTO + durée ; FTA = DTA + durée ; marge totale = DTA − DTO ; marge libre = DTO du successeur − FTO.'}
+];
+function drawCalc(i){
+ const c=CALC[i],g=c.gen(),box=$('#calc'+i);box._g=g;
+ box.innerHTML=`<div class="m">Calcul</div><h3>${c.t}</h3><div class="data">${g.d}</div>${g.f.map((f,j)=>`<label>${f[0]} <input inputmode="decimal" data-f="${j}" aria-label="${f[0]}"></label>`).join('')}${(g.sel||[]).map((s,j)=>`<label>${s[0]} <select data-s="${j}"><option value="">choisir</option>${s[1].map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select></label>`).join('')}<div class="row" style="margin-top:10px"><button class="pri" data-a="check">Vérifier</button><button data-a="new">Nouveaux chiffres</button><button class="ghost" data-a="hint">Aide</button><button class="ghost" data-a="sol">Solution</button></div><div class="hint">${c.h}</div><div class="msg"></div>`;
+}
+$('#calcList').innerHTML=CALC.map((c,i)=>`<div class="card" id="calc${i}" data-i="${i}"></div>`).join('');
+CALC.forEach((c,i)=>drawCalc(i));
+$('#calcList').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.card'),i=+box.dataset.i,g=box._g,msg=box.querySelector('.msg');
+ if(b.dataset.a==='new')return drawCalc(i);
+ if(b.dataset.a==='hint')return box.querySelector('.hint').classList.toggle('on');
+ if(b.dataset.a==='sol'){g.done=1;msg.className='msg';msg.textContent=g.s+' (ce calcul ne comptera pas dans ton score)';return}
+ let all=true;
+ box.querySelectorAll('input[data-f]').forEach(inp=>{const f=g.f[inp.dataset.f],ok=near(num(inp.value),f[1],f[2]);inp.className=ok?'ok':'ko';all=all&&ok});
+ box.querySelectorAll('select[data-s]').forEach(s=>{const ok=s.value!==''&&+s.value===g.sel[s.dataset.s][2];s.className=ok?'ok':'ko';all=all&&ok});
+ msg.className='msg '+(all?'good':'bad');msg.textContent=all?'Tout est juste ! Clique sur « Nouveaux chiffres » pour recommencer.':'Certaines réponses sont fausses (en rouge). Essaie l’aide.';
+ if(all&&!g.done){g.done=1;calcOk++;S.set('calc',calcOk);stats()}
+});
+
+/* ---------------- TABLEAUX ---------------- */
+let tabOk=S.get('tabs',{});
+const PERT={T:'ABCDEFGHI',d:[3,5,4,10,3,6,4,5,3],ant:['-','A','A','B, C','B','D','E, F','F','G, H'],lib:['Cadrage du besoin','Extraction du corpus','Guide d’annotation','Annotation du corpus','Baseline','Entraînement du modèle','Évaluation et rapport','API de scoring','Recette'],
+ sol:[[0,3,0,3,0],[3,8,3,8,0],[3,7,4,8,1],[8,18,8,18,0],[8,11,22,25,14],[18,24,18,24,0],[24,28,25,29,1],[24,29,24,29,0],[29,32,29,32,0]]};
+const RACI_A=['Cadrer le besoin','Qualifier le jeu de données','Choisir l’architecture du modèle','Valider la mise en production','Former les agents support'],
+ RACI_P=['Chef de projet','Data scientist','DPO','Resp. support','Direction'],
+ RACI_S=[['A','C','C','R','I'],['I','R','A','C','I'],['I','A/R','I','I','I'],['R','C','C','C','A'],['C','I','I','A/R','I']];
+const RISK=[['R1','Corpus partiellement étiqueté → performance plafonnée',4,5,'Réduire'],['R2','Données nominatives → non-conformité RGPD → arrêt',3,5,'Éviter'],['R3','Départ du référent métier → recadrage',2,4,'Réduire'],['R4','Classes déséquilibrées → modèle biaisé',4,3,'Réduire'],['R5','Rejet par les agents → outil non utilisé',3,5,'Réduire']];
+const STRAT=['Éviter','Réduire','Transférer','Accepter'],ZONES=['Vert','Orange','Rouge'];
+const CLS=[['Migration du core banking d’une banque régionale','Périmètre imposé par le régulateur, date légale, 40 personnes, zéro tolérance','Prédictif','Le périmètre est fixé par un texte : non priorisable, date imposée.'],['POC de détection de fraude','3 personnes, 3 mois, aucune garantie que le signal existe','Exploration bornée','Aucun résultat garanti : time-box de 3 mois, jalons de décision à 4 et 8 semaines.'],['Site vitrine pour une association','2 personnes, 3 semaines, le client changera d’avis','Itératif léger','Trop petit pour Scrum : 2 ou 3 itérations de maquette suffisent.'],['Freinage d’urgence autonome','ISO 26262 obligatoire, vision par apprentissage','Hybride imposé','V au niveau système pour la certification, itérations sur le composant ML.'],['Refonte du data warehouse d’un groupe','18 mois, 6 sources, besoins qui évoluent','Hybride','Architecture cadrée en amont, domaines livrés par incréments.'],['Chatbot RH interne sur un LLM','Périmètre flou, techno qui change tous les 3 mois','Adaptatif strict','Ni besoin ni techno stables : livrer étroit et vite, mesurer l’usage.']];
+const APP=['Prédictif','Exploration bornée','Itératif léger','Hybride imposé','Hybride','Adaptatif strict'];
+const CYN=[['Déployer un serveur web standard','Clair'],['Dimensionner une architecture distribuée','Compliqué'],['Construire un modèle de prédiction métier','Complexe'],['Gérer un incident de production majeur','Chaotique'],['On ne sait pas dans quel cas on est','Confusion']];
+const CYND=['Clair','Compliqué','Complexe','Chaotique','Confusion'];
+const EST=[['Entraîner le premier modèle',3,6,15],['Rédiger le guide d’annotation',2,4,12],['Développer l’API de scoring',5,8,17]];
+const WSJ=[['Spike de faisabilité sur les données',3,8,13,3],['Baseline par règles',5,5,8,3],['Classification 3 catégories',8,5,5,8],['Interface de correction pour les agents',8,3,3,13],['Suggestion de réponse type',13,2,2,21]];
+const V_V=[['Les individus et leurs interactions','les processus et les outils'],['Un logiciel qui fonctionne','une documentation exhaustive'],['La collaboration avec le client','la négociation contractuelle'],['L’adaptation au changement','le suivi d’un plan']];
+const inp=(id,w)=>`<input data-k="${id}" inputmode="decimal" aria-label="${id}"${w?` style="width:${w}px"`:''}>`;
+const sel=(id,opts)=>`<select data-k="${id}" aria-label="${id}"><option value="">—</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+const TABS=[
+{id:'pert',t:'Réseau PERT de l’exercice du cours',intro:'Calcule pour chaque tâche les dates au plus tôt, au plus tard et la marge totale, puis coche les tâches critiques.',
+ html:()=>`<div class="scroll"><table><thead><tr><th>Tâche</th><th>Durée</th><th>Antéc.</th><th>DTO</th><th>FTO</th><th>DTA</th><th>FTA</th><th>Marge</th><th>Critique</th></tr></thead><tbody>${PERT.sol.map((s,i)=>`<tr><td><b>${PERT.T[i]}</b> ${PERT.lib[i]}</td><td>${PERT.d[i]}</td><td>${PERT.ant[i]}</td>${[0,1,2,3,4].map(j=>`<td>${inp('p'+i+'_'+j)}</td>`).join('')}<td><input type="checkbox" data-k="pc${i}" aria-label="${PERT.T[i]} critique" style="width:22px;height:22px;min-height:0"></td></tr>`).join('')}</tbody></table></div><p>Durée totale du projet : ${inp('ptot')} jours</p>`,
+ check(b){let ok=true;PERT.sol.forEach((s,i)=>{s.forEach((v,j)=>{ok=mk(b,'p'+i+'_'+j,num(val(b,'p'+i+'_'+j))===v)&&ok});ok=mk(b,'pc'+i,b.querySelector(`[data-k=pc${i}]`).checked===(s[4]===0))&&ok});return mk(b,'ptot',num(val(b,'ptot'))===32)&&ok},
+ fill(b){PERT.sol.forEach((s,i)=>{s.forEach((v,j)=>setv(b,'p'+i+'_'+j,v));b.querySelector(`[data-k=pc${i}]`).checked=s[4]===0});setv(b,'ptot',32)},
+ hint:'Passe avant : A commence à 0, FTO = DTO + durée ; avec plusieurs antécédents, prends la plus tardive des FTO (D attend B et C). Passe arrière : I finit au plus tard à la durée totale ; DTA = FTA − durée ; avec plusieurs successeurs, prends la plus précoce des DTA (F doit finir avant G et H). Marge = DTA − DTO, critique si 0.'},
+{id:'raci',t:'Matrice RACI de TriagePro',intro:'Remplis la matrice. La vérification contrôle les 4 règles (un seul A par ligne, au moins un R, pas de colonne pleine de R, pas de colonne de I uniquement), puis compare au corrigé du cours.',
+ html:()=>`<div class="scroll"><table><thead><tr><th>Activité</th>${RACI_P.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${RACI_A.map((a,i)=>`<tr><td>${a}</td>${RACI_P.map((p,j)=>`<td>${sel('r'+i+'_'+j,['R','A','A/R','C','I'])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="msg" data-k="rmsg"></div>`,
+ check(b){const g=RACI_A.map((a,i)=>RACI_P.map((p,j)=>val(b,'r'+i+'_'+j)));const err=[];
+  g.forEach((r,i)=>{const A=r.filter(x=>x==='A'||x==='A/R').length,R=r.filter(x=>x==='R'||x==='A/R').length;if(A===0)err.push(`« ${RACI_A[i]} » n’a aucun A : personne ne tranche.`);if(A>1)err.push(`« ${RACI_A[i]} » a ${A} A : conflit programmé.`);if(R===0)err.push(`« ${RACI_A[i]} » n’a aucun R : personne n’exécute.`)});
+  RACI_P.forEach((p,j)=>{const col=g.map(r=>r[j]);if(col.every(x=>x==='R'||x==='A/R'))err.push(`${p} a une colonne pleine de R : surcharge.`);if(col.every(x=>x==='I'))err.push(`${p} n’a que des I : a-t-il sa place ?`)});
+  let same=true;g.forEach((r,i)=>r.forEach((x,j)=>{const ok=x===RACI_S[i][j];mk(b,'r'+i+'_'+j,ok);same=same&&ok}));
+  const m=b.querySelector('[data-k=rmsg]');m.className='msg '+(err.length?'bad':'good');m.innerHTML=err.length?'Règles non respectées :<br>'+err.join('<br>'):same?'Les 4 règles sont respectées et c’est exactement le corrigé du cours.':'Les 4 règles sont respectées. Les cases en rouge diffèrent du corrigé du cours : ta matrice peut quand même se défendre si tu justifies tes choix.';
+  return !err.length},
+ fill(b){RACI_S.forEach((r,i)=>r.forEach((x,j)=>setv(b,'r'+i+'_'+j,x)))},
+ hint:'Pour chaque ligne, cherche d’abord qui tranche (A, un seul) : le DPO tranche sur les données, la direction sur la mise en production, le data scientist sur l’architecture. Puis qui fait le travail (R), qui donne son avis avant (C), qui est prévenu après (I).'},
+{id:'risk',t:'Registre des risques',intro:'Calcule la criticité, la zone et choisis la stratégie retenue dans le cours.',
+ html:()=>`<div class="scroll"><table class="stack"><thead><tr><th>Réf.</th><th>Risque</th><th>P</th><th>I</th><th>Criticité</th><th>Zone</th><th>Stratégie</th></tr></thead><tbody>${RISK.map((r,i)=>`<tr><td>${r[0]}</td><td class="left">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${inp('k'+i)}</td><td>${sel('z'+i,ZONES)}</td><td>${sel('s'+i,STRAT)}</td></tr>`).join('')}</tbody></table></div>`,
+ check(b){let ok=true;RISK.forEach((r,i)=>{const c=r[2]*r[3];ok=mk(b,'k'+i,num(val(b,'k'+i))===c)&&ok;ok=mk(b,'z'+i,val(b,'z'+i)===(c>=15?'Rouge':c>=6?'Orange':'Vert'))&&ok;ok=mk(b,'s'+i,val(b,'s'+i)===r[4])&&ok});return ok},
+ fill(b){RISK.forEach((r,i)=>{const c=r[2]*r[3];setv(b,'k'+i,c);setv(b,'z'+i,c>=15?'Rouge':c>=6?'Orange':'Vert');setv(b,'s'+i,r[4])})},
+ hint:'Criticité = P × I. Rouge de 15 à 25, orange de 6 à 12, vert de 1 à 5. Stratégies : les données nominatives se traitent en supprimant la cause (pseudonymiser, avis DPO) ; les autres risques se traitent en diminuant leur probabilité ou leur impact.'},
+{id:'est',t:'Estimation à trois points sur trois lots',intro:'Calcule E, σ et l’intervalle à 95 % (E ± 2σ). Arrondis à 1 décimale.',
+ html:()=>`<div class="scroll"><table class="stack wide"><thead><tr><th>Lot</th><th>O</th><th>M</th><th>P</th><th>E</th><th>σ</th><th>Bas</th><th>Haut</th></tr></thead><tbody>${EST.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td>${[0,1,2,3].map(j=>`<td>${inp('e'+i+'_'+j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+ sv(r){const E=(r[1]+4*r[2]+r[3])/6,s=(r[3]-r[1])/6;return[E,s,E-2*s,E+2*s]},
+ check(b){let ok=true;EST.forEach((r,i)=>this.sv(r).forEach((v,j)=>{ok=mk(b,'e'+i+'_'+j,near(num(val(b,'e'+i+'_'+j)),v,.06))&&ok}));return ok},
+ fill(b){EST.forEach((r,i)=>this.sv(r).forEach((v,j)=>setv(b,'e'+i+'_'+j,fr(v,1))))},
+ hint:'E = (O + 4M + P) / 6. σ = (P − O) / 6. Bas = E − 2σ, haut = E + 2σ. Exemple : O = 3, M = 6, P = 15 donne E = 7, σ = 2, intervalle 3 à 11.'},
+{id:'wsjf',t:'Priorisation WSJF du backlog',intro:'Calcule le coût du retard et le WSJF (1 décimale), puis donne le rang (1 = à faire en premier).',
+ html:()=>`<div class="scroll"><table class="stack"><thead><tr><th>Story</th><th>Valeur</th><th>Critic.</th><th>Risque</th><th>Taille</th><th>Coût du retard</th><th>WSJF</th><th>Rang</th></tr></thead><tbody>${WSJ.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${inp('w'+i+'_0')}</td><td>${inp('w'+i+'_1')}</td><td>${inp('w'+i+'_2')}</td></tr>`).join('')}</tbody></table></div>`,
+ sv(){const w=WSJ.map(r=>(r[1]+r[2]+r[3])/r[4]),o=[...w].sort((a,b)=>b-a);return WSJ.map((r,i)=>[r[1]+r[2]+r[3],w[i],o.indexOf(w[i])+1])},
+ check(b){let ok=true;this.sv().forEach((s,i)=>{ok=mk(b,'w'+i+'_0',num(val(b,'w'+i+'_0'))===s[0])&&ok;ok=mk(b,'w'+i+'_1',near(num(val(b,'w'+i+'_1')),s[1],.06))&&ok;ok=mk(b,'w'+i+'_2',num(val(b,'w'+i+'_2'))===s[2])&&ok});return ok},
+ fill(b){this.sv().forEach((s,i)=>{setv(b,'w'+i+'_0',s[0]);setv(b,'w'+i+'_1',fr(s[1],1));setv(b,'w'+i+'_2',s[2])})},
+ hint:'Coût du retard = valeur + criticité + risque. WSJF = coût du retard / taille. Le plus grand WSJF passe en premier : regarde comme la petite taille d’un spike le fait monter.'},
+{id:'cls',t:'Choisir une approche (TD du module 2)',intro:'Pour chaque projet, choisis l’approche du corrigé. L’argument s’affiche après la vérification.',
+ html:()=>`<div class="scroll"><table class="stack"><thead><tr><th>Projet</th><th>Éléments</th><th>Approche</th></tr></thead><tbody>${CLS.map((r,i)=>`<tr><td>${r[0]}</td><td class="left">${r[1]}<div class="msg" data-k="cm${i}"></div></td><td>${sel('c'+i,APP)}</td></tr>`).join('')}</tbody></table></div>`,
+ check(b){let ok=true;CLS.forEach((r,i)=>{const g=mk(b,'c'+i,val(b,'c'+i)===r[2]);ok=g&&ok;const m=b.querySelector(`[data-k=cm${i}]`);m.className='msg '+(g?'good':'bad');m.textContent=(g?'':'Réponse : '+r[2]+'. ')+r[3]});return ok},
+ fill(b){CLS.forEach((r,i)=>setv(b,'c'+i,r[2]))},
+ hint:'Pose les 6 questions : exigences stables ? client disponible ? livrable par morceaux ? coût d’une erreur ? certification ? équipe stable ? Un périmètre imposé par la loi appelle le prédictif ; une incertitude totale sur le résultat appelle un effort borné ; un projet minuscule ne mérite pas Scrum complet.'},
+{id:'cyn',t:'Cynefin : placer chaque situation',intro:'Associe chaque situation à son domaine.',
+ html:()=>`<table class="stack"><thead><tr><th>Situation</th><th>Domaine</th></tr></thead><tbody>${CYN.map((r,i)=>`<tr><td>${r[0]}</td><td>${sel('y'+i,CYND)}</td></tr>`).join('')}</tbody></table>`,
+ check(b){let ok=true;CYN.forEach((r,i)=>{ok=mk(b,'y'+i,val(b,'y'+i)===r[1])&&ok});return ok},
+ fill(b){CYN.forEach((r,i)=>setv(b,'y'+i,r[1]))},
+ hint:'Clair : la réponse est évidente. Compliqué : un expert peut la calculer. Complexe : on ne voit la cause qu’après coup, on expérimente. Chaotique : il faut agir tout de suite. Confusion : on ne sait pas où l’on est.'},
+{id:'val',t:'Les 4 valeurs du Manifeste',intro:'Complète la partie de droite de chaque valeur.',
+ html:()=>`<table class="stack"><thead><tr><th>On valorise…</th><th>…plutôt que</th></tr></thead><tbody>${V_V.map((r,i)=>`<tr><td>${r[0]}</td><td>${sel('v'+i,V_V.map(x=>x[1]).sort())}</td></tr>`).join('')}</tbody></table>`,
+ check(b){let ok=true;V_V.forEach((r,i)=>{ok=mk(b,'v'+i,val(b,'v'+i)===r[1])&&ok});return ok},
+ fill(b){V_V.forEach((r,i)=>setv(b,'v'+i,r[1]))},
+ hint:'Les individus s’opposent aux outils ; le logiciel à la documentation ; le client au contrat ; le changement au plan.'}
+];
+function el(b,k){return b.querySelector(`[data-k="${k}"]`)}
+function val(b,k){return el(b,k).value}
+function setv(b,k,v){el(b,k).value=v}
+function mk(b,k,ok){const e=el(b,k);e.classList.toggle('ok',ok);e.classList.toggle('ko',!ok);return ok}
+$('#tabList').innerHTML=TABS.map(t=>`<div class="tb" data-t="${t.id}"><h3>${t.t}</h3><p>${t.intro}</p>${t.html()}<div class="row" style="margin-top:12px"><button class="pri" data-a="check">Vérifier</button><button class="ghost" data-a="hint">Aide</button><button class="ghost" data-a="sol">Afficher la solution</button><button class="ghost" data-a="clr">Effacer</button></div><div class="hint">${t.hint}</div><div class="msg" data-r></div></div>`).join('');
+$('#tabList').addEventListener('click',e=>{const bt=e.target.closest('button[data-a]');if(!bt)return;const b=bt.closest('.tb'),t=TABS.find(x=>x.id===b.dataset.t),r=b.querySelector('[data-r]');
+ if(bt.dataset.a==='hint')return b.querySelector('.hint').classList.toggle('on');
+ if(bt.dataset.a==='sol'){b._sol=1;t.fill(b);b.querySelectorAll('.ok,.ko').forEach(x=>x.classList.remove('ok','ko'));r.className='msg';r.textContent='Solution affichée. Clique sur « Effacer » pour réessayer.';return}
+ if(bt.dataset.a==='clr'){b._sol=0;b.querySelectorAll('input,select').forEach(x=>{x.type==='checkbox'?x.checked=false:x.value='';x.classList.remove('ok','ko')});b.querySelectorAll('.msg').forEach(m=>m.textContent='');return}
+ const ok=t.check(b);r.className='msg '+(ok?'good':'bad');r.textContent=ok?'Tableau validé !':'Les cases en rouge sont à corriger. L’aide rappelle la méthode.';
+ if(ok&&!b._sol){tabOk[t.id]=1;S.set('tabs',tabOk);stats()}
+});
+
+/* ---------------- AIDE ---------------- */
+const AIDE=[
+['Formules',`<table class="stack"><thead><tr><th>Formule</th><th>Usage</th></tr></thead><tbody><tr><td>E = (O + 4M + P) / 6</td><td>Durée attendue</td></tr><tr><td>σ = (P − O) / 6</td><td>Incertitude, intervalle E ± 2σ</td></tr><tr><td>FTO = DTO + durée</td><td>Passe avant</td></tr><tr><td>DTA = FTA − durée</td><td>Passe arrière</td></tr><tr><td>Marge totale = DTA − DTO</td><td>0 = critique</td></tr><tr><td>IPD = VA / VP ; IPC = VA / CR</td><td>&lt; 1 = dérive</td></tr><tr><td>Criticité = P × I</td><td>Vert 1-5, orange 6-12, rouge 15-25</td></tr><tr><td>Capacité = vélocité × jours dispo / jours théoriques</td><td>Arrondi vers le bas</td></tr><tr><td>WSJF = (valeur + criticité + risque) / taille</td><td>Ordre des Must</td></tr></tbody></table>`],
+['Sigles',`<table><tbody><tr><td><b>WBS</b></td><td>Work Breakdown Structure, organigramme des tâches</td></tr><tr><td><b>RACI</b></td><td>Responsible, Accountable, Consulted, Informed</td></tr><tr><td><b>DTO / FTO</b></td><td>Début / fin au plus tôt</td></tr><tr><td><b>DTA / FTA</b></td><td>Début / fin au plus tard</td></tr><tr><td><b>VP / VA / CR</b></td><td>Valeur planifiée, valeur acquise, coût réel</td></tr><tr><td><b>AMDEC</b></td><td>Probabilité × gravité × non-détection</td></tr><tr><td><b>DoD</b></td><td>Definition of Done</td></tr><tr><td><b>INVEST</b></td><td>Independent, Negotiable, Valuable, Estimable, Small, Testable</td></tr><tr><td><b>MoSCoW</b></td><td>Must, Should, Could, Won’t</td></tr><tr><td><b>WSJF</b></td><td>Weighted Shortest Job First</td></tr><tr><td><b>WIP</b></td><td>Work in progress, travail en cours</td></tr></tbody></table>`],
+['Confusions à éviter',`<table class="stack"><thead><tr><th>On confond</th><th>La différence</th></tr></thead><tbody><tr><td>Livrable / jalon</td><td>Produit avec une durée / événement de durée nulle</td></tr><tr><td>R / A</td><td>Exécute (plusieurs) / tranche (un seul)</td></tr><tr><td>C / I</td><td>Avis avant / prévenu après</td></tr><tr><td>Marge totale / libre</td><td>Sans retarder le projet / sans retarder la suivante</td></tr><tr><td>Danger / risque</td><td>Permanent / probabilité de préjudice</td></tr><tr><td>Compliqué / complexe</td><td>Un expert trouve / on expérimente</td></tr><tr><td>Référentiel / méthode</td><td>Ce qu’il ne faut pas oublier / comment faire</td></tr><tr><td>Scrum Master / chef de projet</td><td>Aucune autorité, n’assigne rien</td></tr><tr><td>Points / jours</td><td>Taille relative, jamais une durée</td></tr></tbody></table>`],
+['Méthode pour chaque tableau',`<ol><li><b>Parties prenantes :</b> 4 cercles → pouvoir et intérêt → quadrant → stratégie + canal.</li><li><b>RACI :</b> par ligne, A puis R puis C puis I ; vérifier les 4 erreurs.</li><li><b>WBS :</b> niveau 0 projet, niveau 1 blocs, niveau 2-3 livrables de 8 à 80 h ; vérifier les 4 règles.</li><li><b>Dictionnaire :</b> description, critère mesurable, charge, responsable, prédécesseurs, hors périmètre.</li><li><b>Estimation :</b> O, M, P → E, σ → intervalle E ± 2σ.</li><li><b>PERT :</b> réseau → passe avant → passe arrière → marges → chemin critique.</li><li><b>Risques :</b> cause → événement → effet ; P × I ; zone ; stratégie ; porteur ; déclencheur.</li><li><b>Backlog :</b> stories « en tant que… » + critères ; INVEST ; découpage vertical ; spikes ; points ; MoSCoW ; WSJF.</li><li><b>Sprint planning :</b> pourquoi → quoi (capacité) → comment (tâches).</li></ol>`],
+['Phrases à retenir',`<ul><li>Le prédictif fixe le périmètre, l’agile fixe le délai.</li><li>Un seul A par ligne de RACI.</li><li>La ligne la plus utile d’une WBS est « hors périmètre ».</li><li>Une estimation sans marge d’erreur n’est pas une estimation.</li><li>En IA, on s’engage sur un effort borné.</li><li>Le chemin critique est le seul endroit où accélérer produit un effet.</li><li>Une exigence non testable est une exigence mal écrite.</li><li>Compliqué a une bonne réponse, complexe n’en a pas.</li><li>Le Manifeste énonce des préférences, pas des interdits.</li><li>Scrum est un cadre, pas une méthode.</li><li>Le PO est une personne, jamais un comité.</li><li>La vélocité se mesure, elle ne se fixe pas.</li><li>Une story de ML est finie quand un autre peut la reproduire.</li></ul>`]
+];
+$('#aideList').innerHTML=AIDE.map(a=>`<div class="card"><h3>${a[0]}</h3>${a[1]}</div>`).join('');
+
+/* ---------------- STATS + ROUTAGE ---------------- */
+function stats(){
+ $('#stCards').textContent=`${Object.values(known).filter(v=>v===true).length}/${CARDS.length}`;
+ $('#stQcm').textContent=`${Object.entries(qres).filter(([id,r])=>r.c===QCM[id].a).length}/${QCM.length}`;
+ $('#stCalc').textContent=calcOk;
+ $('#stTab').textContent=`${Object.keys(tabOk).length}/${TABS.length}`;
+}
+stats();
+const VIEWS=['cours','flashcards','exercices','tableaux','aide'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cours';
+ document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
