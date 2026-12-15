@@ -1,0 +1,48 @@
+Q Durée max du Sprint Planning pour un sprint de 2 semaines ? || 4 heures.
+Q Durée du Daily Scrum ? || 15 minutes, quoi qu’il arrive.
+Q Durée max de la Sprint Review pour 2 semaines ? || 2 heures.
+Q Durée max de la Rétrospective pour 2 semaines ? || 1 h 30.
+Q Objectif du Sprint ? || Produire un incrément utilisable.
+Q Objectif du Sprint Planning ? || Décider pourquoi, quoi et comment.
+Q Objectif du Daily Scrum ? || Ajuster le plan vers le Sprint Goal.
+Q Objectif de la Sprint Review ? || Inspecter l’incrément et adapter le backlog.
+Q Objectif de la Rétrospective ? || Améliorer la façon de travailler.
+Q Les durées des événements sont-elles des objectifs ? || Non : des maxima ; une planification d’une heure qui suffit est une bonne planification.
+Q Quelle est la durée d’un sprint ? || De 1 à 4 semaines, fixe sur tout le projet.
+Q Règle de durée du Sprint Planning ? || 2 h par semaine de sprint.
+Q Règle de durée de la Review ? || 1 h par semaine de sprint.
+Q Règle de durée de la Rétrospective ? || 30 min à 1 h par semaine.
+Q Planning, review et rétro pour un sprint d’une semaine ? || 2 h, 1 h, 45 min environ (30 min à 1 h pour la rétro).
+Q Planning pour un sprint de 4 semaines ? || 8 heures.
+Q Que se passe-t-il si on change la durée du sprint ? || Tous les autres événements changent mécaniquement.
+Q Quel est l’ordre des questions du Sprint Planning ? || Pourquoi (Sprint Goal), quoi (sélection), comment (découpage en tâches).
+Q Qui propose le Sprint Goal ? || Le PO, discuté avec l’équipe.
+Q Qui décide de combien on prend ? || L’équipe, selon sa capacité.
+Q Qui découpe en tâches ? || Les Developers seuls.
+Q Erreurs classiques du Sprint Planning ? || Commencer par le quoi, laisser le PO imposer le contenu, oublier la capacité réelle (congés, examens).
+Q Quelles sont les quatre dérives du Daily ? || Daily-rapport, daily-résolution, daily de 45 minutes, daily où personne n’est bloqué.
+Q Qu’est-ce que le daily-rapport ? || Chacun parle au Scrum Master au lieu de se parler entre soi.
+Q Que faire contre le daily-rapport ? || Se parler entre soi, regarder le tableau.
+Q Qu’est-ce que le daily-résolution ? || On règle un problème à dix pendant le daily.
+Q Que faire contre le daily-résolution ? || Le noter, le traiter après à deux.
+Q Que signifie un daily où personne n’est jamais bloqué ? || Un problème de sécurité psychologique, pas de format.
+Q Qu’est-ce que la Sprint Review ? || Une réunion de travail, pas une présentation.
+Q Que montre-t-on en Review ? || Seulement ce qui est Done.
+Q Que fait-on après la Review ? || On adapte le backlog dans la foulée.
+Q Que montrer en review IA ? || Le comportement sur dix tickets réels plutôt qu’une matrice de confusion.
+Q Qu’est-ce que la rétrospective ? || Le seul moment où l’équipe parle d’elle-même.
+Q Combien d’actions sort-on d’une rétro ? || 1 à 3, portées et datées, relues au début de la suivante.
+V Le Daily Scrum dure 15 minutes quelle que soit la durée du sprint. || Vrai.
+V Le Sprint Planning pour 2 semaines dure 4 h au maximum. || Vrai.
+V Le sprint peut changer de durée d’un sprint à l’autre. || Faux : durée fixe.
+V La Review est une présentation formelle. || Faux : une réunion de travail.
+V On montre en Review aussi ce qui n’est pas fini. || Faux : seul ce qui est Done.
+V Le Sprint Planning commence par le « comment ». || Faux : par le pourquoi.
+V Les Developers découpent seuls en tâches. || Vrai.
+T Le Daily Scrum dure [15] minutes.
+T Le Sprint Planning de 2 semaines dure [4] heures au maximum.
+T La [Review] montre seulement ce qui est Done.
+T La [rétrospective] est le seul moment où l’équipe parle d’elle-même.
+T Un daily-[rapport] consiste à parler au Scrum Master.
+T Le sprint dure de [1 à 4] semaines.
+T La rétro produit [1 à 3] actions.

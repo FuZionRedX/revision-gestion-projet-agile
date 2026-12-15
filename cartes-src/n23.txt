@@ -1,0 +1,51 @@
+Q Quel est le format d’une user story ? || « En tant que rôle, je veux action, afin de bénéfice. »
+Q Que dit le rôle ? || Pour qui.
+Q Que dit l’action ? || Quoi.
+Q Que dit le bénéfice ? || Pourquoi.
+Q Pourquoi « je veux un bouton d’export CSV » est-il mauvais ? || Ni rôle ni bénéfice : impossible à prioriser ou à déclarer finie.
+Q Que veut dire 3C ? || Card, Conversation, Confirmation.
+Q Que signifie Card ? || La story tient sur un post-it.
+Q Que signifie Conversation ? || Le détail arrive au moment de réaliser.
+Q Que signifie Confirmation ? || Critères d’acceptation écrits avant de commencer.
+Q Quel format pour les critères d’acceptation ? || Étant donné / Quand / Alors (Given / When / Then).
+Q Pourquoi ce format ? || Il les rend testables.
+Q Qui rédige les critères d’acceptation ? || Le PO, validés avec l’équipe.
+Q Critères d’acceptation vs DoD ? || Les critères sont propres à chaque story ; la DoD est commune à toutes.
+Q Quand une story est-elle terminée ? || Quand elle remplit ses critères et la DoD.
+Q Que signifie INVEST ? || Independent, Negotiable, Valuable, Estimable, Small, Testable.
+Q Que signifie Independent ? || Livrable sans attendre une autre story.
+Q Que signifie Negotiable ? || Elle dit le besoin, pas la solution.
+Q Que signifie Valuable ? || Quelqu’un serait déçu si on la retirait.
+Q Que signifie Estimable ? || Sinon il manque de l’information.
+Q Que signifie Small ? || Moins de la moitié du sprint.
+Q Que signifie Testable ? || Critères vérifiables.
+Q Quels critères INVEST rate « un modèle performant afin que les agents soient contents » ? || V, T, S et E.
+Q Que détecte le critère E ? || Le besoin d’un spike : on ne peut pas estimer car on ignore si c’est faisable.
+Q Que fait-on si l’équipe ne peut pas estimer ? || Pas de chiffre deviné : on crée un spike.
+Q Quel découpage choisit-on ? || Vertical, jamais horizontal.
+Q Qu’est-ce qu’un découpage vertical ? || Chaque story traverse toutes les couches (données, API, interface) sur un périmètre réduit.
+Q Exemple de découpage vertical ? || « Classer dans les 3 catégories les plus fréquentes », puis « étendre aux 8 », puis « ajouter l’urgence ».
+Q Avantage du découpage vertical ? || Si le sprint s’arrête, la première story est déjà démontrable.
+Q Que faire d’abord en IA ? || Une baseline par règles, qui fixe le seuil à battre ; 100 tickets de bout en bout avant le corpus complet.
+Q Quelles sont les quatre rubriques d’un spike ? || La question, l’effort borné, le livrable (une décision), le hors périmètre.
+Q Exemple de question de spike ? || « Peut-on dépasser 0,70 de F1 macro ? »
+Q Exemple d’effort borné ? || 3 jours, on s’arrête quel que soit le résultat.
+Q Quel est le livrable d’un spike ? || Une décision.
+Q Que contient le hors périmètre d’un spike ? || Pas de code réutilisable.
+Q Quelles stories sont propres à l’IA ? || Stories de données, de baseline et de monitoring (presque toujours oubliée).
+Q Exemple de critère d’acceptation Given/When/Then ? || Étant donné que je suis sur la page produits, quand je sélectionne « Informatique », alors seuls les produits de cette catégorie s’affichent.
+V Les 3C sont Card, Conversation, Confirmation. || Vrai.
+V Les critères d’acceptation sont communs à toutes les stories. || Faux : c’est la DoD ; les critères sont propres à chaque story.
+V Un découpage horizontal est préférable. || Faux : vertical.
+V Une story Small tient dans la moitié du sprint. || Vrai.
+V Un spike livre du code réutilisable. || Faux : une décision.
+V Une story Negotiable décrit la solution technique exacte. || Faux : le besoin, pas la solution.
+V Le monitoring est souvent oublié en IA. || Vrai.
+V Une story non estimable appelle un spike. || Vrai.
+T Une story suit « En tant que…, je veux…, afin [de] ».
+T Les critères d’acceptation utilisent le format Étant donné / Quand / [Alors].
+T Le [E] d’INVEST détecte le besoin d’un spike.
+T On découpe de façon [verticale].
+T Le livrable d’un spike est une [décision].
+T Une story Small fait moins de la [moitié] du sprint.
+T Les 3C : Card, [Conversation], Confirmation.

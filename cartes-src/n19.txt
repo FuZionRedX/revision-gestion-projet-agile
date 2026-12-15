@@ -1,0 +1,41 @@
+Q Scrum est-il une méthode ou un cadre ? || Un cadre : il organise le travail mais ne rend pas compétent.
+Q Que contient Scrum ? || 3 responsabilités, 3 artefacts, 5 événements et un sprint de durée fixe.
+Q Quelle est la durée maximale d’un sprint ? || Un mois.
+Q Que ne dit pas Scrum ? || Les pratiques d’ingénierie : tests, intégration continue, revue de code (c’est XP).
+Q Que devient Scrum sans pratiques d’ingénierie ? || Une coquille vide.
+Q Comment retenir les chiffres de Scrum ? || 3 – 3 – 5 et 5 valeurs.
+Q Quelles sont les cinq valeurs de Scrum ? || Engagement, focus, ouverture, respect, courage.
+Q Que signifie la valeur Engagement ? || S’engager sur un objectif de sprint, pas sur une liste exhaustive de tâches.
+Q Que signifie la valeur Focus ? || Un sprint, un objectif.
+Q Que signifie la valeur Ouverture ? || Dire ce qui ne va pas, y compris au commanditaire, et tôt.
+Q Que signifie la valeur Respect ? || Supposer la compétence et la bonne foi de l’autre.
+Q Que signifie la valeur Courage ? || Annoncer une mauvaise nouvelle, refuser un ajout en cours de sprint.
+Q Quelle valeur est critique en IA ? || Le courage : dire « les données ne permettent pas d’atteindre le seuil » plutôt que le taire six mois.
+Q Que dit le Scrum Guide 2020 sur l’engagement ? || L’équipe s’engage à poursuivre un Sprint Goal, avec une prévision de ce qui y contribue.
+Q Que peut-on faire bouger : prévision ou objectif ? || La prévision peut bouger, l’objectif non.
+Q Une story est plus lourde que prévu : que fait-on ? || On en négocie le périmètre avec le PO tant que l’objectif reste atteignable.
+Q Cascade vs Scrum : valeur livrée ? || Cascade : à la fin ; Scrum : à la fin de chaque sprint.
+Q Cascade vs Scrum : changement ? || Cascade : coûteux, par avenant ; Scrum : intégré au backlog.
+Q Cascade vs Scrum : client ? || Cascade : au début et à la fin ; Scrum : après chaque sprint.
+Q Cascade vs Scrum : équipe ? || Cascade : hiérarchisée ; Scrum : auto-organisée.
+Q Cascade vs Scrum : succès mesuré par ? || Cascade : conformité au plan ; Scrum : valeur livrée.
+Q Scrum supprime-t-il la planification ? || Non : il la rend continue.
+Q Combien de responsabilités dans Scrum ? || Trois : Product Owner, Scrum Master, Developers.
+Q Combien d’artefacts dans Scrum ? || Trois : Product Backlog, Sprint Backlog, Increment.
+Q Combien d’événements dans Scrum ? || Cinq : Sprint, Sprint Planning, Daily Scrum, Sprint Review, Rétrospective.
+Q Le sprint a-t-il une durée variable ? || Non : durée fixe sur tout le projet, de 1 à 4 semaines.
+V Scrum est une méthode qui rend l’équipe compétente. || Faux : c’est un cadre.
+V Scrum contient 3 responsabilités, 3 artefacts, 5 événements. || Vrai.
+V Un sprint peut durer deux mois. || Faux : un mois au plus.
+V Dans Scrum, l’équipe s’engage sur une liste exhaustive de tâches. || Faux : sur un Sprint Goal.
+V Le courage est la valeur critique pour annoncer qu’un seuil est inatteignable. || Vrai.
+V Scrum donne les pratiques de test et d’intégration continue. || Faux : c’est XP.
+V La prévision peut bouger mais pas l’objectif de sprint. || Vrai.
+V Scrum a 5 valeurs. || Vrai.
+T Scrum est un [cadre], pas une méthode.
+T Scrum compte [3] responsabilités, [3] artefacts et 5 événements.
+T L’engagement porte sur un objectif de [sprint].
+T Un sprint dure [un mois] au plus.
+T La valeur [courage] est critique en IA.
+T Les pratiques d’ingénierie viennent d’[XP].
+T La [prévision] peut bouger, l’objectif non.

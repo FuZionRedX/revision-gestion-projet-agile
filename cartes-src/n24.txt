@@ -1,0 +1,51 @@
+Q Que mesure un point ? || Une taille relative, jamais une durée.
+Q Que combine la taille d’une story ? || Volume, complexité et incertitude.
+Q Quelle composante domine en IA ? || L’incertitude.
+Q Quelle échelle utilise-t-on ? || 1, 2, 3, 5, 8, 13, 21.
+Q Que fait-on au-delà de 21 ? || On découpe.
+Q Pourquoi n’existe-t-il ni 9 ni 11 ? || Plus c’est gros, moins on estime précisément.
+Q À quoi sert une story étalon ? || De référence pour estimer les autres.
+Q Que signifie la carte « ? » ? || « Je ne sais pas estimer » : il manque de l’information.
+Q Que signale souvent la carte « ? » ? || Le besoin d’un spike.
+Q Comment se déroule le planning poker ? || Le PO présente ; chacun choisit une carte sans la montrer ; on retourne ensemble ; écart → le plus bas et le plus haut expliquent ; on revote ; au 3e tour on scinde.
+Q Pourquoi retourner les cartes en même temps ? || Contre l’ancrage.
+Q Qu’est-ce que l’écart au planning poker ? || L’information : celui qui a mis 13 connaît souvent un obstacle ignoré.
+Q Que fait-on au troisième tour sans accord ? || On scinde la story.
+Q Que signifie vélocité ? || Points Done par sprint.
+Q Comment calcule-t-on la vélocité à utiliser ? || La moyenne des 3 derniers sprints.
+Q Peut-on comparer la vélocité de deux équipes ? || Jamais.
+Q Peut-on fixer la vélocité comme objectif ? || Jamais : elle serait gonflée.
+Q Points et jours s’opposent-ils ? || Non, ils travaillent à deux niveaux.
+Q À quoi servent les points ? || À piloter le backlog et la vélocité.
+Q À quoi servent les heures ou jours ? || À vérifier que le sprint tient dans la capacité de l’équipe.
+Q Comment calcule-t-on la capacité ? || Vélocité × jours disponibles / jours théoriques, arrondie vers le bas.
+Q Moyenne 29 pts, 40 jours théoriques, 37 disponibles : combien engager ? || 29 × 37 / 40 = 26,8 → 26 points.
+Q Que prendre au sprint 1 sans historique ? || 60 % des heures réellement disponibles.
+Q Comment prévoir une date avec la vélocité ? || Nombre de sprints = points restants / vélocité.
+Q 200 points restants, vélocité 40, sprints de 2 semaines : durée ? || 5 sprints, soit 10 semaines.
+Q Vélocité 16 : quelles stories de 3, 5, 8 remplissent le sprint ? || 3 + 5 + 8 = 16, dans l’ordre du backlog.
+Q Que signifie MoSCoW ? || Must, Should, Could, Won’t (cette fois).
+Q Part maximale du Must ? || 60 % de l’effort.
+Q Les priorités MoSCoW sont-elles figées ? || Non : elles se revoient à chaque sprint.
+Q Que fait WSJF ? || Départage les Must : (valeur + criticité dans le temps + réduction du risque) / taille.
+Q Quel est l’ordre du tri WSJF ? || Décroissant.
+Q Pourquoi un spike peu coûteux passe-t-il devant ? || Il lève beaucoup de risque : lever l’incertitude d’abord, construire ensuite.
+Q Que signifie un plateau puis une chute au burndown ? || Stories non découpées.
+Q Que signifie une courbe qui remonte ? || Travail ajouté, Sprint Goal non protégé.
+Q Que signifie une descente trop rapide ? || Sous-engagement.
+Q Que signifie une descente régulière ? || L’objectif, rare avant le 3e sprint.
+V Un point correspond à une heure de travail. || Faux : taille relative.
+V La vélocité sert d’objectif à atteindre. || Faux : se mesure, ne se fixe pas.
+V Les points 9 et 11 existent dans l’échelle. || Faux : 1, 2, 3, 5, 8, 13, 21.
+V La capacité est arrondie vers le bas. || Vrai.
+V On compare la vélocité de deux équipes. || Faux : jamais.
+V Le WSJF se trie en ordre décroissant. || Vrai.
+V Le Must ne dépasse pas 60 % de l’effort. || Vrai.
+V Une carte « ? » doit être ignorée. || Faux : elle signale souvent un spike.
+T Un point est une taille [relative].
+T La vélocité est la moyenne des [3] derniers sprints.
+T La capacité est arrondie vers le [bas].
+T Le Must ne dépasse pas [60] % de l’effort.
+T WSJF = (valeur + criticité + réduction du risque) / [taille].
+T Un plateau puis chute au burndown indique des stories non [découpées].
+T La vélocité se mesure et ne se [fixe] pas.

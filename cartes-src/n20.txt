@@ -1,0 +1,41 @@
+Q Quelle est la taille maximale d’une Scrum Team ? || 10 personnes au plus, PO et SM compris.
+Q Que disait l’ancienne règle ? || « 3 à 9 Developers ».
+Q Depuis 2020, parle-t-on de rôles ou de responsabilités ? || De responsabilités.
+Q Combien de PO par produit ? || Un seul.
+Q Le PO peut-il être un comité ? || Non : une personne, jamais un comité.
+Q Comment décrit-on souvent le Scrum Master ? || Un leader serviteur.
+Q Le Scrum Master a-t-il une autorité sur l’équipe ? || Non : aucune autorité hiérarchique.
+Q De quoi le PO est-il responsable ? || Maximiser la valeur du produit.
+Q De quoi le Scrum Master est-il responsable ? || L’efficacité de l’équipe.
+Q De quoi les Developers sont-ils responsables ? || Un incrément utilisable à chaque sprint.
+Q Que fait le PO ? || Définit le Product Goal, écrit ou fait écrire le backlog, l’ordonne, accepte ou refuse l’incrément.
+Q Que fait le Scrum Master ? || Lève les obstacles, protège le sprint, fait respecter le cadre, coache vers l’auto-organisation.
+Q Que font les Developers ? || S’auto-organisent, sont pluridisciplinaires et collectivement responsables.
+Q Que ne fait pas le PO ? || Assigner des tâches, décider de l’implémentation, ajouter du travail en cours de sprint.
+Q Que ne fait pas le Scrum Master ? || Assigner des tâches, évaluer les personnes, décider du contenu du backlog.
+Q Que ne font pas les Developers ? || Travailler en silos, dire « c’était la tâche de Marc ».
+Q Le Scrum Master est-il le chef ? || Non : faux ami, aucune autorité hiérarchique.
+Q Le PO est-il le client ? || Non : il le représente, mais fait partie de l’équipe.
+Q L’architecte décide-t-il seul ? || Non : l’architecture émerge de l’équipe (principe 11).
+Q Que crée « chacun sa spécialité » ? || Des silos.
+Q Que fait le Scrum Master des obstacles ? || Il lève ceux que l’équipe ne peut pas lever seule.
+Q Qui décide de l’ordre du backlog ? || Le PO ; cet ordre s’impose à tous.
+Q Qui décide comment faire le travail ? || Les Developers, qui s’auto-organisent.
+Q Qui accepte ou refuse l’incrément ? || Le PO.
+Q Piège en IA côté PO ? || Un PO purement métier demande 95 % de précision sans mesurer ce que ça implique.
+Q Piège en IA côté Developers ? || Le data scientist isolé trois sprints sur son notebook sans rien intégrer.
+V Scrum parle de rôles depuis 2020. || Faux : de responsabilités.
+V L’équipe Scrum compte 10 personnes au plus, PO et SM compris. || Vrai.
+V Le Scrum Master assigne les tâches. || Faux : il n’assigne rien.
+V Le PO peut être un comité. || Faux : une seule personne.
+V Le PO représente le client mais fait partie de l’équipe. || Vrai.
+V Les Developers sont collectivement responsables de l’incrément. || Vrai.
+V L’architecte décide seul de l’architecture. || Faux : elle émerge de l’équipe.
+V Le Scrum Master évalue les personnes. || Faux : il ne le fait pas.
+T Une Scrum Team compte [10] personnes au plus.
+T Le Scrum Master est un leader [serviteur].
+T Le PO [ordonne] le backlog.
+T Les Developers s’[auto-organisent].
+T Il n’y a qu’un seul [PO] par produit.
+T Le PO maximise la [valeur] du produit.
+T Le Scrum Master lève les [obstacles].

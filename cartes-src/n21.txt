@@ -1,0 +1,35 @@
+Q Quel est l’apport principal de la version 2020 sur les artefacts ? || Chaque artefact porte un engagement qui le rend mesurable.
+Q Engagement du Product Backlog ? || Le Product Goal.
+Q Engagement du Sprint Backlog ? || Le Sprint Goal.
+Q Engagement de l’Increment ? || La Definition of Done.
+Q Quelle question répond le Product Backlog ? || Où va le produit ?
+Q Quelle question répond le Sprint Backlog ? || Pourquoi ce sprint ?
+Q Quelle question répond l’Increment ? || Quand est-ce fini ?
+Q Qu’est-ce que le Product Backlog ? || Une liste ordonnée et vivante ; le haut est détaillé et estimé, le bas reste grossier.
+Q Qu’est-ce que le Sprint Backlog ? || L’objectif, les éléments choisis et le plan, ajustable chaque jour.
+Q Qu’est-ce qu’un Increment ? || Un pas utilisable et cumulatif vers le Product Goal, publiable même s’il n’est pas publié.
+Q Que se passe-t-il sans Definition of Done partagée ? || Pas de transparence, donc pas de Scrum.
+Q Pourquoi le bas du Product Backlog reste-t-il grossier ? || On ne détaille que ce qui va être fait bientôt, car le reste peut changer.
+Q Qui ordonne le Product Backlog ? || Le Product Owner.
+Q Qui ajuste le Sprint Backlog ? || Les Developers, chaque jour.
+Q Que contient la DoD d’une story ML ? || Expérience reproductible, métrique sur jeu de test figé, journal d’expériences, comparaison à la baseline, absence de fuite train/test, analyse par sous-groupe.
+Q Pourquoi fixer la graine en ML ? || Pour que l’expérience soit reproductible.
+Q Pourquoi un jeu de test figé ? || Pour comparer les résultats entre expériences sans biais.
+Q Pourquoi consigner les échecs au journal d’expériences ? || Pour ne pas refaire les pistes écartées.
+Q Pourquoi comparer à la baseline précédente ? || Pour savoir si le nouveau modèle apporte vraiment quelque chose.
+Q Qu’est-ce qu’une fuite entre train et test ? || Des données du test utilisées à l’entraînement : le score est faussé.
+Q Pourquoi analyser par sous-groupe ? || Une moyenne masque un échec sur une classe minoritaire.
+Q Quand une story ML est-elle terminée ? || Quand quelqu’un d’autre peut reproduire le score depuis le dépôt.
+Q Un bon score dans le notebook suffit-il ? || Non : il faut la reproductibilité depuis le dépôt.
+V Le Product Backlog a pour engagement le Product Goal. || Vrai.
+V Le Sprint Backlog répond à la question « Quand est-ce fini ? ». || Faux : « Pourquoi ce sprint ? » ; c’est l’Increment qui répond « Quand est-ce fini ? ».
+V L’Increment doit être publié à chaque sprint. || Faux : publiable, même s’il n’est pas publié.
+V Une story ML est finie quand le notebook affiche un bon score. || Faux : quand le score est reproductible par un autre.
+V La DoD est l’engagement de l’Increment. || Vrai.
+V Le haut du Product Backlog est détaillé et estimé. || Vrai.
+T L’engagement de l’Increment est la Definition of [Done].
+T L’engagement du Sprint Backlog est le Sprint [Goal].
+T L’engagement du Product Backlog est le Product [Goal].
+T Le Sprint Backlog est ajustable chaque [jour].
+T Une moyenne peut masquer l’échec d’une classe [minoritaire].
+T La DoD ML demande une expérience [reproductible].
