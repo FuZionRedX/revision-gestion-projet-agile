@@ -871,7 +871,7 @@ function stats(){
  $('#stCards').textContent=`${Object.values(known).filter(v=>v===true).length}/${pool().length}`;
  $('#stQcm').textContent=`${Object.entries(qres).filter(([id,r])=>r.c===QCM[id].a).length}/${QCM.length}`;
  $('#stCalc').textContent=calcOk;
- updRev();
+ try{updRev()}catch(e){}
  $('#stTab').textContent=`${Object.keys(tabOk).length}/${TABS.length}`;
 }
 stats();
@@ -926,7 +926,7 @@ function dsCard(q,i){
  const st=dsRes[q.id];
  return `<div class="card ds-q" data-i="${i}"><div class="tag">${i+1}. ${catN} · ${modName(q.m)}${st===true?' · réussie':st===false?' · à revoir':''}</div><div class="q">${q.t==='vf'||q.t==='qcm'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row ds-act" style="gap:8px;margin-top:10px"><button class="pri ds-ok-b">Valider</button><button class="ghost ds-skip">Voir la correction sans répondre</button></div><div class="ds-res"></div></div>`;
 }
-function updRev(){try{const n=revItems().length;$('#revN').textContent=n?'('+n+')':''}catch(e){}}
+function updRev(){const n=revItems().length;$("#revN").textContent=n?"("+n+")":""}
 function dsCount(){updRev();const done=Object.keys(dsRes).filter(k=>dsRes[k]===true&&!k.startsWith('g_')).length;
  $('#dsCount').textContent=`${dsItems.length} questions affichées · ${done}/${DSQ.length+DSQCM.length} réussies`}
 function dsBuild(){
@@ -986,7 +986,7 @@ function precis(sec,hl){
   if(b.tagName==='LI'){const o=document.createElement(b.parentElement.tagName.toLowerCase());o.appendChild(b.cloneNode(true));return {html:o.outerHTML,hl}}
   return {html:b.outerHTML,hl}}
  const k=d.querySelector('.key')||d.querySelector('p');return {html:k?k.outerHTML:'',hl:''}}
-const strip=h=>h.replace(/<table[\s\S]*?<\/table>/g,' [tableau] ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+function strip(h){return h.replace(/<table[\s\S]*?<\/table>/g,' [tableau] ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
 function revItems(){
  const L=[];
  pool().filter(c=>known[c.id]===false).forEach(c=>L.push({sec:secOf(c),hl:hlOf(c),miss:c.q,rep:c.a,kind:'card',id:c.id}));
