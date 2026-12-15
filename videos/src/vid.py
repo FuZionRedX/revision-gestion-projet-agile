@@ -17,6 +17,52 @@ WHITE = (1, 1, 1)
 YEL = (1.0, 0.95, 0.63)
 FADE = 0.45
 
+# ---------- voix off (Piper, voix française siwis) ----------
+import re, hashlib, wave, warnings
+VOICE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voix")
+_voice = None
+LETTRES = {"A": "a", "B": "bé", "C": "cé", "D": "dé", "E": "eu", "F": "èf", "G": "jé", "H": "ache", "I": "i",
+           "M": "èm", "O": "o", "P": "pé"}
+MOTS = [("WSJF", "double vé èss ji èf"), ("MoSCoW", "mosscow"), ("DTO", "dé té o"), ("FTO", "èf té o"),
+        ("DTA", "dé té a"), ("FTA", "èf té a"), ("IPD", "i pé dé"), ("IPC", "i pé cé"), ("VA", "vé a"),
+        ("VP", "vé pé"), ("CR", "cé ère"), ("PERT", "perte"), ("POC", "pok"), ("LLM", "èl èl èm"), ("RH", "ère ache"),
+        ("IA", "i a"), ("PO", "pé o"), ("ISO", "iso"), ("Stacey", "stécy"), ("Cynefin", "kanévine"),
+        ("Sprint Goal", "sprinte gôle"), ("spike", "spaïk"), ("Spike", "spaïk"), ("baseline", "beïzlaïne"),
+        ("Won’t", "ouonte"), ("Should", "choude"), ("Could", "coude"), ("Must", "meusste"), ("data warehouse", "data ouèr-haousse"),
+        ("Core banking", "kor banking"), ("chatbot", "tchatte-botte"), ("Chatbot", "tchatte-botte"), ("k€", " mille euros"),
+        ("Scrum", "scrome"), ("backlog", "baque-logue"), ("Fibonacci", "fibonatchi")]
+
+def to_speech(t):
+    t = t.replace("«", "").replace("»", "").replace("…", ".")
+    for a, b in MOTS:
+        t = re.sub(r"(?<![\w])" + re.escape(a) + r"(?![\w])", b, t)
+    t = re.sub(r"(?<![\w])([A-I]) → (?=[A-I](?![\w]))", r"\1, ", t)
+    t = re.sub(r"(?<![\w])([A-I]) → (?=[A-I](?![\w]))", r"\1, ", t)
+    t = t.replace("→", ", puis,").replace("×", " fois ").replace(" − ", " moins ").replace("−", " moins ")
+    t = t.replace("±", " plus ou moins ").replace("≈", " environ ").replace("σ", " sigma ").replace("%", " pour cent")
+    t = re.sub(r"\s=\s", " égale ", t).replace(" + ", " plus ").replace(" / ", " divisé par ")
+    t = t.replace("(", ", ").replace(")", ", ").replace(" h ", " heures ").replace(" min", " minutes")
+    t = re.sub(r"(?<![\w’'])([A-IMOP])(?![\w’'])", lambda m: LETTRES[m.group(1)], t)
+    return re.sub(r"\s+", " ", t).strip()
+
+def say(text):
+    """Synthétise la phrase (avec cache) ; renvoie (fichier wav, durée)."""
+    global _voice
+    os.makedirs("/tmp/tts", exist_ok=True)
+    sp = to_speech(text)
+    f = "/tmp/tts/" + hashlib.md5(sp.encode()).hexdigest() + ".wav"
+    if not os.path.exists(f):
+        if _voice is None:
+            warnings.filterwarnings("ignore")
+            from piper import PiperVoice
+            _voice = PiperVoice.load(os.path.join(VOICE_DIR, "fr-siwis-medium.onnx"),
+                                     config_path=os.path.join(VOICE_DIR, "fr-siwis-medium.onnx.json"))
+        with wave.open(f + ".tmp", "wb") as w:
+            _voice.synthesize_wav(sp, w)
+        os.replace(f + ".tmp", f)
+    with wave.open(f) as w:
+        return f, w.getnframes() / w.getframerate()
+
 
 def ease(x):
     x = max(0.0, min(1.0, x))
@@ -129,7 +175,7 @@ def arrow(ctx, x1, y1, x2, y2, color=SOFT, a=1, lw=2.5, head=12):
 # ---------- montage ----------
 class Movie:
     def __init__(self, title):
-        self.els, self.T, self.title = [], 0.0, title
+        self.els, self.T, self.title, self.audio = [], 0.0, title, []
 
     def add(self, draw, t_in=None, t_out=None, z=0):
         e = El(draw, self.T if t_in is None else t_in, t_out, z)
@@ -143,6 +189,9 @@ class Movie:
         """Sous-titre en bas d'écran ; la durée suit la longueur du texte."""
         dur = hold if hold is not None else max(3.0, len(s) / 15 + 1.6)
         t0 = self.T
+        f, d = say(s)
+        self.audio.append((t0 + 0.3, f))
+        dur = max(dur, d + 1.0)
 
         def d(ctx, a, t):
             box(ctx, 60, 600, W - 120, 92, fill=INK, stroke=None, a=0.92 * a, r=16)
@@ -182,8 +231,30 @@ class Movie:
                 last = bytes(surf.get_data())
             p.stdin.write(last)
         p.stdin.close()
-        if p.wait() == 0:
-            os.replace(tmp, path)
+        if p.wait() != 0:
+            return total
+        if self.audio:
+            import numpy as np
+            sr = 22050
+            mix = np.zeros(int((total + 1) * sr), dtype=np.float32)
+            for t0, f in self.audio:
+                with wave.open(f) as w:
+                    x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+                i0 = int(t0 * sr)
+                mix[i0:i0 + len(x)] += x[:len(mix) - i0]
+            mix = mix[:int(total * sr)]
+            mix *= 0.89 / max(1e-6, np.abs(mix).max())
+            wav = path[:-4] + ".voix.wav"
+            with wave.open(wav, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+                w.writeframes((mix * 32767).astype(np.int16).tobytes())
+            tmp2 = path[:-4] + ".av.mp4"
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-i", wav, "-map", "0:v", "-map", "1:a",
+                                "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-shortest", tmp2])
+            os.remove(wav)
+            if r.returncode == 0:
+                os.remove(tmp); tmp = tmp2
+        os.replace(tmp, path)
         return total
 
 
@@ -200,6 +271,9 @@ def header(m, title, sub=None):
 
 def title_card(m, title, sub, dur=3.2):
     t0 = m.T
+    f, d = say(title + ". " + sub + ".")
+    m.audio.append((t0 + 0.4, f))
+    dur = max(dur, d + 1.0)
 
     def d(ctx, a, t):
         rgba(ctx, G, a)
@@ -214,6 +288,9 @@ def title_card(m, title, sub, dur=3.2):
 def end_card(m, lines, dur=None):
     dur = dur or max(5.0, sum(len(l) for l in lines) / 16 + 2)
     t0 = m.T
+    f, d = say("À retenir. " + " ".join(l if l.endswith(".") else l + "." for l in lines))
+    m.audio.append((t0 + 0.4, f))
+    dur = max(dur, d + 1.5)
 
     def d(ctx, a, t):
         rgba(ctx, WHITE, a)

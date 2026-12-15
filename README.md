@@ -19,7 +19,7 @@ Supports de révision pour le cours « Gestion de projet et méthodes Agiles » 
 Ouvre `index.html` dans un navigateur (double-clic), sans rien installer. Il contient cinq onglets :
 
 - **Cours** : les notions des 4 modules, à déplier une par une ; chaque module se replie avec la flèche au bout de son titre, et chaque notion ouvre le support du prof à la bonne page.
-- **Vidéos** : 5 vidéos animées sans son (PERT, estimation à trois points, valeur acquise, Stacey et Cynefin, MoSCoW et WSJF), reliées aux notions du cours.
+- **Vidéos** : 5 vidéos animées commentées (voix de synthèse) et sous-titrées (PERT, estimation à trois points, valeur acquise, Stacey et Cynefin, MoSCoW et WSJF), reliées aux notions du cours.
 - **Flashcards** : 75 cartes à retourner (clic ou barre d'espace), avec un tri « Je savais » / « À revoir ». Deux modes : **révision** (les cartes seules) et **cours** (la partie du cours qui explique la réponse s'affiche à côté, passage clé surligné).
 - **Exercices** :
   - 6 calculs dont les chiffres changent à chaque essai : estimation à trois points, valeur acquise, capacité d'un sprint, criticité, WSJF, marges PERT ;
