@@ -8,6 +8,7 @@ Supports de révision pour le cours « Gestion de projet et méthodes Agiles » 
 | --- | --- |
 | [`index.html`](index.html) | Site de révision interactif, en un seul fichier |
 | [`fiche/fiche-revision.md`](fiche/fiche-revision.md) | Fiche de cours détaillée : chaque notion, la méthode pour chaque tableau, des exemples |
+| [`pdf/`](pdf/) | Les supports de cours des 4 modules, ouverts depuis chaque notion à la bonne page |
 | [`videos/`](videos/) | Les 5 vidéos explicatives (MP4) et leurs vignettes |
 | [`compte.js`](compte.js) | Comptes : connexion et sauvegarde de la progression sur le serveur |
 | [`api/`](api/) | Petite API des comptes (Python + SQLite) qui tourne sur le Raspberry Pi |
@@ -17,7 +18,7 @@ Supports de révision pour le cours « Gestion de projet et méthodes Agiles » 
 
 Ouvre `index.html` dans un navigateur (double-clic), sans rien installer. Il contient cinq onglets :
 
-- **Cours** : les notions des 4 modules, à déplier une par une ; chaque module se replie avec la flèche au bout de son titre.
+- **Cours** : les notions des 4 modules, à déplier une par une ; chaque module se replie avec la flèche au bout de son titre, et chaque notion ouvre le support du prof à la bonne page.
 - **Vidéos** : 5 vidéos animées sans son (PERT, estimation à trois points, valeur acquise, Stacey et Cynefin, MoSCoW et WSJF), reliées aux notions du cours.
 - **Flashcards** : 75 cartes à retourner (clic ou barre d'espace), avec un tri « Je savais » / « À revoir ». Deux modes : **révision** (les cartes seules) et **cours** (la partie du cours qui explique la réponse s'affiche à côté, passage clé surligné).
 - **Exercices** :
