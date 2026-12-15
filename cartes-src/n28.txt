@@ -1,0 +1,27 @@
+Q Résume le message central du module 5. || Scrum dit quand, Kanban dit comment le travail circule, XP dit si vous tiendrez.
+Q Scrum et Kanban : rythme ? || Scrum : itérations fixes ; Kanban : flux continu, livraison quand c’est prêt.
+Q Scrum et Kanban : rôles ? || Scrum : trois responsabilités ; Kanban : aucun rôle imposé.
+Q Scrum et Kanban : engagement ? || Scrum : sur un objectif de sprint ; Kanban : aucun engagement périodique.
+Q Scrum et Kanban : estimation ? || Scrum : story points, vélocité ; Kanban : optionnelle, souvent le débit suffit.
+Q Scrum et Kanban : changement de priorité ? || Scrum : entre deux sprints ; Kanban : à tout moment sur la file d’attente.
+Q Scrum et Kanban : métrique clé ? || Scrum : vélocité ; Kanban : lead time, cycle time, débit.
+Q Scrum et Kanban : limite de travail ? || Scrum : implicite (contenu du sprint) ; Kanban : explicite par colonne.
+Q Scrum et Kanban : mise en place ? || Scrum : changement structurel immédiat ; Kanban : évolution progressive.
+Q Produit avec priorités stables sur deux semaines : choix ? || Scrum : la cadence crée le rythme et protège l’équipe.
+Q Support, exploitation, demandes imprévisibles : choix ? || Kanban : un sprint n’a pas de sens quand l’urgence arrive chaque jour.
+Q Équipe data aux analyses ad hoc : choix ? || Kanban : le travail arrive en continu.
+Q Équipe qui débute en agilité : choix ? || Scrum : la structure aide ; Kanban suppose une discipline non acquise.
+Q Organisation réticente au changement : choix ? || Kanban : il part de l’existant.
+Q Projet IA : expérimentation et industrialisation : choix ? || Scrumban : cadence pour la construction, flux pour l’exploration.
+Q Qu’est-ce qu’un vrai Scrumban ? || Plus exigeant que Scrum : il remplace la contrainte de sprint par une contrainte de flux.
+Q Scrumban supprime-t-il les contraintes ? || Non : il remplace celle du sprint par celle du flux.
+Q Pourquoi Kanban n’est-il pas adapté à une équipe débutante ? || Il suppose une discipline non acquise.
+V Kanban impose trois responsabilités. || Faux : aucun rôle imposé.
+V Scrumban est une version allégée de Scrum. || Faux : plus exigeant.
+V Kanban autorise de changer les priorités à tout moment sur la file. || Vrai.
+V Pour un produit stable, Scrum convient bien. || Vrai.
+V Scrum mesure le lead time. || Faux : sa métrique clé est la vélocité.
+T Pour un flux imprévisible, on choisit [Kanban].
+T Pour une équipe ML en production, on choisit [Scrumban].
+T Scrum dit quand, Kanban dit comment le travail [circule].
+T En Scrum, la limite de travail est [implicite].

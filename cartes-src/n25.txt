@@ -1,0 +1,36 @@
+Q Kanban est-il un cadre de projet ? || Non : c’est une méthode d’amélioration qui part de ce qu’on fait déjà.
+Q Par où commence-t-on avec Kanban ? || Par ce que l’équipe fait déjà : on rend le processus réel visible puis on l’améliore par petits pas.
+Q Kanban impose-t-il une transformation ? || Non : c’est l’opposé d’une transformation imposée.
+Q Combien de pratiques a Kanban ? || Six.
+Q Pratique 1 de Kanban ? || Visualiser le flux.
+Q Pratique 2 de Kanban ? || Limiter le travail en cours.
+Q Pratique 3 de Kanban ? || Gérer le flux.
+Q Pratique 4 de Kanban ? || Rendre les règles explicites.
+Q Pratique 5 de Kanban ? || Mettre en place des boucles de rétroaction.
+Q Pratique 6 de Kanban ? || S’améliorer collaborativement.
+Q Que veut dire « visualiser le flux » ? || Un tableau dont les colonnes sont les étapes réelles, pas les étapes souhaitées.
+Q Que veut dire « limiter le travail en cours » ? || Un nombre maximal de cartes par colonne, affiché et respecté.
+Q Que veut dire « gérer le flux » ? || Mesurer les temps de passage, chercher où le travail attend.
+Q Que veut dire « rendre les règles explicites » ? || Écrire ce qui autorise une carte à passer à la colonne suivante.
+Q Que veut dire « boucles de rétroaction » ? || Un point quotidien devant le tableau, une revue des métriques.
+Q Que veut dire « s’améliorer collaborativement » ? || Faire évoluer le système sur la base des mesures, pas des opinions.
+Q Quelle différence entre une file et une activité ? || Dans une activité quelqu’un travaille ; dans une file le travail attend.
+Q Exemple de file ? || « Prêt pour revue », « Prêt à tester ».
+Q Exemple d’activité ? || Développement, revue de code, test.
+Q À quoi juge-t-on la qualité d’un tableau Kanban ? || À sa capacité à montrer où le travail attend.
+Q Pourquoi un tableau à trois colonnes ne montre-t-il rien ? || Il ne distingue ni files ni activités : on ne voit pas où le travail attend.
+Q Développement plein, file de revue pleine, revue à moitié : où est le goulot ? || La revue de code : rien ne démarre tant que personne ne relit.
+Q Quel ratio temps actif / temps total sur un tableau de terrain ? || Rarement plus de 30 %.
+Q Que signifie ce ratio de 30 % ? || Un travail passe l’essentiel de sa vie à attendre.
+V Kanban est un cadre de projet. || Faux : une méthode d’amélioration.
+V Kanban part de l’existant. || Vrai.
+V Un bon tableau sépare files et activités. || Vrai.
+V Kanban compte six pratiques. || Vrai.
+V Les colonnes du tableau représentent les étapes souhaitées. || Faux : les étapes réelles.
+V Le ratio temps actif sur temps total dépasse souvent 70 % sur le terrain. || Faux : rarement plus de 30 %.
+T Kanban est une méthode d’[amélioration].
+T Les colonnes beiges du tableau sont des [files].
+T Les colonnes blanches du tableau sont des [activités].
+T La première pratique de Kanban est de [visualiser] le flux.
+T On part de ce qu’on fait [déjà].
+T Le goulot de l’exemple est la [revue] de code.

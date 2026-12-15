@@ -1,7 +1,10 @@
 import re, json, os, html, random, sys
 sys.path.insert(0,'/home/claude'); sys.path.insert(0,'/home/claude/cartes')
-import cours_new, gen
-C = cours_new.C
+import gen, subprocess
+_js=open('/home/claude/revision-gestion-projet-agile/index.html',encoding='utf8').read()
+_a=_js.index('const COURS=[');_b=_js.index('\n];\nfunction chips',_a)
+open('/tmp/cours.js','w',encoding='utf8').write('console.log(JSON.stringify('+_js[_a+len('const COURS='):_b+2]+'))')
+C=json.loads(subprocess.check_output(['node','/tmp/cours.js']))
 STOP=set("pour dans avec sans plus sont cette ceux elle elles leur leurs être avoir faire fait comme mais donc alors aussi entre chez très tout tous toute toutes quel quelle quels quelles quoi dont mots mot cela ainsi vers sous".split())
 def plain(h): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',h)))
 TXT=[plain(c[2]) for c in C]
@@ -30,9 +33,9 @@ def conv(line):
         m=re.search(r'\[([^\]]+)\]',rest); a=m.group(1)
         return rest.replace(m.group(0),'[…]')+'  (Complète le mot manquant.)', f'{a} — {rest.replace("[","").replace("]","")}'
     raise ValueError(line)
-mod=lambda i:'0' if i<=8 else '2' if i<=13 else '3' if i<=18 else '4'
+mod=lambda i:'0' if i<=8 else '2' if i<=13 else '3' if i<=18 else '4' if i<=24 else '5'
 out=[];rep=[]
-for i in range(25):
+for i in range(31):
     lines=[]
     f=f'n{i:02d}.txt'
     if os.path.exists(f): lines=[l.strip() for l in open(f,encoding='utf8') if l.strip()]

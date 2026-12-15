@@ -1,0 +1,32 @@
+Q Quelle est la pratique Kanban la plus contre-intuitive et la plus puissante ? || La limite de travail en cours (WIP).
+Q Trois tâches de 5 jours menées ensemble : quand livrent-elles ? || Toutes au jour 15.
+Q Les mêmes tâches avec une limite de 1 : quand livre la première ? || Au jour 5 (puis jour 10, puis jour 15).
+Q Que gagne le client avec une limite de WIP de 1 ? || Il profite de la première livraison trois fois plus tôt.
+Q Si le besoin change au jour 8 : que perd-on sans limite ? || Les trois tâches ; avec limite de 1, une seule.
+Q Quels sont les trois effets de la limite de WIP ? || Blocages visibles, temps de traversée en baisse, entraide rationnelle.
+Q Pourquoi les blocages deviennent-ils visibles ? || Si la revue est saturée, personne ne peut commencer : le problème remonte en minutes au lieu de semaines.
+Q Pourquoi le temps de traversée baisse-t-il ? || Moins de travail en parallèle, donc moins d’attente par élément (loi de Little).
+Q Pourquoi l’entraide devient-elle rationnelle ? || Ne pouvant rien commencer, la seule action utile est d’aider à finir.
+Q Que crée la limite de WIP ? || La collaboration.
+Q Quelle est la résistance classique à la limite de WIP ? || « Si je ne peux pas commencer autre chose, je serai inoccupé. »
+Q Que répondre à cette résistance ? || C’est exact, et c’est le but : une autoroute à 100 % d’occupation est un embouteillage.
+Q L’occupation des personnes est-elle égale au débit du système ? || Non.
+Q Combien de classes de service ? || Quatre : standard, date fixe, urgence, intangible.
+Q Règle de la classe standard ? || Premier entré, premier sorti.
+Q Règle de la classe date fixe ? || Priorisé pour tenir une échéance externe.
+Q Règle de la classe urgence ? || Passe devant tout, une seule à la fois, couloir réservé.
+Q Combien de cartes d’urgence au maximum ? || 1.
+Q Qu’est-ce que la classe intangible ? || Dette technique, veille, amélioration.
+Q Quelle part du WIP pour l’intangible ? || Une part réservée.
+Q Pourquoi la classe intangible intéresse-t-elle un projet IA ? || Réentraînement, nettoyage de pipeline, mises à jour n’ont jamais d’urgence propre.
+Q Que se passe-t-il sans part réservée pour l’intangible ? || Ces tâches ne passent jamais.
+V Limiter le WIP ralentit la première livraison. || Faux : elle sort plus tôt (jour 5 au lieu de 15 dans l’exemple).
+V Une autoroute à 100 % d’occupation est fluide. || Faux : c’est un embouteillage.
+V La classe urgence autorise plusieurs cartes à la fois. || Faux : une seule.
+V L’entraide devient rationnelle avec une limite de WIP. || Vrai.
+V La classe standard fonctionne en premier entré, premier sorti. || Vrai.
+T La limite de travail en cours s’appelle le [WIP].
+T La classe d’urgence passe devant [tout].
+T La classe [intangible] regroupe dette technique et amélioration.
+T Une autoroute à 100 % d’occupation est un [embouteillage].
+T La limite de WIP crée la [collaboration].

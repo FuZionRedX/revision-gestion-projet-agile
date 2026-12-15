@@ -1,0 +1,31 @@
+Q Pour combien de personnes Scrum est-il conçu ? || Dix.
+Q Que devient le sujet quand un produit mobilise deux cents personnes ? || La coordination.
+Q Que dit la loi de Conway ? || Une organisation produit des systèmes qui reproduisent sa structure de communication.
+Q En quelle année la loi de Conway ? || 1968.
+Q Équipes par couche technique : problème ? || Une fonctionnalité traverse trois bandes : deux interfaces à négocier, trois plannings à aligner, personne ne répond seul du résultat.
+Q Équipes par domaine : avantage ? || Chaque équipe tient sa tranche de bout en bout, sans interface d’équipe, un seul responsable par fonctionnalité.
+Q Qu’est-ce que la manœuvre de Conway inversée ? || Organiser les équipes selon l’architecture souhaitée, par domaine fonctionnel.
+Q Architecture et organisation : relation ? || Elles se déterminent mutuellement : on ne décide pas de l’une sans l’autre.
+Q Qu’est-ce que SAFe ? || Équipes groupées en trains de livraison, planification commune trimestrielle, niveaux programme et portefeuille.
+Q Critique de SAFe ? || Lourd, prescriptif ; accusé de recréer du prédictif sous vocabulaire agile.
+Q Qu’est-ce que LeSS ? || Scrum étendu au minimum : un seul backlog, un seul PO, plusieurs équipes synchronisées.
+Q Critique de LeSS ? || Exige une maturité élevée et une vraie réorganisation.
+Q Qu’est-ce que Nexus ? || Extension officielle pour 3 à 9 équipes, avec une équipe d’intégration.
+Q Critique de Nexus ? || Ne traite que la coordination technique.
+Q Qu’est-ce que le modèle Spotify ? || Squads, tribes, chapters et guildes ; ce n’est pas un cadre.
+Q Que disent les auteurs du modèle Spotify ? || C’était un instantané de 2012 ; il ne faut pas le copier.
+Q Quelle est la meilleure mise à l’échelle ? || Celle qu’on évite : deux équipes autonomes sur des domaines séparés valent mieux que six coordonnées par des cérémonies.
+Q Quel est le vrai coût de la mise à l’échelle ? || Les dépendances.
+Q Que fait tout cadre de mise à l’échelle ? || Il gère les dépendances ; mieux vaut les supprimer par le découpage.
+V La loi de Conway date de 1968. || Vrai.
+V Le modèle Spotify est un cadre à copier. || Faux : un instantané de 2012, pas un cadre.
+V Nexus concerne 3 à 9 équipes. || Vrai.
+V LeSS utilise un seul backlog et un seul PO. || Vrai.
+V Mieux vaut six équipes coordonnées par des cérémonies que deux équipes autonomes. || Faux : l’inverse.
+V SAFe est accusé de recréer du prédictif. || Vrai.
+T La loi de [Conway] lie organisation et structure du système.
+T [SAFe] groupe les équipes en trains de livraison.
+T [LeSS] utilise un seul backlog et un seul PO.
+T [Nexus] concerne 3 à 9 équipes.
+T Les [dépendances] sont le vrai coût de la mise à l’échelle.
+T La manœuvre de Conway [inversée] organise les équipes par domaine.

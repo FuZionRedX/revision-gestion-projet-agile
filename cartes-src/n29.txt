@@ -1,0 +1,42 @@
+Q Quel est le message sur XP du module 5 ? || XP dit si vous tiendrez : sans pratiques d’ingénierie, la vélocité s’effondre.
+Q Que se passe-t-il aux sprints 1 à 3 sans pratiques d’ingénierie ? || Vélocité élevée, tout le monde est satisfait.
+Q Aux sprints 4 à 8 ? || Les régressions apparaissent, une part du temps passe en correction.
+Q Aux sprints 9 à 15 ? || La vélocité chute, chaque changement casse autre chose.
+Q Au-delà ? || L’équipe demande un sprint de refactoring ou une réécriture complète.
+Q Quelle est la cause de cette trajectoire ? || Pas Scrum : l’absence de filet (tests automatisés).
+Q Que revient à livrer toutes les deux semaines sans tests automatisés ? || À accumuler de la dette à cadence régulière.
+Q Que fait le TDD ? || Une suite de tests qui autorise le changement sans peur, et une conception guidée par l’usage.
+Q Quelles sont les trois étapes du TDD ? || Rouge, vert, refactor.
+Q Étape rouge ? || Écrire un test qui échoue : définir l’interface vue par l’appelant.
+Q Étape verte ? || Écrire le code le plus bête qui fait passer ce test, rien de plus.
+Q Étape refactor ? || Améliorer la structure sans toucher au comportement, tests au vert.
+Q Le TDD est-il d’abord une technique de test ? || Non : une technique de conception.
+Q Que fait l’intégration continue ? || Chacun intègre plusieurs fois par jour ; les conflits restent minuscules.
+Q Coût d’adoption de l’intégration continue ? || Faible : de l’outillage.
+Q Que fait le refactoring permanent ? || Améliore la structure en continu plutôt qu’en grande opération.
+Q Que dit la conception simple ? || Le code le plus simple qui passe les tests, sans anticiper.
+Q Pourquoi la conception simple est-elle difficile ? || Psychologiquement : on veut anticiper.
+Q Que apporte le pair programming ? || Revue permanente, diffusion des connaissances, moins de défauts.
+Q Que signifie la propriété collective ? || N’importe qui modifie n’importe quelle partie : pas de goulot par personne.
+Q Que suppose la propriété collective ? || Des tests et des conventions.
+Q Pourquoi le rythme soutenable ? || Les heures supplémentaires chroniques produisent des défauts par fatigue.
+Q Qui décide du rythme soutenable ? || Le management.
+Q Équivalent ML des tests unitaires ? || Tests sur les transformations et sur les données : schéma, plages, valeurs manquantes, doublons.
+Q Équivalent ML de l’intégration continue ? || Pipeline qui réentraîne et réévalue automatiquement, avec un seuil de performance bloquant.
+Q Équivalent ML du refactoring ? || Passer du notebook exploratoire à du code structuré et testé dès qu’une piste est retenue.
+Q Équivalent ML de la propriété collective ? || Un pipeline lisible et modifiable par toute l’équipe.
+Q Équivalent ML de la conception simple ? || Commencer par la baseline la plus simple qui répond au besoin.
+Q Équivalent ML des petites livraisons ? || Déployer tôt un modèle médiocre mais intégré, plutôt que tard un modèle excellent isolé.
+Q Quel point est le plus important et le moins enseigné en ML ? || Les tests sur les données.
+Q Que fait un modèle quand la distribution d’entrée change ? || Il continue de prédire, silencieusement et faux.
+V Scrum impose le TDD. || Faux : Scrum ne dit rien des pratiques d’ingénierie ; c’est XP.
+V Le TDD commence par écrire un test qui échoue. || Vrai.
+V Le refactoring change le comportement. || Faux : il améliore la structure sans toucher au comportement.
+V Un modèle plante quand la distribution d’entrée change. || Faux : il continue de prédire, silencieusement et faux.
+V L’intégration continue a un coût d’adoption élevé. || Faux : faible, de l’outillage.
+T Le cycle TDD est rouge, vert, [refactor].
+T Le pair [programming] offre une revue permanente.
+T La propriété [collective] évite un goulot par personne.
+T Les tests sur les [données] sont le point le plus important en ML.
+T Le TDD est une technique de [conception].
+T Sans tests, on accumule de la [dette].

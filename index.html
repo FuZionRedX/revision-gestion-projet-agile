@@ -55,7 +55,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <header>
 <div class="wrap">
 <h1>Réviser la gestion de projet et l’agilité</h1>
-<p>Modules 0-1 à 4 : cours, flashcards, QCM, calculs et tableaux à remplir, avec une aide sur chaque exercice. Le cas fil rouge est TriagePro.</p>
+<p>Modules 0-1 à 5 : cours, flashcards, QCM, calculs et tableaux à remplir, avec une aide sur chaque exercice. Le cas fil rouge est TriagePro.</p>
 <div class="stats">
 <div><b id="stCards">0</b><span>flashcards sues</span></div>
 <div><b id="stQcm">0</b><span>QCM réussis</span></div>
@@ -63,7 +63,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <div><b id="stTab">0</b><span>tableaux validés</span></div>
 </div>
 <nav aria-label="Rubriques">
-<a href="#cours">Cours</a><a href="#videos">Vidéos</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
+<a href="#cours">Cours</a><a href="#videos">Vidéos</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#ds">Entraînement DS</a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
 </nav>
 </div>
 </header>
@@ -106,6 +106,16 @@ dialog.pdf-d::backdrop{background:rgba(0,0,0,.55)}
 details.c .b table{margin:10px 0;font-size:15px}
 details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 .key{background:var(--mist);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+.ds-q{padding:18px;margin:12px 0}
+.ds-q .tag{font:600 13px "Space Grotesk",sans-serif;color:var(--gd);margin-bottom:8px}
+.ds-q table,.ds-res table{border-collapse:collapse;margin:10px 0;font-size:15px}.ds-q td,.ds-q th{border:1px solid var(--line);padding:6px 9px}
+.ds-q textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:8px;box-sizing:border-box}
+.ds-q .vfb{display:flex;gap:10px;margin:10px 0}.ds-q .vfb label{border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer}
+.ds-q .flds{display:grid;gap:8px;margin:10px 0}.ds-q .flds label{display:flex;gap:10px;align-items:center}.ds-q .flds input{width:110px}
+.ds-ok{color:#0a6b3a;font-weight:600}.ds-ko{color:#b3261e;font-weight:600}
+.ds-corr{background:var(--mist);border-radius:12px;padding:12px 16px;margin-top:12px}
+.ds-cours{border:1.5px solid var(--g);border-radius:14px;padding:12px 16px;margin-top:12px;max-height:420px;overflow:auto;position:relative}
+.ds-cours table{border-collapse:collapse;font-size:15px}.ds-cours td,.ds-cours th{border:1px solid var(--line);padding:5px 8px}
 </style>
 <section data-v="cours">
 <h2>Le cours, module par module</h2>
@@ -183,6 +193,15 @@ details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 .tb .left{text-align:left}
 .tb .wide input{width:84px}
 </style>
+<section data-v="ds">
+<h2>Entraînement DS</h2>
+<p>Des questions dans le style d’un devoir surveillé : vrai ou faux justifié, analyse, Scrum en situation, calculs. Réponds comme sur ta copie, puis clique sur <b>Valider</b> : la correction s’affiche, avec la partie du cours qui l’explique.</p>
+<div class="row chips" id="dsChips" style="gap:8px;margin:10px 0"></div>
+<div class="row" style="justify-content:space-between;margin:6px 0"><span id="dsCount"></span><label class="row" style="gap:6px"><input type="checkbox" id="dsOnly" style="min-height:auto;width:20px;height:20px"> Seulement celles à revoir ou non faites</label></div>
+<div class="card ds-q" id="dsQ"></div>
+<div class="row" style="justify-content:center;gap:8px"><button id="dsPrev">← Précédente</button><button id="dsNext">Suivante →</button><button class="ghost" id="dsShuf">Mélanger</button></div>
+<div class="ds-res" id="dsRes"></div>
+</section>
 <section data-v="tableaux">
 <h2>Tableaux à remplir</h2>
 <p>Remplis les cases, puis clique sur « Vérifier » : les cases justes passent en vert, les fausses en rouge. L’aide rappelle la méthode, la solution remplit tout.</p>
@@ -210,6 +229,7 @@ details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 
 <script src="compte.js"></script>
 <script src="cartes.js"></script>
+<script src="ds.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -219,7 +239,7 @@ const near=(a,b,t)=>!isNaN(a)&&Math.abs(a-b)<=t;
 const fr=(x,d)=>x.toFixed(d).replace('.',',');
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const MODS=[['all','Tous'],['0','Module 0-1'],['2','Module 2'],['3','Module 3'],['4','Module 4']];
+const MODS=[['all','Tous'],['0','Module 0-1'],['2','Module 2'],['3','Module 3'],['4','Module 4'],['5','Module 5']];
 
 /* ---------------- COURS ---------------- */
 const COURS=[
@@ -388,14 +408,93 @@ const COURS=[
 <p><b>Prévoir une date avec la vélocité :</b> nombre de sprints = points restants / vélocité. Exemple : 200 points / 40 points par sprint = 5 sprints, soit 10 semaines avec des sprints de 2 semaines. Pour remplir un sprint, on prend les stories dans l’ordre du backlog jusqu’à la vélocité : à 16 points, 3 + 5 + 8 = 16.</p>
 <p><b>Prioriser :</b> MoSCoW trie (Must ≤ 60 % de l’effort, Should, Could, Won’t cette fois). Les priorités MoSCoW ne sont pas figées : elles se revoient à chaque sprint. Puis <b>WSJF</b> départage les Must : (valeur + criticité dans le temps + réduction du risque) / taille, tri décroissant. Un spike peu coûteux qui lève beaucoup de risque passe devant la fonctionnalité la plus utile : lever l’incertitude d’abord, construire ensuite.</p>
 <p><b>Burndown :</b> c’est la forme qui informe. Plateau puis chute = stories non découpées ; courbe qui remonte = travail ajouté, Sprint Goal non protégé ; descente trop rapide = sous-engagement ; descente régulière = l’objectif, rare avant le 3e sprint.</p>
-<div class="key">La vélocité se mesure et ne se fixe pas : en faire un objectif la détruit.</div>`]
+<div class="key">La vélocité se mesure et ne se fixe pas : en faire un objectif la détruit.</div>`],
+["5","Kanban : visualiser le flux",`<p>Kanban n’est pas un cadre de projet : c’est une <b>méthode d’amélioration</b> qui part de ce que l’équipe fait déjà. On ne change ni les rôles ni le processus d’un coup ; on rend le travail visible, puis on l’améliore par petits pas. C’est l’opposé d’une transformation imposée.</p>
+<table><tr><th>#</th><th>Pratique</th><th>Concrètement</th></tr>
+<tr><td>1</td><td>Visualiser le flux</td><td>Un tableau dont les colonnes sont les étapes réelles, pas les étapes souhaitées</td></tr>
+<tr><td>2</td><td>Limiter le travail en cours</td><td>Un nombre maximal de cartes par colonne, affiché et respecté</td></tr>
+<tr><td>3</td><td>Gérer le flux</td><td>Mesurer les temps de passage, chercher où le travail attend</td></tr>
+<tr><td>4</td><td>Rendre les règles explicites</td><td>Écrire ce qui autorise une carte à passer à la colonne suivante</td></tr>
+<tr><td>5</td><td>Boucles de rétroaction</td><td>Un point quotidien devant le tableau, une revue des métriques</td></tr>
+<tr><td>6</td><td>S’améliorer collaborativement</td><td>Faire évoluer le système sur la base des mesures, pas des opinions</td></tr></table>
+<p><b>Séparer les files des activités.</b> Un tableau à trois colonnes (à faire, en cours, fini) ne montre rien. Un bon tableau distingue les <i>activités</i> (développement, revue de code, test : quelqu’un travaille) des <i>files</i> (prêt pour revue, prêt à tester : le travail attend). La qualité d’un tableau se juge à une chose : montre-t-il où le travail attend ?</p>
+<p><b>Lire un tableau.</b> Si la colonne de développement est pleine, la file de revue pleine et la revue de code occupée à moitié, rien ne peut démarrer tant que personne ne relit : le goulot n’est pas le développement, c’est la revue. Sur un tableau de terrain, le ratio temps actif sur temps total dépasse rarement 30 % : un travail passe l’essentiel de sa vie à attendre.</p>
+<div class="key">Un bon tableau Kanban sépare les files des activités et montre où le travail attend.</div>`],
+["5","Limite de travail en cours et classes de service",`<p>La <b>limite de travail en cours</b> (WIP) est la pratique la plus contre-intuitive et la plus puissante. Exemple : trois tâches de 5 jours menées ensemble livrent toutes au jour 15 ; menées l’une après l’autre, la première sort au jour 5, la deuxième au jour 10. Même équipe, même charge, même date de fin, mais le client en profite trois fois plus tôt, et si le besoin change au jour 8, une seule tâche est perdue au lieu de trois.</p>
+<p><b>Trois effets de la limite.</b> Les blocages deviennent visibles : si la revue est saturée, personne ne peut commencer, et le problème remonte en minutes au lieu de semaines. Le temps de traversée baisse : moins de travail en parallèle, donc moins d’attente par élément (loi de Little). L’entraide devient rationnelle : ne pouvant rien commencer, la seule action utile est d’aider à finir. La limite crée la collaboration.</p>
+<p>La résistance classique : « si je ne peux pas commencer autre chose, je vais être inoccupé ». C’est exact, et c’est le but : une autoroute à 100 % d’occupation est un embouteillage. L’occupation des personnes n’est pas le débit du système.</p>
+<table><tr><th>Classe de service</th><th>Règle</th><th>Part du WIP</th></tr>
+<tr><td>Standard</td><td>Premier entré, premier sorti</td><td>L’essentiel</td></tr>
+<tr><td>Date fixe</td><td>Priorisé pour tenir une échéance externe</td><td>Quelques cartes</td></tr>
+<tr><td>Urgence</td><td>Passe devant tout, une seule à la fois, couloir réservé</td><td>1 carte maximum</td></tr>
+<tr><td>Intangible</td><td>Dette technique, veille, amélioration</td><td>Une part réservée</td></tr></table>
+<p>La classe <b>intangible</b> intéresse un projet IA : réentraînement périodique, nettoyage de pipeline, mise à jour de bibliothèque n’ont jamais d’urgence propre. Sans part réservée, ils ne passent jamais.</p>
+<div class="key">Limiter le travail en cours augmente le débit : on finit avant de commencer.</div>`],
+["5","Métriques de flux et loi de Little",`<p>Kanban ne mesure ni vélocité ni points : il mesure <b>le temps que met le travail à traverser le système</b>.</p>
+<table><tr><th>Métrique</th><th>Définition</th><th>Qui elle intéresse</th></tr>
+<tr><td>Lead time</td><td>De la demande du client à la livraison</td><td>Le client : c’est ce qu’il ressent</td></tr>
+<tr><td>Cycle time</td><td>De la prise en charge effective à la livraison</td><td>L’équipe : c’est ce qu’elle contrôle</td></tr>
+<tr><td>Débit</td><td>Nombre d’éléments livrés par unité de temps</td><td>Le pilotage : c’est la capacité réelle</td></tr></table>
+<p>L’écart entre lead time et cycle time est le temps passé en file avant qu’on ne commence. Six semaines de lead time pour trois jours de cycle time signalent un problème d’arrivée des demandes, pas de vitesse d’exécution.</p>
+<p><b>Loi de Little : temps de traversée = travail en cours ÷ débit.</b> Avec 20 cartes en cours et 5 livrées par semaine, chaque carte attend 20 ÷ 5 = 4 semaines. Si l’on ramène le travail en cours à 10, on obtient 10 ÷ 5 = 2 semaines, alors que le débit n’a pas bougé : l’équipe ne travaille pas plus vite, mais chaque élément sort deux fois plus tôt. En pratique le débit augmente même, parce que les changements de contexte diminuent. C’est une identité mathématique, pas une opinion de consultant.</p>
+<p><b>Diagramme de flux cumulé.</b> L’axe vertical compte le nombre cumulé de cartes, l’axe horizontal le temps. La hauteur verticale entre deux courbes à une date est le travail en cours ; la distance horizontale est le temps de traversée ; la pente de la courbe « terminé » est le débit. Une bande qui s’élargit sans cesse (par exemple « en revue ») désigne le goulot d’étranglement. Bande du haut plate : famine en amont. Bande du bas plate : blocage en aval.</p>
+<p><b>Annoncer un percentile, jamais une moyenne.</b> Les temps de traversée suivent des distributions très asymétriques : la moyenne ne décrit personne. « 85 % de nos demandes sont livrées en moins de 12 jours » est vérifiable et engageable.</p>
+<div class="key">Temps de traversée = WIP ÷ débit. Réduire le WIP réduit mécaniquement les délais.</div>`],
+["5","Scrum ou Kanban : que choisir ?",`<p>Scrum dit <i>quand</i>, Kanban dit <i>comment le travail circule</i>, XP dit <i>si vous tiendrez</i>. Les trois sont complémentaires.</p>
+<table><tr><th>Critère</th><th>Scrum</th><th>Kanban</th></tr>
+<tr><td>Rythme</td><td>Itérations de durée fixe</td><td>Flux continu, livraison quand c’est prêt</td></tr>
+<tr><td>Rôles</td><td>Trois responsabilités définies</td><td>Aucun rôle imposé</td></tr>
+<tr><td>Engagement</td><td>Sur un objectif de sprint</td><td>Aucun engagement périodique</td></tr>
+<tr><td>Estimation</td><td>Story points, vélocité</td><td>Optionnelle ; souvent le débit suffit</td></tr>
+<tr><td>Changement de priorité</td><td>Entre deux sprints</td><td>À tout moment, sur la file d’attente</td></tr>
+<tr><td>Métrique clé</td><td>Vélocité</td><td>Lead time, cycle time, débit</td></tr>
+<tr><td>Limite de travail</td><td>Implicite : le contenu du sprint</td><td>Explicite : par colonne</td></tr>
+<tr><td>Mise en place</td><td>Changement structurel immédiat</td><td>Évolution progressive de l’existant</td></tr></table>
+<table><tr><th>Situation</th><th>Choix</th><th>Pourquoi</th></tr>
+<tr><td>Produit, priorités stables sur deux semaines</td><td>Scrum</td><td>La cadence crée le rythme et protège l’équipe</td></tr>
+<tr><td>Support, exploitation, demandes imprévisibles</td><td>Kanban</td><td>Un sprint n’a pas de sens quand l’urgence arrive chaque jour</td></tr>
+<tr><td>Équipe data, analyses ad hoc</td><td>Kanban</td><td>Le travail arrive en continu, volumes variables</td></tr>
+<tr><td>Équipe qui débute en agilité</td><td>Scrum</td><td>La structure aide ; Kanban suppose une discipline non acquise</td></tr>
+<tr><td>Organisation réticente au changement</td><td>Kanban</td><td>Il part de l’existant, sans bouleverser les rôles</td></tr>
+<tr><td>Projet IA : expérimentation et industrialisation</td><td>Scrumban</td><td>La cadence pour la construction, le flux pour l’exploration</td></tr></table>
+<p><b>Attention au mot Scrumban.</b> Un vrai Scrumban est plus exigeant que Scrum, pas moins : il remplace la contrainte de sprint par une contrainte de flux, il ne la supprime pas.</p>
+<div class="key">Scrum pour un produit stable, Kanban pour un flux imprévisible, Scrumban pour une équipe ML en production.</div>`],
+["5","XP : les pratiques d’ingénierie",`<p>Scrum ne dit pas comment on écrit le code. Sans pratiques d’ingénierie, la trajectoire est toujours la même : sprints 1 à 3, vélocité élevée et tout le monde est satisfait ; sprints 4 à 8, les régressions apparaissent et une part du temps passe en correction ; sprints 9 à 15, la vélocité chute, chaque changement casse autre chose ; au-delà, l’équipe demande un sprint de refactoring ou une réécriture complète. Personne ne décide jamais de ralentir : la courbe se creuse d’elle-même et devient visible trop tard. La cause n’est pas Scrum, c’est l’absence de filet : livrer toutes les deux semaines sans tests automatisés revient à accumuler de la dette à cadence régulière.</p>
+<table><tr><th>Pratique</th><th>Ce qu’elle apporte</th><th>Coût d’adoption</th></tr>
+<tr><td>TDD</td><td>Une suite de tests qui autorise le changement sans peur, et une conception guidée par l’usage</td><td>Élevé au début, très rentable ensuite</td></tr>
+<tr><td>Intégration continue</td><td>Chacun intègre plusieurs fois par jour ; les conflits restent minuscules</td><td>Faible : de l’outillage</td></tr>
+<tr><td>Refactoring permanent</td><td>On améliore la structure en continu plutôt qu’en grande opération</td><td>Nul, s’il est vraiment continu</td></tr>
+<tr><td>Conception simple</td><td>Le code le plus simple qui passe les tests, sans anticiper</td><td>Difficile psychologiquement</td></tr>
+<tr><td>Pair programming</td><td>Revue permanente, diffusion des connaissances, moins de défauts</td><td>Visible tout de suite, gain à la maintenance</td></tr>
+<tr><td>Propriété collective</td><td>N’importe qui modifie n’importe quelle partie : pas de goulot par personne</td><td>Suppose tests et conventions</td></tr>
+<tr><td>Rythme soutenable</td><td>Pas d’heures supplémentaires chroniques : la fatigue produit des défauts</td><td>Une décision managériale</td></tr></table>
+<p><b>Le cycle TDD :</b> 1. Rouge : écrire un test qui échoue, donc définir l’interface vue par l’appelant. 2. Vert : écrire le code le plus bête qui fait passer ce test, rien de plus. 3. Refactor : améliorer la structure sans toucher au comportement, tests au vert. Puis on recommence, en quelques minutes. Le TDD n’est pas d’abord une technique de test, c’est une technique de conception.</p>
+<table><tr><th>Pratique XP</th><th>Équivalent en projet IA</th></tr>
+<tr><td>Tests unitaires</td><td>Tests sur les transformations, plus tests sur les données : schéma, plages, valeurs manquantes, doublons</td></tr>
+<tr><td>Intégration continue</td><td>Pipeline qui réentraîne et réévalue automatiquement, avec un seuil de performance bloquant</td></tr>
+<tr><td>Refactoring</td><td>Passage du notebook exploratoire à du code structuré et testé, dès qu’une piste est retenue</td></tr>
+<tr><td>Propriété collective</td><td>Le pipeline est lisible et modifiable par toute l’équipe</td></tr>
+<tr><td>Conception simple</td><td>Commencer par la baseline la plus simple qui répond au besoin</td></tr>
+<tr><td>Petites livraisons</td><td>Déployer tôt un modèle médiocre mais intégré, plutôt que tard un modèle excellent isolé</td></tr></table>
+<p>Les tests sur les données sont le point le plus important et le moins enseigné : un modèle ne plante pas quand la distribution d’entrée change, il continue de prédire, silencieusement et faux.</p>
+<div class="key">Sans les pratiques d’ingénierie d’XP, la vélocité s’effondre au bout de quelques mois.</div>`],
+["5","Mise à l’échelle et loi de Conway",`<p>Scrum est conçu pour dix personnes. Quand un produit en mobilise deux cents, la coordination devient le sujet.</p>
+<p><b>Loi de Conway (1968) :</b> une organisation produit des systèmes qui reproduisent sa structure de communication. Des équipes découpées par couche technique (front, back, données) obligent une fonctionnalité à traverser trois bandes : deux interfaces à négocier, trois plannings à aligner, et personne ne répond seul du résultat. Des équipes découpées par domaine (tickets, clients, facturation) tiennent chacune leur tranche de bout en bout : aucune interface d’équipe à franchir, et un seul responsable par fonctionnalité. D’où la <b>manœuvre de Conway inversée</b> : organiser les équipes selon l’architecture souhaitée, par domaine fonctionnel.</p>
+<table><tr><th>Cadre</th><th>Principe</th><th>Critiques</th></tr>
+<tr><td>SAFe</td><td>Équipes groupées en trains de livraison, planification commune trimestrielle, niveaux programme et portefeuille</td><td>Lourd, prescriptif ; accusé de recréer du prédictif sous vocabulaire agile</td></tr>
+<tr><td>LeSS</td><td>Scrum étendu au minimum : un seul backlog, un seul PO, plusieurs équipes synchronisées</td><td>Exige une maturité élevée et une vraie réorganisation</td></tr>
+<tr><td>Nexus</td><td>Extension officielle pour 3 à 9 équipes, avec une équipe d’intégration</td><td>Ne traite que la coordination technique</td></tr>
+<tr><td>Modèle Spotify</td><td>Squads, tribes, chapters et guilds</td><td>Ce n’est pas un cadre</td></tr></table>
+<p>Le modèle Spotify décrivait une entreprise en 2012 ; ses propres auteurs ont dit que c’était un instantané et qu’il ne fallait pas le copier.</p>
+<p><b>À retenir :</b> la meilleure mise à l’échelle est celle qu’on évite (deux équipes autonomes sur des domaines séparés valent mieux que six équipes coordonnées par des cérémonies) ; les dépendances sont le vrai coût (tout cadre de mise à l’échelle est une machine à gérer les dépendances, mieux vaut les supprimer par le découpage) ; architecture et organisation vont ensemble (on ne décide pas de l’une sans l’autre).</p>
+<div class="key">La meilleure mise à l’échelle est celle qu’on évite : ce sont les dépendances qui coûtent.</div>`]
 ];
 function chips(el,cb,init){
  el.innerHTML=MODS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===init}">${l}</button>`).join('');
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.k)});
 }
-const MOD_N={0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4'};
-const MOD_T={0:'Fondamentaux de la gestion de projet',2:'Approches prédictives et choix de méthode',3:'La culture agile',4:'Scrum et le backlog'};
+const MOD_N={0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4',5:'Module 5'};
+const MOD_T={0:'Fondamentaux de la gestion de projet',2:'Approches prédictives et choix de méthode',3:'La culture agile',4:'Scrum et le backlog',5:'Kanban, XP et mise à l’échelle'};
 const VIDS=[
  {id:'trois-points',m:'0',sec:5,t:'L’estimation à trois points',d:'De O, M et P à « 7 jours, entre 3 et 11, avec 95 % de confiance ».'},
  {id:'pert',m:'0',sec:6,t:'Le réseau PERT, pas à pas',d:'Passe avant, passe arrière, marges et chemin critique sur l’exercice du cours (32 jours).'},
@@ -405,8 +504,8 @@ const VIDS=[
 const CHEV='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 let coursFerme=S.get('coursFerme',{});
 /* Support PDF du prof : fichier par module, et page où commence chaque notion */
-const PDF={0:'pdf/module-0-1.pdf',2:'pdf/module-2.pdf',3:'pdf/module-3.pdf',4:'pdf/module-4.pdf'};
-const PDF_P=[3,13,16,19,24,25,30,32,38, 4,7,11,12,16, 3,6,14,21,25, 2,6,12,14,19,23];
+const PDF={0:'pdf/module-0-1.pdf',2:'pdf/module-2.pdf',3:'pdf/module-3.pdf',4:'pdf/module-4.pdf',5:'pdf/module-5.pdf'};
+const PDF_P=[3,13,16,19,24,25,30,32,38, 4,7,11,12,16, 3,6,14,21,25, 2,6,12,14,19,23, 4,6,9,12,15,19];
 const PDF_I='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
 function openPdf(m,page,title){
  const url=PDF[m]+(page?'#page='+page:'');
@@ -418,7 +517,7 @@ function openPdf(m,page,title){
 $('#pdfX').onclick=()=>$('#pdfD').close();
 $('#pdfD').addEventListener('click',e=>{if(e.target===$('#pdfD'))$('#pdfD').close()});
 function renderCours(){
- $('#coursList').innerHTML=['0','2','3','4'].map(k=>{
+ $('#coursList').innerHTML=['0','2','3','4','5'].map(k=>{
   const items=COURS.map((c,i)=>[c,i]).filter(([c])=>c[0]===k),f=!!coursFerme[k];
   return `<div class="mod-g${f?' ferme':''}" data-m="${k}"><div class="mod-h"><h3>${MOD_N[k]} — ${MOD_T[k]}</h3><span class="n">${items.length} notions</span><button type="button" class="pdf-b" data-pdf="${k}" data-p="1">${PDF_I}Support du module</button><button type="button" class="mod-t" aria-expanded="${!f}" aria-label="${f?'Afficher':'Masquer'} le ${MOD_N[k]}">${CHEV}</button></div>`+
    `<div class="cours-grid mod-l">${items.map(([c,i])=>{const v=VIDS.find(x=>x.sec===i);
@@ -433,7 +532,7 @@ $('#coursList').addEventListener('click',e=>{
  const p=e.target.closest('.pdf-b');if(p){const k=p.dataset.pdf,pg=+p.dataset.p,d=p.closest('details');
   openPdf(k,pg,`Support du ${MOD_N[k]}`+(d?` · ${d.querySelector('summary').textContent} · p. ${pg}`:''))}});
 renderCours();
-$('#vidList').innerHTML=['0','2','3','4'].filter(k=>VIDS.some(v=>v.m===k)).map(k=>`<h3 class="vid-m">${MOD_N[k]} — ${MOD_T[k]}</h3><div class="vids">`+VIDS.filter(v=>v.m===k).map(v=>`<article class="vid"><video id="vid-${v.id}" controls preload="none" playsinline poster="videos/${v.id}.jpg"><source src="videos/${v.id}.mp4" type="video/mp4"></video><div class="t"><h3>${v.t}</h3><p>${v.d}</p><a class="vid-l" href="#cours" data-sec="${v.sec}">Lire la notion dans le cours →</a></div></article>`).join('')+'</div>').join('');
+$('#vidList').innerHTML=['0','2','3','4','5'].filter(k=>VIDS.some(v=>v.m===k)).map(k=>`<h3 class="vid-m">${MOD_N[k]} — ${MOD_T[k]}</h3><div class="vids">`+VIDS.filter(v=>v.m===k).map(v=>`<article class="vid"><video id="vid-${v.id}" controls preload="none" playsinline poster="videos/${v.id}.jpg"><source src="videos/${v.id}.mp4" type="video/mp4"></video><div class="t"><h3>${v.t}</h3><p>${v.d}</p><a class="vid-l" href="#cours" data-sec="${v.sec}">Lire la notion dans le cours →</a></div></article>`).join('')+'</div>').join('');
 $('#vidList').addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(a){e.preventDefault();openCours(+a.dataset.sec)}});
 
 /* ---------------- FLASHCARDS ---------------- */
@@ -552,7 +651,7 @@ function openCours(k){
  setTimeout(()=>{const d=document.querySelector(`#coursList details.c[data-i="${k}"]`);
   if(d){const g=d.closest('.mod-g');if(g.classList.contains('ferme'))setFerme(g,false,false);d.open=true;d.scrollIntoView({block:'start'})}},60);
 }
-const modName=m=>({0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4'})[m];
+const modName=m=>MOD_N[m];
 /* Paquets : la réserve RES (cartes.js) est débloquée par paquets de 20 quand tout est su */
 const PACK=20;let unl=S.get('packs',[]),fcNote='';
 const RC=i=>({id:1000+i,m:RES[i][0],q:RES[i][1],a:RES[i][2],r:i});
@@ -761,7 +860,102 @@ function stats(){
  $('#stTab').textContent=`${Object.keys(tabOk).length}/${TABS.length}`;
 }
 stats();
-const VIEWS=['cours','videos','flashcards','exercices','tableaux','aide'];
+/* ---------------- ENTRAÎNEMENT DS ---------------- */
+const DS_CATS=[['all','Tout'],['vf','Vrai / faux justifié'],['ana','Analyse'],['scrum','Scrum en situation'],['calc','Calculs']];
+const DSG={ /* générateurs de calculs : un nouveau tirage à chaque fois */
+ trois(){const o=rnd(2,8),m=o+rnd(1,6),p=m+rnd(3,12),E=(o+4*m+p)/6,sg=(p-o)/6;
+  return {sec:[5],hl:'E = (O + 4M + P) / 6',m:'0',q:`Estimation à trois points d’une tâche : optimiste ${o} j, plus probable ${m} j, pessimiste ${p} j. Calcule l’estimation PERT E, l’écart-type σ et l’intervalle annoncé E ± 2σ (95 %).`,
+   f:[['E (jours)',E,.06],['σ (jours)',sg,.06],['Borne basse E − 2σ',E-2*sg,.1],['Borne haute E + 2σ',E+2*sg,.1]],
+   r:`E = (${o} + 4 × ${m} + ${p}) / 6 = ${fr(E,2)} ; σ = (${p} − ${o}) / 6 = ${fr(sg,2)} ; intervalle ${fr(E-2*sg,1)} à ${fr(E+2*sg,1)} jours.`}},
+ va(){const bac=pick([90,120,150,200]),vp=pick([30,40,50,60,75]),va=Math.round(vp*pick([.6,.7,.8,.9,1.1,1.2])),cr=Math.round(va*pick([.8,.9,1.1,1.25,1.33])),ipd=va/vp,ipc=va/cr;
+  return {sec:[7],hl:'IPD = VA / VP',m:'0',q:`À une date donnée : valeur planifiée ${vp} k€, valeur acquise ${va} k€, coût réel ${cr} k€. Budget total ${bac} k€. Calcule l’IPD, l’IPC et le coût final estimé si la tendance se maintient (budget ÷ IPC).`,
+   f:[['IPD',ipd,.01],['IPC',ipc,.01],['Coût final (k€)',bac/ipc,1]],
+   r:`IPD = ${va} / ${vp} = ${fr(ipd,2)} (${ipd<1?'en retard':ipd>1?'en avance':'dans les temps'}) ; IPC = ${va} / ${cr} = ${fr(ipc,2)} (${ipc<1?'plus cher que prévu':ipc>1?'moins cher que prévu':'dans le budget'}) ; coût final ≈ ${bac} / ${fr(ipc,2)} = ${fr(bac/ipc,0)} k€.`}},
+ capa(){const v=[rnd(20,34),rnd(20,34),rnd(20,34)],moy=(v[0]+v[1]+v[2])/3,n=pick([4,5,6]),abs=rnd(2,6),sup=pick([0,5,10]),theo=n*10,dispo=theo-abs-sup,cap=moy*dispo/theo;
+  return {sec:[24],hl:'Capacité = vélocité',m:'4',q:`Sprint de 10 jours ouvrés, équipe de ${n} personnes. Vélocité des 3 derniers sprints : ${v.join(', ')} points. Au prochain sprint : ${abs} jours d’absence au total${sup?` et ${sup} jours consacrés au support`:''}. Calcule la vélocité moyenne, les jours-personne disponibles et la capacité (arrondie vers le bas).`,
+   f:[['Vélocité moyenne',moy,.06],['Jours disponibles',dispo,.01],['Capacité (points)',Math.floor(cap),.01]],
+   r:`Moyenne = ${fr(moy,2)} ; disponibles = ${n} × 10 − ${abs}${sup?' − '+sup:''} = ${dispo} ; capacité = ${fr(moy,2)} × ${dispo} / ${theo} = ${fr(cap,2)} → on engage ${Math.floor(cap)} points.`}},
+ little(){const d=pick([3,4,5,6,8]),t=pick([2,3,4]),w=d*t,w2=Math.round(w/2);
+  return {sec:[27],hl:'Temps de traversée = travail en cours',m:'5',q:`Une équipe Kanban a ${w} cartes en cours et livre ${d} cartes par semaine. Calcule le temps de traversée moyen. Puis donne le temps de traversée si l’on limite le travail en cours à ${w2} cartes (même débit).`,
+   f:[['Temps actuel (semaines)',w/d,.06],['Avec WIP limité (semaines)',w2/d,.06]],
+   r:`Loi de Little : ${w} ÷ ${d} = ${fr(w/d,2)} semaines ; avec ${w2} cartes : ${w2} ÷ ${d} = ${fr(w2/d,2)} semaines. Même débit, délai divisé.`}},
+ pert(){const T=[['A',[],rnd(2,5)],['B',['A'],rnd(3,7)],['C',['A'],rnd(2,6)],['D',['B'],rnd(3,8)],['E',['B','C'],rnd(2,6)],['F',['D','E'],rnd(2,5)]];
+  const d={},ES={},EF={};for(const [k,pr,du] of T){d[k]=du;ES[k]=Math.max(0,...pr.map(x=>EF[x]));EF[k]=ES[k]+du}
+  const L=EF.F,LF={},LS={};for(const [k] of [...T].reverse()){const su=T.filter(t=>t[1].includes(k)).map(t=>t[0]);LF[k]=su.length?Math.min(...su.map(x=>LS[x])):L;LS[k]=LF[k]-d[k]}
+  const mt=k=>LS[k]-ES[k],ml=k=>{const su=T.filter(t=>t[1].includes(k)).map(t=>t[0]);return (su.length?Math.min(...su.map(x=>ES[x])):L)-EF[k]};
+  const nc=T.map(t=>t[0]).filter(k=>mt(k)>0&&k!=='A');const x=nc.length?pick(nc):'C';
+  const rows=T.map(([k,pr,du])=>`<tr><td>${k}</td><td>${du}</td><td>${pr.join(', ')||'–'}</td></tr>`).join('');
+  return {sec:[6],hl:'Marge libre',m:'0',q:`<table><tr><th>Tâche</th><th>Durée (j)</th><th>Antécédents</th></tr>${rows}</table>Début au jour 0, liens fin → début. Donne la durée du projet, puis la marge totale et la marge libre de la tâche <b>${x}</b>.`,
+   f:[['Durée du projet (j)',L,.01],[`Marge totale de ${x}`,mt(x),.01],[`Marge libre de ${x}`,ml(x),.01]],
+   r:`Passe avant : durée = ${L} jours. Pour ${x} : début au plus tôt ${ES[x]}, au plus tard ${LS[x]} → marge totale ${mt(x)} ; marge libre = début au plus tôt du successeur le plus précoce − fin au plus tôt de ${x} (${EF[x]}) = ${ml(x)}.`}}
+};
+let dsCat=S.get('dsCat','all'),dsRes=S.get('ds',{}),dsList=[],dsI=0,dsCur=null,dsDone=false;
+function dsBuild(keep){
+ const pool=DSQ.filter(q=>dsCat==='all'||q.cat===dsCat).map(q=>({...q}));
+ if(dsCat==='all'||dsCat==='calc')Object.keys(DSG).forEach(k=>pool.push({id:'g_'+k,gen:k,cat:'calc'}));
+ dsList=pool.filter(q=>!$('#dsOnly').checked||q.gen||dsRes[q.id]!==true);
+ if(!dsList.length)dsList=pool;
+ if(!keep)dsI=0;
+ dsDraw();
+}
+function dsDraw(){
+ if(dsI>=dsList.length)dsI=0;if(dsI<0)dsI=dsList.length-1;
+ let q=dsList[dsI];if(q.gen){q={...q,...DSG[q.gen](),t:'num'}}else q={...q,t:q.cat==='vf'?'vf':'libre'};
+ dsCur=q;dsDone=false;
+ const done=DSQ.filter(x=>dsRes[x.id]===true).length;
+ $('#dsCount').textContent=`Question ${dsI+1} sur ${dsList.length} · ${done}/${DSQ.length} questions de cours réussies`;
+ const catN={vf:'Vrai ou faux justifié',ana:'Analyse et argumentation',scrum:'Scrum en situation',calc:'Calcul'}[q.cat];
+ let body='';
+ if(q.t==='vf')body=`<div class="vfb"><label><input type="radio" name="vf" value="1">Vrai</label><label><input type="radio" name="vf" value="0">Faux</label></div><label for="dsT">Justification (une ou deux phrases) :</label><textarea id="dsT"></textarea>`;
+ else if(q.t==='num')body=`<div class="flds">${q.f.map((f,i)=>`<label>${f[0]} <input inputmode="decimal" data-i="${i}" autocomplete="off"></label>`).join('')}</div>`;
+ else body=`<textarea id="dsT" placeholder="Rédige ta réponse comme sur ta copie…"></textarea>`;
+ $('#dsQ').innerHTML=`<div class="tag">${catN} · ${modName(q.m)}</div><div class="q">${q.t==='vf'?'<p><b>'+q.q+'</b></p>':q.q.startsWith('<')?q.q:'<p>'+q.q+'</p>'}</div>${body}<div class="row" style="gap:8px;margin-top:10px"><button class="pri" id="dsOk">Valider</button><button class="ghost" id="dsSkip">Voir la correction sans répondre</button></div>`;
+ $('#dsRes').innerHTML='';
+}
+function dsReveal(ans){
+ if(dsDone)return;dsDone=true;const q=dsCur;let ok=null,html='';
+ $('#dsQ').querySelectorAll('input,textarea,#dsOk,#dsSkip').forEach(e=>e.disabled=true);
+ if(q.t==='vf'){const c=document.querySelector('input[name=vf]:checked');
+  if(c){ok=(c.value==='1')===q.a;html+=`<p class="${ok?'ds-ok':'ds-ko'}">${ok?'✓ Bonne case.':'✗ Mauvaise case.'} La bonne réponse est <b>${q.a?'Vrai':'Faux'}</b>.</p>`}
+  else html+=`<p class="ds-ko">La bonne réponse est <b>${q.a?'Vrai':'Faux'}</b>.</p>`;
+  html+=`<div class="ds-corr"><b>Justification attendue :</b> ${q.j}</div>`}
+ else if(q.t==='num'){let all=true;
+  const rows=[...$('#dsQ').querySelectorAll('.flds input')].map((inp,i)=>{const f=q.f[i],v=num(inp.value),g=near(v,f[1],f[2]);all=all&&g;
+   return `<li class="${g?'ds-ok':'ds-ko'}">${f[0]} : ${g?'✓':'✗'} ${g?'':`(attendu ${fr(f[1],2)})`}</li>`}).join('');
+  ok=ans?all:false;html+=`<ul>${rows}</ul><div class="ds-corr"><b>Correction :</b> ${q.r}</div>`}
+ else html+=`<div class="ds-corr"><b>Corrigé type :</b> ${q.r}</div>`;
+ if(q.t!=='num'||ans===false){}
+ if(!q.gen&&ok!==null&&q.t==='num')dsRes[q.id]=ok;
+ let self='';
+ if(q.t!=='num')self=`<p>Compare avec ta réponse : <button id="dsGood" class="pri">J’avais l’essentiel</button> <button id="dsBad">À revoir</button></p>`;
+ else if(q.gen)self='<p><button id="dsNew" class="pri">Nouveau tirage</button></p>';
+ const secs=(q.sec||[]).map(k=>{const c=COURS[k];return `<div class="ds-cours" data-k="${k}"><div class="tag" style="font:600 13px 'Space Grotesk';color:var(--gd)">Le cours · ${modName(c[0])}</div><h3>${c[1]}</h3><div class="b">${c[2]}</div><p><button class="ghost" type="button" data-go="${k}">Ouvrir dans le cours →</button></p></div>`}).join('');
+ $('#dsRes').innerHTML=html+self+secs;
+ q.sec&&q.sec.forEach((k,i)=>{const el=$('#dsRes').querySelectorAll('.ds-cours')[i],mk=highlight(el.querySelector('.b'),i===0?q.hl:'');if(mk&&i===0){setTimeout(()=>{el.scrollTop=Math.max(0,mk.offsetTop-80)},30)}});
+ S.set('ds',dsRes);
+}
+$('#dsQ').addEventListener('click',e=>{
+ if(e.target.id==='dsOk'){const q=dsCur;
+  if(q.t==='vf'&&!document.querySelector('input[name=vf]:checked')){alert('Choisis Vrai ou Faux.');return}
+  if(q.t==='num'&&![...$('#dsQ').querySelectorAll('.flds input')].every(i=>i.value.trim())){alert('Remplis tous les champs.');return}
+  if(q.t!=='num'&&($('#dsT').value.trim().length<8)){alert('Écris ta réponse avant de valider.');return}
+  dsReveal(true)}
+ if(e.target.id==='dsSkip')dsReveal(false);
+});
+$('#dsRes').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='dsGood'||b.id==='dsBad'){if(!dsCur.gen){dsRes[dsCur.id]=b.id==='dsGood';S.set('ds',dsRes);stats()}b.parentNode.innerHTML=b.id==='dsGood'?'<span class="ds-ok">Noté : réussie.</span>':'<span class="ds-ko">Notée : à revoir.</span>';dsMove(1,true)}
+ if(b.id==='dsNew')dsDraw();
+ if(b.dataset.go)openCours(+b.dataset.go);
+});
+function dsMove(d,soft){if(soft){return}dsI+=d;dsDraw()}
+$('#dsPrev').onclick=()=>{dsI--;dsDraw()};$('#dsNext').onclick=()=>{dsI++;dsDraw()};
+$('#dsShuf').onclick=()=>{dsList.sort(()=>Math.random()-.5);dsI=0;dsDraw()};
+$('#dsOnly').onchange=()=>dsBuild();
+$('#dsChips').innerHTML=DS_CATS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===dsCat}">${l}</button>`).join('');
+$('#dsChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#dsChips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dsCat=b.dataset.k;S.set('dsCat',dsCat);dsBuild()});
+dsBuild();
+const VIEWS=['cours','videos','flashcards','exercices','ds','tableaux','aide'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cours';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  if(v!=='videos')document.querySelectorAll('#vidList video').forEach(x=>x.pause());

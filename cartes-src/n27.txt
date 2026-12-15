@@ -1,0 +1,38 @@
+Q Que mesure Kanban à la place de la vélocité ? || Le temps que met le travail à traverser le système.
+Q Qu’est-ce que le lead time ? || Le temps entre la demande du client et la livraison.
+Q Qu’est-ce que le cycle time ? || Le temps entre la prise en charge effective et la livraison.
+Q Qu’est-ce que le débit ? || Le nombre d’éléments livrés par unité de temps.
+Q Qui le lead time intéresse-t-il ? || Le client : c’est ce qu’il ressent.
+Q Qui le cycle time intéresse-t-il ? || L’équipe : c’est ce qu’elle contrôle.
+Q À quoi sert le débit ? || Au pilotage : c’est la capacité réelle.
+Q Que représente l’écart entre lead time et cycle time ? || Le temps passé en file avant qu’on ne commence.
+Q 6 semaines de lead time pour 3 jours de cycle time : diagnostic ? || Un problème d’arrivée des demandes, pas de vitesse d’exécution.
+Q Quelle est la loi de Little ? || Temps de traversée = travail en cours ÷ débit.
+Q 20 cartes en cours, 5 livrées par semaine : temps de traversée ? || 20 ÷ 5 = 4 semaines.
+Q On ramène le WIP à 10 avec le même débit : temps de traversée ? || 10 ÷ 5 = 2 semaines.
+Q Que montre cet exemple ? || L’équipe ne travaille pas plus vite, mais chaque élément sort deux fois plus tôt.
+Q Pourquoi le débit augmente-t-il en pratique ? || Les changements de contexte diminuent.
+Q La loi de Little est-elle une opinion ? || Non : c’est une identité mathématique.
+Q Que mesure la hauteur verticale dans un diagramme de flux cumulé ? || Le travail en cours à une date.
+Q Que mesure la distance horizontale entre deux courbes ? || Le temps de traversée.
+Q Que représente la pente de la courbe « terminé » ? || Le débit de l’équipe.
+Q Que signifie une bande qui s’élargit sans cesse ? || Un goulot d’étranglement.
+Q Que signifie une bande du haut plate ? || Famine en amont.
+Q Que signifie une bande du bas plate ? || Blocage en aval.
+Q Moyenne ou percentile pour annoncer un cycle time ? || Un percentile, jamais une moyenne.
+Q Pourquoi pas la moyenne ? || Les distributions sont très asymétriques : la moyenne ne décrit personne.
+Q Exemple d’annonce par percentile ? || « 85 % de nos demandes sont livrées en moins de 12 jours. »
+Q Débit 4 cartes/semaine, 12 cartes en cours : temps de traversée ? || 12 ÷ 4 = 3 semaines.
+Q Débit 10 cartes/semaine, 30 cartes en cours : temps de traversée ? || 30 ÷ 10 = 3 semaines.
+Q Débit 5 par semaine et temps de traversée 2 semaines : WIP ? || 10 cartes (WIP = débit × temps de traversée).
+V Le lead time part de la prise en charge par l’équipe. || Faux : de la demande du client ; c’est le cycle time qui part de la prise en charge.
+V Réduire le WIP réduit le temps de traversée. || Vrai : loi de Little.
+V On annonce la moyenne du cycle time au client. || Faux : un percentile.
+V La pente de la courbe « terminé » est le débit. || Vrai.
+V Kanban mesure la vélocité en story points. || Faux : lead time, cycle time, débit.
+T Temps de traversée = WIP ÷ [débit].
+T Le [lead time] va de la demande à la livraison.
+T Le [cycle time] va de la prise en charge à la livraison.
+T On annonce un [percentile], jamais une moyenne.
+T La loi de [Little] relie WIP, débit et temps de traversée.
+T Une bande qui s’élargit sans cesse désigne le [goulot].
