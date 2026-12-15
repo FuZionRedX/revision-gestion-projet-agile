@@ -63,7 +63,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <div><b id="stTab">0</b><span>tableaux validés</span></div>
 </div>
 <nav aria-label="Rubriques">
-<a href="#cours">Cours</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
+<a href="#cours">Cours</a><a href="#videos">Vidéos</a><a href="#flashcards">Flashcards</a><a href="#exercices">Exercices</a><a href="#tableaux">Tableaux à remplir</a><a href="#aide">Aide-mémoire</a>
 </nav>
 </div>
 </header>
@@ -77,15 +77,28 @@ details.c[open]{border-color:var(--g)}
 details.c summary{cursor:pointer;padding:16px 18px;font:600 18px/1.3 "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
 details.c summary::after{content:"+";font-size:22px;color:var(--gd)}details.c[open] summary::after{content:"−"}
 details.c .b{padding:0 18px 18px}
+.mod-g{border:1.5px solid var(--line);border-radius:18px;margin-top:18px;overflow:hidden}
+.mod-h{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 20px;background:var(--mist)}
+.mod-h h3{margin:0;flex:1}
+.mod-h .n{color:var(--soft);font-size:14px;white-space:nowrap}
+.mod-t{min-height:44px;width:44px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--gd);flex:none}
+.mod-t svg{transition:transform .2s}
+.mod-g.ferme .mod-t svg{transform:rotate(-90deg)}
+.mod-g.ferme .mod-l{display:none}
+.mod-l{padding:14px;margin:0}
+.vid-l{display:inline-block;margin-top:4px;font-weight:600;color:var(--gd)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:22px;margin-top:18px}
+.vid{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vid .t{padding:14px 18px 16px}.vid h3{margin:0 0 6px}.vid p{margin:0 0 8px;color:var(--soft);font-size:15px}
 details.c .b table{margin:10px 0;font-size:15px}
 details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 .key{background:var(--mist);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
 </style>
 <section data-v="cours">
 <h2>Le cours, module par module</h2>
-<p>Ouvre une notion pour lire l’essentiel. Chaque encadré vert est une phrase à savoir par cœur.</p>
-<div class="row chips" id="coursChips"></div>
-<div class="cours-grid" id="coursList"></div>
+<p>Ouvre une notion pour lire l’essentiel. Chaque encadré vert est une phrase à savoir par cœur. La flèche au bout de chaque module le replie.</p>
+<div id="coursList"></div>
 </section>
 
 <style>
@@ -168,6 +181,12 @@ details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 .aide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:14px;margin-top:14px}
 .aide .card table{font-size:15px}
 </style>
+<section data-v="videos">
+<h2>Vidéos</h2>
+<p>Les notions qui se comprennent mieux en mouvement : chaque vidéo déroule un exemple du cours, pas à pas. Pas de son : tout est écrit à l’écran, tu peux mettre en pause à chaque étape.</p>
+<div class="vids" id="vidList"></div>
+</section>
+
 <section data-v="aide">
 <h2>Aide-mémoire</h2>
 <p>Tout ce qui se retient par cœur, sur une page.</p>
@@ -257,14 +276,36 @@ const COURS=[
 <p><b>MoSCoW</b> (Must ≤ 60 %) puis <b>WSJF</b> = (valeur + criticité + risque) / taille.</p>
 <p><b>Burndown :</b> la forme compte (plateau puis chute, remontée, descente trop rapide, régulière).</p>`]
 ];
-function renderCours(m){
- $('#coursList').innerHTML=COURS.filter(c=>m==='all'||c[0]===m).map(c=>`<details class="c"><summary>${c[1]}</summary><div class="b">${c[2]}</div></details>`).join('');
-}
 function chips(el,cb,init){
  el.innerHTML=MODS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===init}">${l}</button>`).join('');
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.k)});
 }
-chips($('#coursChips'),renderCours,'all');renderCours('all');
+const MOD_N={0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4'};
+const MOD_T={0:'Fondamentaux de la gestion de projet',2:'Approches prédictives et choix de méthode',3:'La culture agile',4:'Scrum et le backlog'};
+const VIDS=[
+ {id:'pert',m:'0',sec:6,t:'Le réseau PERT, pas à pas',d:'Passe avant, passe arrière, marges et chemin critique sur l’exercice du cours (32 jours).'},
+ {id:'trois-points',m:'0',sec:5,t:'L’estimation à trois points',d:'De O, M et P à « 7 jours, entre 3 et 11, avec 95 % de confiance ».'},
+ {id:'valeur-acquise',m:'0',sec:7,t:'La valeur acquise',d:'Règle 0/100, VP, VA, CR, puis l’IPD et l’IPC sur l’exemple du cours.'},
+ {id:'stacey-cynefin',m:'2',sec:13,t:'Stacey et Cynefin',d:'Placer les six projets de l’exercice, puis comment agir dans chaque domaine.'},
+ {id:'wsjf',m:'4',sec:24,t:'Prioriser : MoSCoW puis WSJF',d:'Pourquoi le spike passe devant la fonctionnalité la plus utile.'}];
+const CHEV='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+let coursFerme=S.get('coursFerme',{});
+function renderCours(){
+ $('#coursList').innerHTML=['0','2','3','4'].map(k=>{
+  const items=COURS.map((c,i)=>[c,i]).filter(([c])=>c[0]===k),f=!!coursFerme[k];
+  return `<div class="mod-g${f?' ferme':''}" data-m="${k}"><div class="mod-h"><h3>${MOD_N[k]} — ${MOD_T[k]}</h3><span class="n">${items.length} notions</span><button type="button" class="mod-t" aria-expanded="${!f}" aria-label="${f?'Afficher':'Masquer'} le ${MOD_N[k]}">${CHEV}</button></div>`+
+   `<div class="cours-grid mod-l">${items.map(([c,i])=>{const v=VIDS.find(x=>x.sec===i);
+    return `<details class="c" data-i="${i}"><summary>${c[1]}</summary><div class="b">${c[2]}${v?`<p><a class="vid-l" href="#videos" data-vid="${v.id}">▶ Voir la vidéo : ${v.t}</a></p>`:''}</div></details>`}).join('')}</div></div>`}).join('');
+}
+function setFerme(g,f,save){g.classList.toggle('ferme',f);const b=g.querySelector('.mod-t'),k=g.dataset.m;b.setAttribute('aria-expanded',!f);b.setAttribute('aria-label',(f?'Afficher':'Masquer')+' le '+MOD_N[k]);
+ if(save){if(f)coursFerme[k]=1;else delete coursFerme[k];S.set('coursFerme',coursFerme)}}
+function showVideo(id){location.hash='#videos';setTimeout(()=>{const v=document.getElementById('vid-'+id);if(v)v.closest('.vid').scrollIntoView({block:'start'})},60)}
+$('#coursList').addEventListener('click',e=>{
+ const b=e.target.closest('.mod-t');if(b){const g=b.closest('.mod-g');setFerme(g,!g.classList.contains('ferme'),true);return}
+ const a=e.target.closest('.vid-l');if(a){e.preventDefault();showVideo(a.dataset.vid)}});
+renderCours();
+$('#vidList').innerHTML=VIDS.map(v=>`<article class="vid"><video id="vid-${v.id}" controls preload="none" playsinline poster="videos/${v.id}.jpg"><source src="videos/${v.id}.mp4" type="video/mp4"></video><div class="t"><h3>${v.t}</h3><p>${MOD_N[v.m]} · ${v.d}</p><a class="vid-l" href="#cours" data-sec="${v.sec}">Lire la notion dans le cours →</a></div></article>`).join('');
+$('#vidList').addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(a){e.preventDefault();openCours(+a.dataset.sec)}});
 
 /* ---------------- FLASHCARDS ---------------- */
 const CARDS=[
@@ -368,9 +409,8 @@ function drawSide(){
 }
 function openCours(k){
  location.hash='#cours';
- setTimeout(()=>{const all=$('#coursChips button[data-k=all]');if(all&&all.getAttribute('aria-pressed')!=='true')all.click();
-  const d=[...document.querySelectorAll('#coursList details.c')].find(x=>x.querySelector('summary').textContent===COURS[k][1]);
-  if(d){d.open=true;d.scrollIntoView({block:'start'})}},60);
+ setTimeout(()=>{const d=document.querySelector(`#coursList details.c[data-i="${k}"]`);
+  if(d){const g=d.closest('.mod-g');if(g.classList.contains('ferme'))setFerme(g,false,false);d.open=true;d.scrollIntoView({block:'start'})}},60);
 }
 const modName=m=>({0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4'})[m];
 function buildDeck(){deck=CARDS.filter(c=>(fcMod==='all'||c.m===fcMod)&&(!$('#fcOnly').checked||known[c.id]!==true));fi=0;flipped=false;drawCard()}
@@ -569,9 +609,10 @@ function stats(){
  $('#stTab').textContent=`${Object.keys(tabOk).length}/${TABS.length}`;
 }
 stats();
-const VIEWS=['cours','flashcards','exercices','tableaux','aide'];
+const VIEWS=['cours','videos','flashcards','exercices','tableaux','aide'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'cours';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ if(v!=='videos')document.querySelectorAll('#vidList video').forEach(x=>x.pause());
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 }
 addEventListener('hashchange',route);route();
