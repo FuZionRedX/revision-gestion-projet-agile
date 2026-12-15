@@ -1,0 +1,94 @@
+Q Quels sont les deux mots clés de la définition d’un projet ? || Temporaire (il a une fin) et unique (on ne l’a jamais produit à l’identique).
+Q Que sont les opérations, par opposition au projet ? || Des activités continues et répétitives, comme exploiter le SI au quotidien.
+Q Quelle question simple permet de distinguer un projet d’une opération ? || « Est-ce que ça s’arrête quand c’est fini ? » Si oui, c’est un projet.
+Q Construire un moteur de recommandation : projet ou opération ? || Un projet : temporaire et unique.
+Q Réentraîner et superviser chaque mois un modèle en production : projet ou opération ? || Une opération : continue et répétitive.
+Q Migrer le SI vers le cloud : projet ou opération ? || Un projet.
+Q Exploiter le SI au quotidien : projet ou opération ? || Une opération.
+Q Comment évolue l’équipe d’un projet ? || Elle est constituée pour le projet, puis dissoute à la fin.
+Q Comment est l’équipe des opérations ? || Permanente.
+Q Quel est l’objectif d’un projet, par rapport à celui des opérations ? || Atteindre un but puis s’arrêter, alors que les opérations maintiennent un service.
+Q Quelle part des projets informatiques dérive fortement en coût, délai ou périmètre ? || Environ la moitié.
+Q Que devient le reste des projets informatiques qui ne réussissent ni ne dérivent ? || Ils sont abandonnés.
+Q Les causes d’échec des projets sont-elles surtout techniques ? || Non, presque jamais : elles sont organisationnelles et humaines.
+Q Citez quatre causes réelles d’échec d’un projet. || Besoin mal compris, commanditaire absent, charge sous-estimée, périmètre qui enfle (aussi : communication, risques non anticipés, qualité sacrifiée).
+Q De combien la charge est-elle souvent sous-estimée ? || De 50 à 200 %.
+Q Quel outil répond à la cause « besoin mal compris ou mouvant » ? || La note de cadrage, l’agilité et les user stories.
+Q Quel outil répond à la cause « commanditaire absent » ? || L’analyse des parties prenantes et la RACI.
+Q Quel outil répond à la cause « charge sous-estimée » ? || L’estimation à trois points et la vélocité.
+Q Quel outil répond à la cause « périmètre qui enfle » ? || Le triangle des contraintes et la ligne « hors périmètre ».
+Q Quel outil répond à la cause « risques non anticipés » ? || Le registre des risques.
+Q Quel outil répond à la cause « qualité sacrifiée sous pression » ? || L’excellence technique et la Definition of Done.
+Q Quelles sont les quatre phases du cycle de vie d’un projet ? || Initialisation, planification, exécution, clôture.
+Q À quelle question répond la phase d’initialisation ? || L’opportunité vaut-elle un projet ?
+Q Que se passe-t-il pendant l’exécution ? || On réalise et on contrôle.
+Q Que fait-on à la clôture ? || On livre et on tire le bilan.
+Q Combien de fois parcourt-on le cycle de vie en cascade ? || Une seule fois pour tout le projet.
+Q Combien de fois parcourt-on le cycle de vie en Scrum ? || À chaque sprint, toutes les deux semaines environ.
+Q Quelles sont les trois contraintes du triangle ? || Le périmètre, le délai et le coût, à qualité constante.
+Q Quelle est la règle du triangle des contraintes ? || On en fixe deux, le troisième s’ajuste.
+Q Qu’est-ce que le scope creep ? || Augmenter le périmètre sans contrepartie sur le délai ou le coût.
+Q Que coûte la compression du délai ? || Plus que proportionnellement.
+Q Pourquoi ajouter des personnes ne divise-t-il pas la durée ? || À cause de la loi de Brooks : la coordination et la formation coûtent plus que ce qu’elles apportent.
+Q Combien de contraintes comptent les référentiels récents ? || Six : périmètre, délai, coût, qualité, ressources, risque.
+Q Que fixe l’approche prédictive ? || Le périmètre ; le délai et le coût s’ajustent.
+Q Que fixe l’approche agile ? || Le délai et le coût ; le périmètre s’ajuste.
+Q En agile, que se passe-t-il quand un sprint est trop chargé ? || Le sprint ne s’allonge pas : c’est son contenu qui se réduit.
+Q Quels sont les trois niveaux de succès d’un projet ? || La gestion de projet, le produit, le business.
+Q Quelle question pose le niveau 1 de succès ? || A-t-on livré dans le délai, le budget et le périmètre ?
+Q Quelle question pose le niveau 2 de succès ? || Le livrable fonctionne-t-il, est-il utilisé et apprécié ?
+Q Quelle question pose le niveau 3 de succès ? || Le produit crée-t-il la valeur attendue ?
+Q Quel est le scénario d’échec le plus fréquent en IA ? || Réussi au niveau 1 (livré à l’heure) et raté au niveau 3 (aucune valeur créée).
+Q Que met-on dans une note de cadrage pour les niveaux de succès ? || Un indicateur par niveau.
+Q Pourquoi savoir estimer concerne-t-il tout le monde, même hors chef de projet ? || Annoncer « deux jours » sans savoir ce qu’ils recouvrent, c’est perdre la main sur son propre travail.
+Q Quelle est la réponse professionnelle à une demande impossible dans le sprint ? || Dire non avec une alternative : « je peux le faire, mais telle fonctionnalité sort du sprint ».
+Q En IA, que doit faire l’ingénieur de l’incertitude ? || La rendre visible et la transformer en décision, pas la cacher.
+Q Livré avec deux mois de retard : échec de quel niveau ? || Niveau 1, la gestion de projet.
+Q Les agents ignorent les suggestions du modèle : échec de quel niveau ? || Niveau 2, le produit.
+Q Le délai de prise en charge des tickets ne baisse pas : échec de quel niveau ? || Niveau 3, le business.
+V Un projet peut réussir au niveau 1 et échouer au niveau 3. || Vrai : livré à l’heure, mais jamais utilisé.
+V Les causes d’échec des projets informatiques sont surtout techniques. || Faux : elles ne sont presque jamais techniques.
+V Environ un projet informatique sur trois atteint son objectif initial. || Vrai.
+V Le triangle des contraintes permet d’optimiser en même temps le périmètre, le délai et le coût. || Faux : on en fixe deux, le troisième s’ajuste.
+V En agile, on allonge le sprint quand le travail n’est pas fini. || Faux : la durée est fixe, c’est le contenu qui se réduit.
+V L’approche prédictive fixe le périmètre. || Vrai : le délai et le coût s’ajustent.
+V L’approche agile fixe le périmètre et ajuste le délai. || Faux : elle fixe le délai et le coût, et ajuste le périmètre.
+V Le scope creep consiste à réduire le périmètre pour tenir le délai. || Faux : c’est augmenter le périmètre sans contrepartie.
+V Réentraîner un modèle chaque mois est un projet. || Faux : c’est une opération, continue et répétitive.
+V Un projet a toujours un début et une fin définis. || Vrai.
+V L’équipe d’un projet est permanente. || Faux : elle est constituée puis dissoute.
+V Toutes les méthodes passent par l’initialisation, la planification, l’exécution et la clôture. || Vrai : seule la taille du cycle change.
+V En Scrum, on parcourt le cycle de vie une seule fois. || Faux : on le parcourt à chaque sprint.
+V Ajouter des personnes à un projet en retard le fait avancer plus vite. || Faux : c’est la loi de Brooks, cela le retarde davantage.
+V Comprimer le délai coûte plus que proportionnellement. || Vrai.
+V Les référentiels récents comptent six contraintes. || Vrai : périmètre, délai, coût, qualité, ressources, risque.
+V La charge est souvent sous-estimée de 50 à 200 %. || Vrai.
+V En IA, le scénario d’échec le plus fréquent se situe au niveau 3. || Vrai : livré, mais sans valeur créée.
+V Dire « oui » puis livrer en retard est une réponse professionnelle. || Faux : il faut dire non avec une alternative.
+V Le niveau 2 de succès porte sur la valeur business créée. || Faux : il porte sur le produit (fonctionne, utilisé, apprécié) ; la valeur, c’est le niveau 3.
+V Une note de cadrage donne un indicateur par niveau de succès. || Vrai.
+V Le cycle de vie commence par la planification. || Faux : il commence par l’initialisation.
+V On ne peut fixer qu’une seule des trois contraintes du triangle. || Faux : on en fixe deux.
+V Un résultat unique est une caractéristique des opérations. || Faux : c’est une caractéristique du projet ; les opérations sont répétitives.
+V Un commanditaire absent est une cause d’échec à laquelle répondent les parties prenantes et la RACI. || Vrai.
+T Un projet est une entreprise [temporaire] qui crée un résultat unique.
+T Un projet est une entreprise temporaire qui crée un résultat [unique].
+T Les opérations sont continues et [répétitives].
+T Environ un projet informatique sur [trois] atteint son objectif initial.
+T La charge est souvent sous-estimée de 50 à [200] %.
+T Le cycle de vie : initialisation, planification, exécution, [clôture].
+T Le triangle des contraintes : périmètre, délai, [coût].
+T Augmenter le périmètre sans contrepartie, c’est le [scope creep].
+T Dans le triangle, on fixe deux contraintes et la [troisième] s’ajuste.
+T Le prédictif fixe le [périmètre] ; l’agile fixe le délai et le coût.
+T L’agile fixe le délai et le coût, et ajuste le [périmètre].
+T Un sprint ne s’allonge jamais : c’est son [contenu] qui se réduit.
+T Les trois niveaux de succès : gestion de projet, produit, [business].
+T En IA, le cas fréquent : réussi au niveau 1, raté au niveau [3].
+T Ajouter des personnes à un projet en retard le retarde : c’est la loi de [Brooks].
+T Les référentiels récents comptent [six] contraintes.
+T Test d’exercice : « est-ce que ça s’arrête quand c’est [fini] ? »
+T En cascade, on parcourt le cycle de vie une [seule] fois.
+T Dans une note de cadrage, on donne un [indicateur] par niveau de succès.
+T Savoir dire non avec une [alternative] est une réponse professionnelle.
+Q Quel niveau de succès un projet peut-il atteindre sans créer de valeur ? || Le niveau 1 : livré dans le délai, le budget et le périmètre, mais sans valeur business.

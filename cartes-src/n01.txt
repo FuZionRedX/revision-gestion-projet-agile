@@ -1,0 +1,97 @@
+Q Qu’est-ce qu’une partie prenante ? || Toute personne ou tout groupe qui décide, réalise, utilise ou contraint le projet.
+Q Pourquoi balayer quatre cercles plutôt que se fier à son intuition ? || Pour n’oublier personne : on balaie systématiquement chaque cercle.
+Q Qui trouve-t-on dans le cercle décision ? || Le commanditaire, la direction, le comité de pilotage, le financeur.
+Q Qui trouve-t-on dans le cercle réalisation ? || L’équipe projet, les architectes, l’exploitation, les sous-traitants.
+Q Qui trouve-t-on dans le cercle usage ? || Les utilisateurs finaux, le support, les formateurs, les administrateurs.
+Q Qui trouve-t-on dans le cercle contrainte ? || Le juridique, le RSSI, le DPO, les achats, le régulateur, les auditeurs.
+Q Dans TriagePro, qui est dans le cercle décision ? || La direction de Novaflow.
+Q Dans TriagePro, qui est dans le cercle réalisation ? || Le data scientist, le développeur, le chef de projet.
+Q Dans TriagePro, qui est dans le cercle usage ? || Les agents de niveau 1, les agents seniors, le responsable du support.
+Q Dans TriagePro, qui est dans le cercle contrainte ? || Le DPO, car les tickets contiennent des données personnelles.
+Q Quel cercle est le plus oublié en projet IA ? || Le cercle contrainte.
+Q Pourquoi le cercle contrainte est-il le plus coûteux en IA ? || Un acteur oublié comme le DPO peut arrêter le projet pour non-conformité RGPD.
+Q Que signifie DPO ? || Délégué à la protection des données.
+Q Que signifie RSSI ? || Responsable de la sécurité des systèmes d’information.
+Q Que signifie COPIL ? || Comité de pilotage.
+Q Quelles sont les deux questions de la matrice pouvoir / intérêt ? || Peut-il influencer ou bloquer le projet (pouvoir) ? Est-il concerné par le résultat (intérêt) ?
+Q Quelle stratégie pour un acteur à pouvoir fort et intérêt fort ? || Gérer de près : l’impliquer dans les décisions.
+Q Quelle stratégie pour un acteur à pouvoir fort et intérêt faible ? || Satisfaire : informer sans surcharger, ne jamais le surprendre.
+Q Quelle stratégie pour un acteur à pouvoir faible et intérêt fort ? || Tenir informé : le consulter régulièrement, c’est un bon relais.
+Q Quelle stratégie pour un acteur à pouvoir faible et intérêt faible ? || Surveiller : veille, effort minimal.
+Q Dans TriagePro, quelle stratégie pour la direction ? || Gérer de près (pouvoir fort, intérêt fort).
+Q Dans TriagePro, quelle stratégie pour le DPO ? || Satisfaire (pouvoir fort, intérêt faible au départ).
+Q Dans TriagePro, quelle stratégie pour les agents seniors ? || Tenir informé (pouvoir faible, intérêt fort).
+Q Dans TriagePro, quelle stratégie pour le fournisseur de l’outil de ticketing ? || Surveiller (pouvoir faible, intérêt faible).
+Q Quels acteurs implique-t-on le plus ? || Ceux qui ont un pouvoir fort et un intérêt fort : ils peuvent bloquer le projet et s’en soucient.
+Q Que faut-il ajouter à la stratégie de chaque partie prenante dans un rendu ? || Un canal concret : comité, mail hebdomadaire, atelier, démo de fin de sprint.
+Q Quand la matrice pouvoir / intérêt se révise-t-elle ? || À chaque jalon : un acteur peut changer de case.
+Q Combien de parties prenantes le TD demande-t-il au minimum ? || Au moins dix.
+Q Que doit contenir chaque ligne du tableau des parties prenantes ? || L’acteur, son pouvoir, son intérêt, une justification, la stratégie et le canal.
+Q Quel canal pour la direction dans TriagePro ? || Un comité de pilotage à chaque jalon.
+Q Quel canal pour le DPO dans TriagePro ? || Un avis formel avant toute utilisation des données.
+Q Quel canal pour les agents seniors dans TriagePro ? || Des ateliers d’annotation et des démos.
+Q Quelle est la troisième étape après les cercles et la matrice ? || Répartir les responsabilités avec la matrice RACI.
+Q Quelle phrase résume le risque d’oublier une partie prenante ? || Une partie prenante oubliée se manifeste toujours, et toujours trop tard.
+Q Pourquoi « ne jamais surprendre » les acteurs à pouvoir fort et intérêt faible ? || Parce qu’ils peuvent bloquer le projet s’ils découvrent tard une décision qui les concerne.
+Q Pourquoi les agents seniors sont-ils de bons relais ? || Ils sont très concernés et diffusent l’information auprès des autres utilisateurs.
+Q Un auditeur externe se trouve dans quel cercle ? || Le cercle contrainte.
+Q Un sous-traitant se trouve dans quel cercle ? || Le cercle réalisation.
+Q Un formateur se trouve dans quel cercle ? || Le cercle usage.
+Q Le financeur se trouve dans quel cercle ? || Le cercle décision.
+Q Le régulateur se trouve dans quel cercle ? || Le cercle contrainte.
+Q L’équipe d’exploitation se trouve dans quel cercle ? || Le cercle réalisation.
+Q Le service achats se trouve dans quel cercle ? || Le cercle contrainte.
+Q Les administrateurs de l’outil se trouvent dans quel cercle ? || Le cercle usage.
+Q Que mesure l’axe « pouvoir » ? || La capacité d’un acteur à influencer ou bloquer le projet.
+Q Que mesure l’axe « intérêt » ? || À quel point l’acteur est concerné par le résultat du projet.
+Q Que faut-il écrire à côté du pouvoir et de l’intérêt de chaque acteur ? || Une phrase de justification.
+Q Comment se déduit la stratégie d’une partie prenante ? || De sa case dans la matrice pouvoir / intérêt.
+Q Le DPO peut-il changer de case pendant le projet ? || Oui : son intérêt augmente dès que les données sont utilisées ; d’où la révision à chaque jalon.
+Q Quelles sont les trois étapes de l’analyse des parties prenantes ? || Identifier (quatre cercles), positionner (pouvoir / intérêt), répartir les responsabilités (RACI).
+V On identifie les parties prenantes en se fiant à son intuition. || Faux : on balaie systématiquement les quatre cercles.
+V Le DPO fait partie du cercle contrainte. || Vrai.
+V En IA, le cercle usage est le plus oublié. || Faux : c’est le cercle contrainte.
+V Un acteur à pouvoir fort et intérêt fort doit être géré de près. || Vrai.
+V Un acteur à pouvoir faible et intérêt fort doit être surveillé avec un effort minimal. || Faux : il doit être tenu informé ; « surveiller », c’est pour pouvoir faible et intérêt faible.
+V Un acteur à pouvoir fort et intérêt faible doit être informé sans surcharge. || Vrai : c’est la stratégie « satisfaire ».
+V La matrice pouvoir / intérêt est faite une fois au début du projet. || Faux : elle se révise à chaque jalon.
+V Chaque partie prenante doit avoir une stratégie et un canal. || Vrai.
+V Le comité de pilotage appartient au cercle décision. || Vrai.
+V Les utilisateurs finaux appartiennent au cercle réalisation. || Faux : ils appartiennent au cercle usage.
+V Le RSSI appartient au cercle contrainte. || Vrai.
+V Un DPO non consulté peut arrêter un projet IA. || Vrai : pour non-conformité RGPD.
+V Les agents seniors de TriagePro ont un pouvoir fort. || Faux : pouvoir faible, intérêt fort.
+V La direction de Novaflow a un pouvoir fort et un intérêt fort. || Vrai.
+V Le fournisseur de l’outil de ticketing doit être géré de près. || Faux : pouvoir faible et intérêt faible, on le surveille.
+V Une partie prenante oubliée finit toujours par se manifester. || Vrai, et toujours trop tard.
+V Le TD demande au moins cinq parties prenantes. || Faux : au moins dix.
+V Une partie prenante peut contraindre le projet sans le réaliser ni l’utiliser. || Vrai : c’est le cercle contrainte.
+V La RACI vient avant l’identification des parties prenantes. || Faux : on identifie, on positionne, puis on fait la RACI.
+V « Satisfaire » signifie impliquer dans toutes les décisions. || Faux : c’est « gérer de près » ; satisfaire, c’est informer sans surcharger.
+V Les sous-traitants sont des parties prenantes. || Vrai : cercle réalisation.
+V Le régulateur n’est pas une partie prenante car il ne participe pas au projet. || Faux : il contraint le projet, cercle contrainte.
+V Un canal peut être une démo de fin de sprint. || Vrai.
+V Les formateurs font partie du cercle usage. || Vrai.
+V La stratégie « tenir informé » consiste à consulter régulièrement. || Vrai.
+T Les quatre cercles : décision, réalisation, usage, [contrainte].
+T Les quatre cercles : décision, [réalisation], usage, contrainte.
+T Les quatre cercles : [décision], réalisation, usage, contrainte.
+T En IA, le cercle le plus oublié est le cercle [contrainte].
+T Pouvoir fort, intérêt fort : [gérer de près].
+T Pouvoir fort, intérêt faible : [satisfaire].
+T Pouvoir faible, intérêt fort : [tenir informé].
+T Pouvoir faible, intérêt faible : [surveiller].
+T La matrice pouvoir / intérêt se révise à chaque [jalon].
+T Pour chaque partie prenante, on donne une stratégie et un [canal].
+T Une partie prenante oubliée se manifeste toujours, et toujours trop [tard].
+T Dans TriagePro, le [DPO] est dans le cercle contrainte.
+T Satisfaire : informer sans [surcharger], ne jamais surprendre.
+T Tenir informé : consulter, ce sont de bons [relais].
+T Le cercle usage regroupe les utilisateurs, le support et les [formateurs].
+T Le cercle décision regroupe le commanditaire, la direction et le [comité de pilotage].
+T L’axe pouvoir mesure la capacité à influencer ou [bloquer] le projet.
+T L’axe intérêt mesure à quel point l’acteur est [concerné] par le résultat.
+T Après les cercles et la matrice, on répartit les responsabilités avec la [RACI].
+T Un DPO non consulté peut arrêter le projet pour non-conformité [RGPD].
+T Le TD demande au moins [dix] parties prenantes.
+T Chaque position dans la matrice s’accompagne d’une phrase de [justification].

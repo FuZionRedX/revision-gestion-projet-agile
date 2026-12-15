@@ -209,6 +209,7 @@ details.c .b ul,details.c .b ol{padding-left:22px;margin:8px 0}
 </main>
 
 <script src="compte.js"></script>
+<script src="cartes.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -539,10 +540,10 @@ function highlight(root,term){
 function drawSide(){
  const el=$('#fcCours');if(fcView!=='cours')return;
  if(!deck.length){el.innerHTML='';return}
- const c=deck[fi],k=FC_SEC[c.id],sec=COURS[k];
+ const c=deck[fi],k=secOf(c),sec=COURS[k];
  if(!flipped){el.innerHTML='<div class="tag">Le cours</div><p class="vide">Réponds dans ta tête, puis retourne la carte : la partie du cours qui explique la réponse s’affichera ici.</p>';return}
  el.innerHTML=`<div class="tag">Le cours · ${modName(sec[0])}</div><h3>${sec[1]}</h3><div class="b">${sec[2]}</div><p><button class="ghost" type="button" id="fcGo">Ouvrir dans le cours →</button></p>`;
- const mk=highlight(el.querySelector('.b'),FC_HL[c.id]);
+ const mk=highlight(el.querySelector('.b'),hlOf(c));
  el.scrollTop=0;if(mk)el.scrollTop+=mk.getBoundingClientRect().top-el.getBoundingClientRect().top-60;
  $('#fcGo').onclick=()=>openCours(k);
 }
@@ -552,10 +553,22 @@ function openCours(k){
   if(d){const g=d.closest('.mod-g');if(g.classList.contains('ferme'))setFerme(g,false,false);d.open=true;d.scrollIntoView({block:'start'})}},60);
 }
 const modName=m=>({0:'Module 0-1',2:'Module 2',3:'Module 3',4:'Module 4'})[m];
-function buildDeck(){deck=CARDS.filter(c=>(fcMod==='all'||c.m===fcMod)&&(!$('#fcOnly').checked||known[c.id]!==true));fi=0;flipped=false;drawCard()}
+/* Paquets : la réserve RES (cartes.js) est débloquée par paquets de 20 quand tout est su */
+const PACK=20;let unl=S.get('packs',[]),fcNote='';
+const RC=i=>({id:1000+i,m:RES[i][0],q:RES[i][1],a:RES[i][2],r:i});
+const pool=()=>CARDS.concat(unl.filter(i=>i<RES.length).map(RC));
+const secOf=c=>c.r!=null?RES[c.r][3]:FC_SEC[c.id];
+const hlOf=c=>c.r!=null?RES[c.r][4]:FC_HL[c.id];
+function refill(){
+ const sel=pool().filter(c=>fcMod==='all'||c.m===fcMod);
+ if(sel.some(c=>known[c.id]!==true))return false;
+ const free=[];for(let i=0;i<RES.length;i++)if(!unl.includes(i)&&(fcMod==='all'||RES[i][0]===fcMod))free.push(i);
+ if(!free.length)return false;
+ const n=free.slice(0,PACK);unl=unl.concat(n);S.set('packs',unl);fcNote=`Nouveau paquet : ${n.length} cartes en plus !`;return true}
+function buildDeck(){refill();deck=pool().filter(c=>(fcMod==='all'||c.m===fcMod)&&(!$('#fcOnly').checked||known[c.id]!==true));fi=0;flipped=false;drawCard()}
 function drawCard(){
  const el=$('#fc'),done=deck.filter(c=>known[c.id]===true).length;
- $('#fcCount').textContent=deck.length?`Carte ${fi+1} sur ${deck.length} · ${done} sues`:'Aucune carte : tout est su ici !';
+ $('#fcCount').textContent=(deck.length?`Carte ${fi+1} sur ${deck.length} · ${done} sues`:'Aucune carte : tout est su ici !')+(fcNote?` · ${fcNote}`:'');fcNote='';
  $('#fcBar').style.width=deck.length?(done/deck.length*100)+'%':'100%';
  if(!deck.length){el.className='fc';el.innerHTML='<div class="t">Bravo, plus rien à revoir dans cette sélection.</div>';drawSide();return}
  const c=deck[fi];el.className='fc'+(flipped?' back':'');
@@ -563,7 +576,7 @@ function drawCard(){
  drawSide();
 }
 function move(d){if(!deck.length)return;fi=(fi+d+deck.length)%deck.length;flipped=false;drawCard()}
-function mark(v){if(!deck.length)return;known[deck[fi].id]=v;S.set('known',known);stats();if($('#fcOnly').checked&&v){deck.splice(fi,1);if(fi>=deck.length)fi=0;flipped=false;drawCard()}else move(1)}
+function mark(v){if(!deck.length)return;known[deck[fi].id]=v;S.set('known',known);stats();if(v&&refill()){buildDeck();return}if($('#fcOnly').checked&&v){deck.splice(fi,1);if(fi>=deck.length)fi=0;flipped=false;drawCard()}else move(1)}
 $('#fc').addEventListener('click',()=>{flipped=!flipped;drawCard()});
 $('#fcPrev').onclick=()=>move(-1);$('#fcNext').onclick=()=>move(1);
 $('#fcGood').onclick=()=>mark(true);$('#fcBad').onclick=()=>mark(false);
@@ -742,7 +755,7 @@ $('#aideList').innerHTML=AIDE.map(a=>`<div class="card"><h3>${a[0]}</h3>${a[1]}<
 
 /* ---------------- STATS + ROUTAGE ---------------- */
 function stats(){
- $('#stCards').textContent=`${Object.values(known).filter(v=>v===true).length}/${CARDS.length}`;
+ $('#stCards').textContent=`${Object.values(known).filter(v=>v===true).length}/${pool().length}`;
  $('#stQcm').textContent=`${Object.entries(qres).filter(([id,r])=>r.c===QCM[id].a).length}/${QCM.length}`;
  $('#stCalc').textContent=calcOk;
  $('#stTab').textContent=`${Object.keys(tabOk).length}/${TABS.length}`;

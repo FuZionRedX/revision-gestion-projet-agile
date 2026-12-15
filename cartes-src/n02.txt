@@ -1,0 +1,97 @@
+Q À quelle question unique répond la matrice RACI ? || Qui fait quoi sur chaque activité ?
+Q Que met-on en lignes dans une RACI ? || Les activités du projet.
+Q Que met-on en colonnes dans une RACI ? || Les acteurs.
+Q Que signifie le R de RACI ? || Responsible : celui qui exécute la tâche.
+Q Que signifie le A de RACI ? || Accountable : celui qui tranche et valide.
+Q Que signifie le C de RACI ? || Consulted : celui qui donne son avis avant la décision.
+Q Que signifie le I de RACI ? || Informed : celui qui est informé après coup.
+Q Combien de R peut-il y avoir sur une ligne ? || Un ou plusieurs.
+Q Combien de A doit-il y avoir sur une ligne ? || Un seul et unique.
+Q Dans quel sens va l’échange avec un C ? || Dans les deux sens : on échange avec lui.
+Q Dans quel sens va l’information vers un I ? || Dans un seul sens : on le prévient.
+Q Quelle est la première question à se poser pour chaque ligne ? || Qui tranche ? C’est le A.
+Q Quelle est la deuxième question à se poser pour chaque ligne ? || Qui fait le travail ? Ce sont les R.
+Q Quelle est la troisième question à se poser pour chaque ligne ? || Qui doit donner son avis avant ? Ce sont les C.
+Q Quelle est la quatrième question à se poser pour chaque ligne ? || Qui doit être prévenu après ? Ce sont les I.
+Q Une même personne peut-elle être A et R sur une ligne ? || Oui, on note A/R.
+Q Que met-on dans une case où l’acteur n’a aucun rôle ? || Rien : on la laisse vide.
+Q Que révèle deux A sur une même ligne ? || Personne ne tranchera : le conflit est programmé.
+Q Que révèle une ligne sans A ? || L’activité n’avancera pas.
+Q Que révèle une colonne remplie de R ? || Une personne surchargée : le point de rupture du projet.
+Q Que révèle une colonne de I uniquement ? || On peut se demander si cette partie prenante a sa place dans la matrice.
+Q Combien d’activités le TD demande-t-il dans la RACI ? || Dix.
+Q Que faut-il écrire dans le rendu après avoir rempli la RACI ? || Le contrôle des quatre erreurs.
+Q Dans la RACI de TriagePro, qui est A sur « cadrer le besoin » ? || Le chef de projet.
+Q Dans la RACI de TriagePro, qui est R sur « cadrer le besoin » ? || Le responsable du support.
+Q Dans la RACI de TriagePro, qui est A sur « qualifier le jeu de données » ? || Le DPO.
+Q Dans la RACI de TriagePro, qui est R sur « qualifier le jeu de données » ? || Le data scientist.
+Q Dans la RACI de TriagePro, qui est A/R sur « choisir l’architecture du modèle » ? || Le data scientist.
+Q Dans la RACI de TriagePro, qui est A sur « valider la mise en production » ? || La direction.
+Q Dans la RACI de TriagePro, qui est R sur « valider la mise en production » ? || Le chef de projet.
+Q Dans la RACI de TriagePro, qui est A/R sur « former les agents support » ? || Le responsable du support.
+Q Quelle est la différence entre R et A ? || R exécute (plusieurs possibles), A tranche et valide (un seul).
+Q Quelle est la différence entre C et I ? || C donne son avis avant (double sens), I est prévenu après (sens unique).
+Q Pourquoi un seul A par ligne ? || Pour qu’une seule personne tranche ; à deux, personne ne tranche.
+Q Où doit apparaître chaque porteur du registre des risques ? || Dans la RACI.
+Q Qu’indique la lecture « personne n’a une colonne pleine de R » ? || Que la charge est répartie et qu’aucune personne n’est un point de rupture.
+Q Quel outil vient juste après la matrice pouvoir / intérêt ? || La matrice RACI.
+Q La RACI dit-elle quand une tâche sera faite ? || Non : elle dit qui fait quoi ; le quand, c’est le PERT et le Gantt.
+Q Dans quel ordre remplit-on une ligne de RACI ? || A, puis R, puis C, puis I.
+Q Que signifie la notation A/R ? || La même personne tranche et exécute.
+Q Un acteur consulté donne-t-il son avis avant ou après la décision ? || Avant.
+Q Un acteur informé reçoit-il l’information avant ou après la décision ? || Après coup.
+Q Quel symptôme indique un conflit programmé ? || Deux A sur une ligne.
+Q Quel symptôme indique une activité qui n’avancera pas ? || Aucun A sur la ligne.
+Q Quel symptôme indique un point de rupture ? || Une colonne pleine de R.
+Q Que faire si une colonne ne contient que des I ? || Se demander si cette partie prenante a vraiment sa place dans la matrice.
+V Une ligne de RACI peut avoir deux A. || Faux : un seul A par ligne.
+V Une ligne de RACI peut avoir plusieurs R. || Vrai.
+V Le C est informé après la décision. || Faux : le C est consulté avant ; c’est le I qui est informé après.
+V L’échange avec un I est à double sens. || Faux : il est à sens unique.
+V Une même personne peut être A et R sur la même ligne. || Vrai : on note A/R.
+V Une ligne sans A est acceptable si elle a des R. || Faux : sans A, l’activité n’avancera pas.
+V Une colonne pleine de R révèle une personne surchargée. || Vrai.
+V Toutes les cases d’une RACI doivent être remplies. || Faux : une case où l’acteur n’a aucun rôle reste vide.
+V Le A est celui qui exécute la tâche. || Faux : le A tranche et valide ; c’est le R qui exécute.
+V On commence chaque ligne en cherchant qui tranche. || Vrai.
+V La RACI répond à la question « que faut-il produire ? ». || Faux : c’est la WBS ; la RACI répond à « qui fait quoi ? ».
+V Dans TriagePro, le DPO est A sur la qualification du jeu de données. || Vrai.
+V Dans TriagePro, la direction est A sur la validation de la mise en production. || Vrai.
+V Dans TriagePro, le chef de projet est A sur le choix de l’architecture du modèle. || Faux : c’est le data scientist, A/R.
+V Une colonne avec uniquement des I est un signal à examiner. || Vrai.
+V Le contrôle des quatre erreurs doit figurer dans le rendu. || Vrai.
+V Consulted signifie que l’acteur exécute une partie de la tâche. || Faux : il donne son avis avant la décision.
+V Le TD demande dix activités dans la RACI. || Vrai.
+V Les porteurs des risques doivent apparaître dans la RACI. || Vrai.
+V La RACI met les acteurs en lignes et les activités en colonnes. || Faux : les activités en lignes, les acteurs en colonnes.
+V Deux R sur une ligne est une erreur. || Faux : plusieurs R sont possibles ; c’est deux A qui est une erreur.
+V Le responsable du support est A/R sur la formation des agents dans TriagePro. || Vrai.
+V La RACI se fait avant d’avoir identifié les parties prenantes. || Faux : elle vient après les cercles et la matrice pouvoir / intérêt.
+T RACI : Responsible, Accountable, Consulted, [Informed].
+T RACI : Responsible, [Accountable], Consulted, Informed.
+T RACI : [Responsible], Accountable, Consulted, Informed.
+T RACI : Responsible, Accountable, [Consulted], Informed.
+T Il y a un seul [A] par ligne.
+T Le R [exécute] la tâche.
+T Le A [tranche] et valide.
+T Le C donne son avis [avant] la décision.
+T Le I est informé [après] coup.
+T L’échange avec le C va dans les [deux] sens.
+T L’information vers le I va dans un seul [sens].
+T Deux A sur une ligne : le [conflit] est programmé.
+T Aucun A sur une ligne : l’activité n’[avancera] pas.
+T Une colonne pleine de R : une personne [surchargée].
+T Une colonne de I uniquement : cette partie prenante a-t-elle sa [place] dans la matrice ?
+T En lignes les [activités], en colonnes les acteurs.
+T Une même personne qui tranche et exécute est notée [A/R].
+T Une case où l’acteur n’a aucun rôle reste [vide].
+T La RACI répond à la question : qui fait [quoi] ?
+T Dans TriagePro, le DPO est [A] sur la qualification du jeu de données.
+T Dans TriagePro, la [direction] valide la mise en production.
+T On remplit chaque ligne dans l’ordre A, R, C, [I].
+T Les porteurs du registre des risques doivent apparaître dans la [RACI].
+T Le TD demande [dix] activités dans la matrice.
+T Une colonne remplie de R est le point de [rupture] du projet.
+Q Pourquoi vérifier qu’aucune colonne n’est pleine de R ? || Pour éviter qu’une seule personne porte trop d’activités et devienne un point de rupture.
+Q Qu’apporte la RACI par rapport à la matrice pouvoir / intérêt ? || Elle répartit les responsabilités activité par activité, sans ambiguïté.
+V La RACI doit être contrôlée contre quatre erreurs. || Vrai : deux A, aucun A, colonne pleine de R, colonne de I uniquement.

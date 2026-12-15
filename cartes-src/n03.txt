@@ -1,0 +1,96 @@
+Q Que signifie WBS ? || Work Breakdown Structure, l’organigramme des tâches.
+Q À quelle question unique répond la WBS ? || Que faut-il produire ?
+Q La WBS dit-elle qui fait le travail ? || Non : c’est la RACI.
+Q La WBS dit-elle quand le travail sera fait ? || Non : c’est le PERT et le Gantt.
+Q La WBS dit-elle comment le travail sera fait ? || Non : c’est l’équipe qui le décide.
+Q Quelles sont les quatre règles de construction d’une WBS ? || La règle des 100 %, des livrables, l’exclusivité, la règle des 8/80 heures.
+Q Qu’impose la règle des 100 % ? || Le niveau N+1 représente exactement 100 % du travail du niveau N, sans oubli ni tâche inventée.
+Q Comment vérifier la règle des 100 % ? || En additionnant les sous-lots, on doit retrouver tout le lot parent, et rien de plus.
+Q Qu’impose la règle des livrables ? || Un lot est un nom, jamais un verbe : une chose qu’on peut montrer.
+Q « Annoter les données » est-il un bon intitulé de lot ? || Non : c’est un verbe. On écrit « jeu de données annoté ».
+Q Qu’impose la règle d’exclusivité ? || Deux lots ne se recouvrent jamais : un travail appartient à un seul lot.
+Q Qu’impose la règle des 8/80 ? || Un lot du dernier niveau pèse entre 8 et 80 heures.
+Q Que se passe-t-il avec des lots de moins de 8 heures ? || On micro-gère.
+Q Que se passe-t-il avec des lots de plus de 80 heures ? || On ne sait plus ce qu’ils contiennent.
+Q Que contient le niveau 0 d’une WBS ? || Le nom du projet.
+Q Que contient le niveau 1 d’une WBS ? || Les grands blocs de livrables.
+Q Jusqu’où descend-on dans la WBS ? || Jusqu’à des lots de 8 à 80 heures ; le TD demande trois niveaux.
+Q Quels sont les cinq blocs de niveau 1 de la WBS de TriagePro ? || Cadrage, données, modèle, intégration, changement.
+Q Quels livrables contient le bloc « Cadrage » de TriagePro ? || Le besoin formalisé et l’étude de faisabilité.
+Q Quels livrables contient le bloc « Données » de TriagePro ? || Le corpus extrait et le référentiel d’annotation.
+Q Quels livrables contient le bloc « Modèle » de TriagePro ? || Le classifieur entraîné et le rapport d’évaluation.
+Q Quels livrables contient le bloc « Intégration » de TriagePro ? || L’API de scoring et le connecteur ticketing.
+Q Quels livrables contient le bloc « Changement » de TriagePro ? || Les agents formés et la procédure de recours.
+Q Quel bloc de la WBS est souvent oublié ? || Le bloc « changement ».
+Q Pourquoi le bloc « changement » est-il essentiel ? || C’est lui qui assure le succès de niveau 2 : que le produit soit utilisé.
+Q Qu’est-ce que le dictionnaire de WBS ? || Une fiche par lot qui décrit précisément ce qu’il contient.
+Q Quels sont les six champs du dictionnaire de WBS ? || Description, critère d’acceptation, charge, responsable, prédécesseurs, hors périmètre.
+Q Comment doit être le critère d’acceptation d’un lot ? || Mesurable : on doit savoir sans débat si le lot est terminé.
+Q Quel critère d’acceptation pour le référentiel d’annotation de TriagePro ? || Un accord inter-annotateurs (kappa de Cohen) supérieur à 0,75.
+Q Quelle charge est estimée pour le lot 2.2 de TriagePro ? || 24 heures.
+Q Combien de responsables par lot ? || Une personne.
+Q Que met-on dans le champ « prédécesseurs » ? || Ce qui doit être fini avant de commencer le lot.
+Q Quelle est la ligne la plus utile du dictionnaire ? || « Hors périmètre » : ce que le lot ne fera pas.
+Q Pourquoi la ligne « hors périmètre » sauve-t-elle les projets ? || Écrire ce qu’on ne fera pas évite les malentendus et le scope creep.
+Q Combien de fiches de dictionnaire le TD demande-t-il ? || Trois, dont celle du lot le plus risqué.
+Q Qu’est-ce qu’un livrable ? || Un produit du projet (document, composant, modèle entraîné), qui a une durée de production.
+Q Qu’est-ce qu’un jalon ? || Un événement de durée nulle qui marque une décision ou une validation.
+Q Quelle est la durée d’un jalon ? || Zéro.
+Q Comment doit être un bon jalon ? || Binaire : atteint ou non.
+Q « Développement bien avancé » est-il un jalon ? || Non : ce n’est pas binaire.
+Q « Recette prononcée » est-il un jalon ? || Oui.
+Q « Rapport d’évaluation » est-il un jalon ou un livrable ? || Un livrable.
+Q « Faisabilité validée » est-il un jalon ou un livrable ? || Un jalon.
+Q « API de scoring » est-il un jalon ou un livrable ? || Un livrable.
+Q « Mise en production » est-il un jalon ou un livrable ? || Un jalon.
+Q Comment numérote-t-on les lots de niveau 2 ? || 1.1, 1.2, 2.1… et 2.2.1, 2.2.2 au niveau 3.
+Q Que contiendrait le niveau 3 sous le lot 2.2 de TriagePro ? || Le guide d’annotation, l’échantillon de 500 tickets doublement annoté, la mesure d’accord inter-annotateurs.
+Q Quel réflexe pour construire le niveau 1 ? || Penser aux phases du produit.
+Q Quand vérifie-t-on les quatre règles ? || À la fin, lot par lot.
+Q Quel hors périmètre pour le lot 2.2 de TriagePro ? || L’annotation du corpus complet, traitée en 2.3.
+V La WBS répond à la question « qui fait quoi ? ». || Faux : elle répond à « que faut-il produire ? ».
+V Un lot de WBS doit être un verbe d’action. || Faux : c’est un nom, un livrable.
+V Deux lots de WBS peuvent se recouvrir. || Faux : règle d’exclusivité.
+V Un lot de 120 heures respecte la règle des 8/80. || Faux : il dépasse 80 heures, il faut le découper.
+V Un lot de 4 heures respecte la règle des 8/80. || Faux : sous 8 heures, on micro-gère.
+V Un lot de 40 heures respecte la règle des 8/80. || Vrai.
+V Les sous-lots doivent couvrir exactement le lot parent. || Vrai : règle des 100 %.
+V La ligne « hors périmètre » est facultative. || Faux : c’est la ligne la plus utile.
+V Un jalon a une durée. || Faux : sa durée est nulle.
+V Un livrable a une durée de production. || Vrai.
+V Un bon jalon est binaire. || Vrai.
+V « 80 % du code écrit » est un bon jalon. || Faux : ce n’est pas binaire.
+V Le bloc « changement » est souvent oublié dans la WBS. || Vrai.
+V Le dictionnaire de WBS contient un champ « responsable ». || Vrai.
+V Le critère d’acceptation d’un lot peut rester qualitatif. || Faux : il doit être mesurable.
+V La WBS de TriagePro a cinq blocs de niveau 1. || Vrai : cadrage, données, modèle, intégration, changement.
+V Le TD demande deux niveaux de WBS. || Faux : il en demande trois.
+V La WBS précise l’ordre des tâches. || Faux : l’ordre, c’est l’ordonnancement (PERT, Gantt).
+V Un lot peut avoir plusieurs responsables. || Faux : une personne par lot.
+V La règle des 100 % interdit d’inventer des tâches. || Vrai : ni oubli, ni tâche inventée.
+V Le jalon « recette prononcée » est binaire. || Vrai.
+V Le niveau 0 de la WBS est le nom du projet. || Vrai.
+V Le kappa de Cohen mesure l’accord entre annotateurs. || Vrai.
+T La WBS répond à : que faut-il [produire] ?
+T Règle des [100 %] : le niveau N+1 couvre exactement le niveau N.
+T Un lot de WBS est un [nom], jamais un verbe.
+T Règle d’[exclusivité] : les lots ne se recouvrent pas.
+T Un lot du dernier niveau pèse entre 8 et [80] heures.
+T Un lot du dernier niveau pèse entre [8] et 80 heures.
+T La ligne « [hors périmètre] » est celle qui sauve les projets.
+T Un jalon est un événement de durée [nulle].
+T Un bon jalon est [binaire] : atteint ou non.
+T Un [livrable] a une durée de production.
+T Le dictionnaire de WBS : une [fiche] par lot.
+T Le critère d’acceptation doit être [mesurable].
+T Le bloc souvent oublié de la WBS est le bloc [changement].
+T WBS signifie Work [Breakdown] Structure.
+T La WBS ne dit pas qui : c’est la [RACI].
+T La WBS ne dit pas quand : c’est le [PERT] et le Gantt.
+T Sous 8 heures, on [micro-gère].
+T Au niveau 1 de la WBS, on place les grands blocs de [livrables].
+T Le champ « [prédécesseurs] » indique ce qui doit être fini avant.
+T Le TD demande trois fiches de dictionnaire, dont celle du lot le plus [risqué].
+T Le référentiel d’annotation est accepté si le kappa de Cohen dépasse [0,75].
+T On écrit « jeu de données [annoté] », pas « annoter les données ».
+T La WBS de TriagePro : cadrage, données, modèle, intégration, [changement].
